@@ -13,6 +13,9 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
 
+    # Limit incoming request bodies to 1 MiB
+    MAX_CONTENT_LENGTH = 1024 * 1024
+
     @staticmethod
     def load_settings():
         """Load environment-specific settings."""

@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from config import Config
 from extensions import db, migrate, login_manager, csrf
+from routes.auth import register_auth
 
 # Register database models for SQLAlchemy and migrations
 import models  # noqa: F401
@@ -42,6 +43,9 @@ def create_app(test_config=None):
     migrate.init_app(app, db)
     login_manager.init_app(app)
     csrf.init_app(app)
+
+    # Register authentication routes and error handlers
+    register_auth(app)
 
     # Basic application route
     @app.get("/")
@@ -76,4 +80,4 @@ def create_app(test_config=None):
 
 if __name__ == "__main__":
     app = create_app()
-    app.run()
+    app.run(host="127.0.0.1", port=8000)

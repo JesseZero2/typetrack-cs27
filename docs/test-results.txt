@@ -6,6 +6,18 @@ test_missing_secret_key (test_app.TestApplication.test_missing_secret_key)
 Reject application configuration without a secret. ... ok
 test_unknown_route (test_app.TestApplication.test_unknown_route)
 Check if an unknown page returns 404. ... ok
+test_duplicate_registration (test_auth.TestAuthentication.test_duplicate_registration) ... ok
+test_inactive_account (test_auth.TestAuthentication.test_inactive_account) ... ok
+test_instructor_login (test_auth.TestAuthentication.test_instructor_login) ... ok
+test_instructor_role_injection (test_auth.TestAuthentication.test_instructor_role_injection) ... ok
+test_invalid_content_type (test_auth.TestAuthentication.test_invalid_content_type) ... ok
+test_invalid_json (test_auth.TestAuthentication.test_invalid_json) ... ok
+test_invalid_registration (test_auth.TestAuthentication.test_invalid_registration) ... ok
+test_login_and_logout (test_auth.TestAuthentication.test_login_and_logout) ... ok
+test_missing_csrf_token (test_auth.TestAuthentication.test_missing_csrf_token) ... ok
+test_registration (test_auth.TestAuthentication.test_registration) ... ok
+test_unauthenticated_profile (test_auth.TestAuthentication.test_unauthenticated_profile) ... ok
+test_wrong_password (test_auth.TestAuthentication.test_wrong_password) ... ok
 test_create_classroom (test_models.TestModels.test_create_classroom) ... ok
 test_create_membership (test_models.TestModels.test_create_membership) ... ok
 test_create_user (test_models.TestModels.test_create_user) ... ok
@@ -46,6 +58,6 @@ test_ranked_attempt_requires_class_and_benchmark (test_typing_models.TestTypingM
 test_snapshot_preserves_original_text (test_typing_models.TestTypingModels.test_snapshot_preserves_original_text) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 11.533s
+Ran 54 tests in 14.353s
 
 OK
