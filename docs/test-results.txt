@@ -18,6 +18,22 @@ test_missing_csrf_token (test_auth.TestAuthentication.test_missing_csrf_token) .
 test_registration (test_auth.TestAuthentication.test_registration) ... ok
 test_unauthenticated_profile (test_auth.TestAuthentication.test_unauthenticated_profile) ... ok
 test_wrong_password (test_auth.TestAuthentication.test_wrong_password) ... ok
+test_class_list_permissions (test_classroom.TestClassroomAPI.test_class_list_permissions) ... ok
+test_create_class (test_classroom.TestClassroomAPI.test_create_class) ... ok
+test_duplicate_enrollment (test_classroom.TestClassroomAPI.test_duplicate_enrollment) ... ok
+test_instructor_cannot_join_class (test_classroom.TestClassroomAPI.test_instructor_cannot_join_class) ... ok
+test_invalid_class_input (test_classroom.TestClassroomAPI.test_invalid_class_input) ... ok
+test_invalid_join_code (test_classroom.TestClassroomAPI.test_invalid_join_code) ... ok
+test_invalid_pagination (test_classroom.TestClassroomAPI.test_invalid_pagination) ... ok
+test_join_class (test_classroom.TestClassroomAPI.test_join_class) ... ok
+test_missing_csrf (test_classroom.TestClassroomAPI.test_missing_csrf) ... ok
+test_other_instructor_cannot_view_members (test_classroom.TestClassroomAPI.test_other_instructor_cannot_view_members) ... ok
+test_owner_can_view_members (test_classroom.TestClassroomAPI.test_owner_can_view_members) ... ok
+test_student_cannot_create_class (test_classroom.TestClassroomAPI.test_student_cannot_create_class) ... ok
+test_student_cannot_view_members (test_classroom.TestClassroomAPI.test_student_cannot_view_members) ... ok
+test_unauthenticated_access (test_classroom.TestClassroomAPI.test_unauthenticated_access) ... ok
+test_unknown_join_code (test_classroom.TestClassroomAPI.test_unknown_join_code) ... ok
+test_valid_pagination (test_classroom.TestClassroomAPI.test_valid_pagination) ... ok
 test_create_classroom (test_models.TestModels.test_create_classroom) ... ok
 test_create_membership (test_models.TestModels.test_create_membership) ... ok
 test_create_user (test_models.TestModels.test_create_user) ... ok
@@ -58,6 +74,6 @@ test_ranked_attempt_requires_class_and_benchmark (test_typing_models.TestTypingM
 test_snapshot_preserves_original_text (test_typing_models.TestTypingModels.test_snapshot_preserves_original_text) ... ok
 
 ----------------------------------------------------------------------
-Ran 54 tests in 14.353s
+Ran 70 tests in 41.447s
 
 OK

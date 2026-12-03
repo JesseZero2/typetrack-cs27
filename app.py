@@ -12,6 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from config import Config
 from extensions import db, migrate, login_manager, csrf
 from routes.auth import register_auth
+from routes.classroom import classroom_api
 
 # Register database models for SQLAlchemy and migrations
 import models  # noqa: F401
@@ -46,6 +47,9 @@ def create_app(test_config=None):
 
     # Register authentication routes and error handlers
     register_auth(app)
+
+    # Register classroom API routes
+    app.register_blueprint(classroom_api)
 
     # Basic application route
     @app.get("/")
