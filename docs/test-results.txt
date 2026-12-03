@@ -18,6 +18,18 @@ test_invalid_foreign_key (test_models.TestModels.test_invalid_foreign_key) ... o
 test_invalid_role (test_models.TestModels.test_invalid_role) ... ok
 test_password_hashing (test_models.TestModels.test_password_hashing) ... ok
 test_user_role_methods (test_models.TestModels.test_user_role_methods) ... ok
+test_cache_requires_found_payload (test_operation_models.TestOperationModels.test_cache_requires_found_payload) ... ok
+test_cache_word_normalization (test_operation_models.TestOperationModels.test_cache_word_normalization) ... ok
+test_create_pipeline_run (test_operation_models.TestOperationModels.test_create_pipeline_run) ... ok
+test_create_stage_log (test_operation_models.TestOperationModels.test_create_stage_log) ... ok
+test_duplicate_stage_log (test_operation_models.TestOperationModels.test_duplicate_stage_log) ... ok
+test_invalid_cache_expiration (test_operation_models.TestOperationModels.test_invalid_cache_expiration) ... ok
+test_invalid_dictionary_word (test_operation_models.TestOperationModels.test_invalid_dictionary_word) ... ok
+test_invalid_pipeline_actor (test_operation_models.TestOperationModels.test_invalid_pipeline_actor) ... ok
+test_invalid_pipeline_state (test_operation_models.TestOperationModels.test_invalid_pipeline_state) ... ok
+test_invalid_stage_values (test_operation_models.TestOperationModels.test_invalid_stage_values) ... ok
+test_not_found_cache (test_operation_models.TestOperationModels.test_not_found_cache) ... ok
+test_pipeline_log_cascade (test_operation_models.TestOperationModels.test_pipeline_log_cascade) ... ok
 test_archive_practice_text (test_typing_models.TestTypingModels.test_archive_practice_text) ... ok
 test_completed_attempt (test_typing_models.TestTypingModels.test_completed_attempt) ... ok
 test_create_character_error (test_typing_models.TestTypingModels.test_create_character_error) ... ok
@@ -34,6 +46,6 @@ test_ranked_attempt_requires_class_and_benchmark (test_typing_models.TestTypingM
 test_snapshot_preserves_original_text (test_typing_models.TestTypingModels.test_snapshot_preserves_original_text) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 10.611s
+Ran 42 tests in 11.533s
 
 OK
