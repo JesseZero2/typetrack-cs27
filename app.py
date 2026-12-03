@@ -12,6 +12,9 @@ from sqlalchemy.exc import SQLAlchemyError
 from config import Config
 from extensions import db, migrate, login_manager, csrf
 
+# Register database models for SQLAlchemy and migrations
+import models
+
 
 def create_app(test_config=None):
     """Create and configure the Flask application."""
