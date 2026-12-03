@@ -13,7 +13,7 @@ from config import Config
 from extensions import db, migrate, login_manager, csrf
 
 # Register database models for SQLAlchemy and migrations
-import models
+import models  # noqa: F401
 
 
 def create_app(test_config=None):
