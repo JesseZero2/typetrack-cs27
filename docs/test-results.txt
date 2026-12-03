@@ -74,6 +74,6 @@ test_ranked_attempt_requires_class_and_benchmark (test_typing_models.TestTypingM
 test_snapshot_preserves_original_text (test_typing_models.TestTypingModels.test_snapshot_preserves_original_text) ... ok
 
 ----------------------------------------------------------------------
-Ran 70 tests in 41.447s
+Ran 70 tests in 32.299s
 
 OK
