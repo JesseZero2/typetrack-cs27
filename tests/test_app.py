@@ -3,6 +3,7 @@
 # ELEC4 Python Case Study Project
 
 import unittest
+from extensions import db
 
 from app import create_app
 
@@ -55,6 +56,13 @@ class TestApplication(unittest.TestCase):
                 "TESTING": True,
                 "SECRET_KEY": None
             })
+
+    def tearDown(self):
+        """Release database connections after each test."""
+
+        with self.app.app_context():
+            db.session.remove()
+            db.engine.dispose()
 
 
 if __name__ == "__main__":

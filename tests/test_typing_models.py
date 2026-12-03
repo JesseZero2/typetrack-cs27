@@ -70,6 +70,7 @@ class TestTypingModels(unittest.TestCase):
     def tearDown(self):
         db.session.remove()
         db.drop_all()
+        db.engine.dispose()
 
     def assert_invalid_record(self, record):
         """Verify that an invalid record cannot be saved."""

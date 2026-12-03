@@ -23,31 +23,7 @@ test_completed_attempt (test_typing_models.TestTypingModels.test_completed_attem
 test_create_character_error (test_typing_models.TestTypingModels.test_create_character_error) ... ok
 test_create_practice_text (test_typing_models.TestTypingModels.test_create_practice_text) ... ok
 test_create_started_attempt (test_typing_models.TestTypingModels.test_create_started_attempt) ... ok
-test_duplicate_character_error (test_typing_models.TestTypingModels.test_duplicate_character_error) ... C:\typetrack-cs27\.venv\Lib\site-packages\sqlalchemy\sql\type_api.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000238BD49C220>
-  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\typetrack-cs27\.venv\Lib\site-packages\sqlalchemy\sql\type_api.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000238BD49C8B0>
-  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\typetrack-cs27\.venv\Lib\site-packages\sqlalchemy\sql\type_api.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000238BD49DB70>
-  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\typetrack-cs27\.venv\Lib\site-packages\sqlalchemy\sql\type_api.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000238BD49EF20>
-  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\typetrack-cs27\.venv\Lib\site-packages\sqlalchemy\sql\type_api.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000238BD49E3E0>
-  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\typetrack-cs27\.venv\Lib\site-packages\sqlalchemy\sql\type_api.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000238BD49EB60>
-  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\typetrack-cs27\.venv\Lib\site-packages\sqlalchemy\sql\type_api.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000238BD49D4E0>
-  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\typetrack-cs27\.venv\Lib\site-packages\sqlalchemy\sql\type_api.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000238BD49F880>
-  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
+test_duplicate_character_error (test_typing_models.TestTypingModels.test_duplicate_character_error) ... ok
 test_incomplete_benchmark_pair (test_typing_models.TestTypingModels.test_incomplete_benchmark_pair) ... ok
 test_invalid_accuracy (test_typing_models.TestTypingModels.test_invalid_accuracy) ... ok
 test_invalid_character_error_count (test_typing_models.TestTypingModels.test_invalid_character_error_count) ... ok
@@ -58,6 +34,6 @@ test_ranked_attempt_requires_class_and_benchmark (test_typing_models.TestTypingM
 test_snapshot_preserves_original_text (test_typing_models.TestTypingModels.test_snapshot_preserves_original_text) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 9.886s
+Ran 30 tests in 10.611s
 
 OK

@@ -31,10 +31,11 @@ class TestModels(unittest.TestCase):
         db.create_all()
 
     def tearDown(self):
-        """Remove temporary test records."""
+        """Remove temporary records and close connections."""
 
         db.session.remove()
         db.drop_all()
+        db.engine.dispose()
 
     def create_user(self, email, role="student"):
         """Create a fictional test account."""
