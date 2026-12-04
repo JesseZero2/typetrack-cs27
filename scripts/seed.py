@@ -2,6 +2,7 @@
 # Initial database sample data seeder
 # ELEC4 Python Case Study Project
 
+import os
 from getpass import getpass
 
 from app import create_app
@@ -44,6 +45,12 @@ PASSAGE_TEMPLATES = {
         "continuous improvement, and the ability to "
         "maintain accuracy under challenging conditions."
     )
+}
+
+BENCHMARK_KEYS = {
+    "beginner": "cs27-beginner",
+    "intermediate": "cs27-intermediate",
+    "advanced": "cs27-advanced"
 }
 
 
@@ -152,7 +159,7 @@ def seed_memberships(students, classrooms):
 
 
 def seed_practice_texts(instructors):
-    """Create ten passages per difficulty level."""
+    """Create ten passages per level, including fixed benchmarks."""
 
     count = 0
 
@@ -163,7 +170,9 @@ def seed_practice_texts(instructors):
                 (number - 1) % len(instructors)
             ]
 
-            get_or_create(
+            content = template.format(topic=topic)
+
+            passage = get_or_create(
                 PracticeText,
                 {
                     "created_by": instructor.id,
@@ -171,11 +180,52 @@ def seed_practice_texts(instructors):
                     "source": "seed"
                 },
                 {
-                    "content": template.format(topic=topic),
+                    "content": content,
                     "difficulty": difficulty,
                     "is_active": True
                 }
             )
+
+            if number == 1:
+                benchmark_key = BENCHMARK_KEYS[difficulty]
+
+                if (
+                    passage.content != content
+                    or passage.difficulty != difficulty
+                    or not passage.is_active
+                ):
+                    raise ValueError(
+                        "Existing passage conflicts with benchmark."
+                    )
+
+                other_benchmark = db.session.scalar(
+                    db.select(PracticeText.id).where(
+                        PracticeText.difficulty == difficulty,
+                        PracticeText.is_active.is_(True),
+                        PracticeText.benchmark_key.is_not(None),
+                        PracticeText.id != passage.id
+                    ).limit(1)
+                )
+
+                if other_benchmark is not None:
+                    raise ValueError(
+                        "An active benchmark already exists."
+                    )
+
+                if (
+                    passage.benchmark_key is None
+                    and passage.benchmark_revision is None
+                ):
+                    passage.benchmark_key = benchmark_key
+                    passage.benchmark_revision = 1
+
+                elif (
+                    passage.benchmark_key != benchmark_key
+                    or passage.benchmark_revision != 1
+                ):
+                    raise ValueError(
+                        "Existing benchmark configuration conflicts."
+                    )
 
             count += 1
 
@@ -231,6 +281,13 @@ def main():
 
     print("TypeTrack - Initial Sample Data Seeder")
     print("--------------------------------------")
+
+    password = os.getenv("DEMO_PASSWORD")
+
+    if not password:
+        if os.getenv("APP_ENV") == "production":
+            print("Error: DEMO_PASSWORD must be configured.")
+            return 1
 
     password = getpass(
         "Enter a password for new sample accounts: "

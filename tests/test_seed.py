@@ -106,6 +106,101 @@ class TestSampleData(unittest.TestCase):
 
         self.assertEqual(self.count_records(User), 0)
 
+    def test_seed_benchmarks(self):
+        seed_data("TestSamplePassword123")
+
+        benchmarks = db.session.execute(
+            db.select(PracticeText).where(
+                PracticeText.benchmark_key.is_not(None),
+                PracticeText.is_active.is_(True)
+            )
+        ).scalars().all()
+
+        self.assertEqual(len(benchmarks), 3)
+
+        self.assertEqual(
+            {passage.difficulty for passage in benchmarks},
+            {"beginner", "intermediate", "advanced"}
+        )
+
+        original = {
+            passage.id: (
+                passage.benchmark_key,
+                passage.benchmark_revision,
+                passage.content
+            )
+            for passage in benchmarks
+        }
+
+        for passage in benchmarks:
+            self.assertEqual(
+                passage.benchmark_key,
+                f"cs27-{passage.difficulty}"
+            )
+
+            self.assertEqual(
+                passage.benchmark_revision,
+                1
+            )
+
+            self.assertTrue(passage.is_benchmark)
+
+        seed_data("DifferentPassword123")
+
+        repeated = db.session.execute(
+            db.select(PracticeText).where(
+                PracticeText.benchmark_key.is_not(None)
+            )
+        ).scalars().all()
+
+        self.assertEqual(
+            original,
+            {
+                passage.id: (
+                    passage.benchmark_key,
+                    passage.benchmark_revision,
+                    passage.content
+                )
+                for passage in repeated
+            }
+        )
+
+        self.assertEqual(
+            self.count_records(PracticeText),
+            30
+        )
+
+    def test_benchmark_conflict_preserves_data(self):
+        seed_data("TestSamplePassword123")
+
+        passage = db.session.scalar(
+            db.select(PracticeText).where(
+                PracticeText.benchmark_key == "cs27-beginner"
+            )
+        )
+
+        changed_content = (
+            "A conflicting passage used only for unit testing."
+        )
+
+        passage.content = changed_content
+        db.session.commit()
+
+        with self.assertRaises(ValueError):
+            seed_data("TestSamplePassword123")
+
+        db.session.refresh(passage)
+
+        self.assertEqual(
+            passage.content,
+            changed_content
+        )
+
+        self.assertEqual(
+            self.count_records(PracticeText),
+            30
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
