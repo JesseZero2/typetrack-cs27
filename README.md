@@ -345,6 +345,6 @@ To be updated with official group members.
 
 | Name | GitHub Username | Role |
 | :--- | :--- | :--- |
-| Jake Bernal | [@JakeBernal](https://github.com/JakeBernal) | *Backend / Pipeline & Database (to be finalized)* |
+| *Member 1* | `@username1` | *Backend / Pipeline & Database* |
 | *Member 2* | `@username2` | *REST API & External API Integration* |
-| *Member 3* | `@username3` | *Frontend UI/UX, Architecture & Testing* |
+| Jake Bernal | [@JakeBernal](https://github.com/JakeBernal) | Frontend UI/UX, Architecture & Testing |
