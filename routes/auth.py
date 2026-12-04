@@ -2,7 +2,17 @@
 # Authentication REST API
 # ELEC4 Python Case Study Project
 
-from flask import Blueprint, jsonify, request, session
+from time import monotonic
+from threading import Lock
+
+from flask import (
+    Blueprint,
+    jsonify,
+    request,
+    session,
+    current_app
+)
+
 from flask_login import (
     current_user,
     login_required,
@@ -24,6 +34,45 @@ from services.auth_service import (
 
 
 auth = Blueprint("auth", __name__, url_prefix="/api")
+
+
+def enforce_rate_limit(action, limit):
+    """Limit repeated authentication requests per IP."""
+
+    window = current_app.config["AUTH_RATE_WINDOW"]
+
+    state = current_app.extensions["auth_rate_limit"]
+
+    key = (
+        action,
+        request.remote_addr or "unknown"
+    )
+
+    with state["lock"]:
+        now = monotonic()
+
+        buckets = state["buckets"]
+
+        expired = [
+            item for item, (_, started) in buckets.items()
+            if now - started >= window
+        ]
+
+        for item in expired:
+            del buckets[item]
+
+        count, started = buckets.get(key, (0, now))
+
+        if count >= limit or (
+            key not in buckets and len(buckets) >= 10000
+        ):
+            raise ApiError(
+                "Too many requests. Please try again later.",
+                "rate_limit_exceeded",
+                429
+            )
+
+        buckets[key] = (count + 1, started)
 
 
 def require_json():
@@ -93,6 +142,11 @@ def csrf_token():
 
 @auth.post("/users")
 def register():
+    enforce_rate_limit(
+        "register",
+        current_app.config["AUTH_REGISTER_LIMIT"]
+    )
+
     data = require_json()
     user = register_student(data)
 
@@ -101,6 +155,11 @@ def register():
 
 @auth.post("/auth/login")
 def login():
+    enforce_rate_limit(
+        "login",
+        current_app.config["AUTH_LOGIN_LIMIT"]
+    )
+
     data = require_json()
     user = authenticate_user(data)
 
@@ -142,6 +201,11 @@ def me():
 
 def register_auth(app):
     """Register authentication routes and error handlers."""
+
+    app.extensions["auth_rate_limit"] = {
+        "buckets": {},
+        "lock": Lock()
+    }
 
     app.register_blueprint(auth)
 
