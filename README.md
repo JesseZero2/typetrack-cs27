@@ -1,350 +1,352 @@
-# TypeTrack — CS-27
+# 1. TypeTrack — CS-27
 
-## Typing Speed and Accuracy Trainer
+**Typing Speed and Accuracy Trainer**
 
 ELEC4 Python Case Study Project  
 Pangasinan State University  
-BSIT IV — First Semester, SY 2026-2027  
+BSIT IV — First Semester, SY 2026–2027  
 Instructor: Carl Gustaf Patrik B. Ferrer  
 Case Study: CS-27 — Typing Speed and Accuracy Trainer  
-Live URL: `https://typetrack-cs27.onrender.com` *(to be updated upon deployment)*
+Live URL: Pending deployment (proposed: `https://typetrack-cs27.onrender.com`, not verified)  
+Local URL: `http://127.0.0.1:8000`
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Flask](https://img.shields.io/badge/Framework-Flask-green)
-![Tests](https://img.shields.io/badge/Tests-unittest-brightgreen)
+![Tests](https://img.shields.io/badge/Backend_tests-115_passed-brightgreen)
 ![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 
-## Project Overview
+TypeTrack is a Python-based web application designed to help students improve typing speed and accuracy through practice exercises, timed tests, error analysis, progress tracking, and class leaderboards.
 
-TypeTrack is a Python-based web application designed to help
-students improve their typing speed and accuracy through
-practice exercises, timed tests, error analysis, progress
-tracking, and class leaderboards.
+**Development checkpoint: December 4, 2026.** The backend foundation is implemented and locally tested (commit `978fdcd`). The full application is not yet complete. Planned features below follow the CS-27 System Design Blueprint v1.0, subject to group approval.
 
-## Development Status
-
-- [x] Requirements analysis
-- [x] Preliminary system plan
-- [x] System design blueprint
-- [ ] Project foundation and database
-- [ ] Python typing engine and pipeline
-- [ ] REST API and external integration
-- [ ] Frontend and UI/UX
-- [ ] Testing and quality assurance
-- [ ] Deployment and documentation
-- [ ] Presentation and defense
-
----
-
-## 1. Problem Statement, Objectives, and Intended Users
+## 2. Problem Statement, Objectives, and Intended Users
 
 ### Problem Statement
-Many IT and computing students struggle to maintain both high typing speed (WPM) and high accuracy when writing code or technical documentation under time pressure. Existing free typing sites often lack structured error diagnostics, classroom-level progress tracking, and vocabulary/passage integration tailored to academic practice.
+Many IT and computing students struggle to maintain both high typing speed (WPM) and accuracy when writing code or technical documentation under time pressure. TypeTrack aims to offer structured error diagnostics, classroom-level progress tracking, and vocabulary support for academic practice.
 
 ### Objectives
-- Provide timed and untimed typing practice sessions using curated passages and external quote/dictionary APIs.
-- Compute accurate typing metrics (gross WPM, net WPM, accuracy percentage, and character/keystroke error breakdowns) through a multi-stage Python data processing pipeline.
-- Store and visualize individual progress trends, weak-key analytics, and class leaderboards.
-- Expose a clean RESTful API backed by SQLite (local) / PostgreSQL (production) with role-based access for students and instructors.
+- Provide timed practice with curated passages (30, 60 or 120 seconds), plus comparable 60-second ranked tests.
+- Compute server-side corrected WPM, keystroke accuracy and character error counts through a six-stage Python pipeline.
+- Store and visualize individual progress trends, weak-key analytics and class leaderboards.
+- Expose a REST-style API backed by SQLite locally and proposed PostgreSQL in production, with role-based access.
 
 ### Intended Users
-- **Students (`student`):** Take timed typing tests, review per-character error analysis, look up unfamiliar words, and track personal WPM/accuracy history.
-- **Instructors (`instructor`):** Manage practice passages, monitor class-wide typing metrics, view student progress, and export performance summaries.
+- **Students (`student`):** Take timed tests, review character errors, look up unfamiliar words and track personal progress.
+- **Instructors (`instructor`):** Manage classrooms and practice passages, monitor class performance and export authorized reports.
 
----
+## 3. Features and Screenshots
 
-## 2. Features
+### Development status
+- [x] Requirements analysis and design baseline drafted
+- [x] Flask foundation, nine database tables and migrations
+- [x] Student registration, login/logout and instructor CLI provisioning
+- [x] Role and ownership authorization; CSRF protection
+- [x] Classroom creation, enrollment and member listing
+- [x] Practice text CRUD, filtering, pagination and benchmark protection
+- [x] Initial sample data, idempotent seeding and verification
+- [x] Local authentication rate limiting and production configuration tests
+- [x] Foundation automated tests (115 passed)
+- [ ] Typing engine, real processing pipeline and dictionary integration
+- [ ] Progress dashboard, charts, reports and class leaderboards
+- [ ] Frontend, `/pipeline`, `/architecture` and `/compare` pages
+- [ ] Full historical fixture seed, integration tests, reviewed PRs and deployment
+- [ ] Presentation and defense
 
-- **Timed Typing Tests & Practice Modes:** 30s, 60s, and 120s tests plus custom passage practice.
-- **Real-Time Metrics & Error Analysis:** Calculates Gross WPM, Net WPM, Accuracy %, and identifies most frequently mistyped characters/words.
-- **Vocabulary Lookup & Practice Passages:** Integrates Free Dictionary API for word definitions/phonetics and ZenQuotes for fresh practice passages.
-- **Progress Dashboard & Charts:** Visualizes WPM and accuracy trends over time using Matplotlib/charting endpoints.
-- **Class Leaderboards:** Ranks student sessions by net WPM and accuracy.
-- **Pipeline Monitor (`/pipeline`) & Architecture Page (`/architecture`):** Live view of the data processing pipeline stages and system architecture.
-- **AI Slop vs. Engineered Comparison (`/compare`):** Side-by-side UI/UX and code quality comparison.
-
-> *Screenshots will be added to `docs/screenshots/` as each module is completed.*
-
+### Development evidence
 | Feature | Screenshot |
-| :--- | :--- |
-| Typing Test Workspace | `docs/screenshots/typing-test.png` *(pending)* |
-| Student Progress Dashboard | `docs/screenshots/dashboard.png` *(pending)* |
-| Pipeline & Analytics View | `docs/screenshots/pipeline.png` *(pending)* |
+|---|---|
+| Database tables | [03_database_tables.png](docs/screenshots/03_database_tables.png) |
+| Registration | [07_registered_student.png](docs/screenshots/07_registered_student.png) |
+| Instructor provisioning | [16_instructor_account_created.png](docs/screenshots/16_instructor_account_created.png) |
+| Classroom creation | [18_instructor_classroom_created.png](docs/screenshots/18_instructor_classroom_created.png) |
+| Student enrollment | [19_live_student_enrollment.png](docs/screenshots/19_live_student_enrollment.png) |
+| Classroom security | [20_live_classroom_security.png](docs/screenshots/20_live_classroom_security.png) |
+| Passage creation | [22_practice_text_created.png](docs/screenshots/22_practice_text_created.png) |
+| Passage modification | [23_practice_text_updated.png](docs/screenshots/23_practice_text_updated.png) |
+| Passage authorization | [24_practice_text_security.png](docs/screenshots/24_practice_text_security.png) |
+| Passage deletion | [25_practice_text_deleted.png](docs/screenshots/25_practice_text_deleted.png) |
+| Fixed benchmarks | [26_fixed_benchmark_passages.png](docs/screenshots/26_fixed_benchmark_passages.png) |
+| Seed verification | [27_seed_verification.png](docs/screenshots/27_seed_verification.png) |
+| Security tests | [28_security_test_results.png](docs/screenshots/28_security_test_results.png) |
+| Final foundation tests | [29_final_backend_test_results.png](docs/screenshots/29_final_backend_test_results.png) |
+| Typing test workspace, dashboard, pipeline | Pending screenshots |
 
----
+All current development evidence is in [docs/screenshots/](docs/screenshots/). These are backend development screenshots, not evidence of a completed graphical interface.
 
-## 3. Tech Stack
+## 4. Tech Stack
 
-### Planned Technology Stack
+| Layer | Technology | Status |
+|---|---|---|
+| Language and runtime | Python 3.11+ target; development uses 3.13.15 | Local verified |
+| Web framework | Flask 3.1.3 | Implemented |
+| Database | SQLite / proposed PostgreSQL | SQLite verified; PostgreSQL pending |
+| ORM and migrations | Flask-SQLAlchemy 3.1.1, SQLAlchemy 2.1.9, Flask-Migrate 4.1.0, Alembic | Implemented |
+| Authentication and security | Flask-Login, Flask-WTF, Werkzeug | Implemented foundation |
+| Frontend | HTML5, CSS3, vanilla JavaScript, Jinja, Mermaid | Planned |
+| Data visualization | Matplotlib | Planned |
+| Testing | Python unittest and unittest.mock | Implemented foundation |
+| External API | Free Dictionary API | Planned integration |
+| Hosting | Render / Gunicorn and Neon PostgreSQL | Proposed; not deployed |
 
-- Python 3.11 or newer
-- Flask
-- SQLAlchemy
-- SQLite for local development
-- PostgreSQL for proposed production deployment
-- HTML, CSS, and JavaScript
-- Matplotlib
-- Python unittest
-- Free Dictionary API
+The installed package versions are recorded in [requirements.txt](requirements.txt). Run `python -m pip list` to inspect the environment. The pinned packages were tested in the developer's environment; compatibility with every Python 3.11+ version and a fresh clone has not yet been independently verified. Production drivers and server packages are pending integration.
 
-| Layer | Technology |
-| :--- | :--- |
-| **Language & Runtime** | Python 3.11+ |
-| **Web Framework** | Flask |
-| **Database** | SQLite (local development) / PostgreSQL (production) |
-| **ORM / DB Access** | SQLAlchemy / `sqlite3` |
-| **Frontend** | HTML5, CSS3, Vanilla JavaScript, Mermaid.js (CDN) |
-| **Data & Visualization** | Matplotlib |
-| **Testing** | Python built-in `unittest` + `unittest.mock` |
-| **External APIs** | Free Dictionary API (`dictionaryapi.dev`), ZenQuotes API |
-| **Hosting** | Render (or PythonAnywhere / Railway free tier) |
+## 5. System Architecture
 
-### Installed Python Modules (`pip list` / `pip freeze`)
-*(To be updated with exact pinned versions from `pip freeze > requirements.txt` once the virtual environment is initialized.)*
-
-```text
-Flask
-Flask-SQLAlchemy
-SQLAlchemy
-matplotlib
-requests
-python-dotenv
-gunicorn
-```
-
----
-
-## 4. System Architecture
-
-The full interactive System Architecture page is available in the repository at [`docs/architecture.html`](docs/architecture.html) and inside the running application at `/architecture`.
+The current working foundation is Flask routes → services → SQLAlchemy models → SQLite. The interactive architecture page (`docs/architecture.html` and `/architecture`) is planned, not yet implemented.
 
 ```mermaid
 flowchart TB
-    U["Users: Student & Instructor (Browser)"] -->|HTTPS / HTML & JSON| H["Hosting & Delivery (Render / Gunicorn)"]
-    H --> FE["Frontend (Templates, CSS, JS, Mermaid)"]
-    FE -->|REST API /api/*| BE["Backend (Flask App, Routes, Services, Pipeline)"]
-    BE -->|SQL / ORM| DB[("Database (SQLite / PostgreSQL)")]
-    BE -->|HTTPS GET / Cached| EXT["External APIs (Free Dictionary API, ZenQuotes)"]
+    U["Users: Student & Instructor (Browser)"] -->|Local HTTP / future HTTPS| H["Delivery: Flask local / planned Render and Gunicorn"]
+    H --> FE["Frontend: planned templates, CSS, JS, Mermaid"]
+    FE -->|REST API /api/*| BE["Flask routes and services; planned typing pipeline"]
+    U -->|Current JSON API| BE
+    BE -->|SQL / ORM| DB[("SQLite / planned PostgreSQL")]
+    BE -.->|Planned HTTPS GET and cache| EXT["Free Dictionary API"]
 ```
 
----
+The diagram combines verified foundation layers and planned integration layers. Member 3 will complete the interactive diagram, deployment/process flows and responsive architecture page.
 
-## 5. Processing Pipeline
+## 6. Processing Pipeline
 
-Every typing session submission and passage import passes through TypeTrack's ordered processing pipeline (`pipeline/run.py`):
+**Planned execution contract; not yet implemented.** Member 2 will implement the ordered stages using the existing attempt, error and pipeline logging models. The same pipeline should handle authorized submissions and fictional CLI fixtures.
 
 ```mermaid
 flowchart LR
-    A["1. Acquire: Typing submission + ZenQuotes / Dictionary API"] --> B["2. Validate: Types, required fields, bounds"]
-    B -->|valid| C["3. Clean: Trim text, normalize whitespace, deduplicate"]
-    B -->|invalid| X["Error Log (Custom Exceptions)"]
-    C --> D["4. Process: Compute Gross/Net WPM, Accuracy, Error Map"]
-    D --> E[("5. Store: SQLite / PostgreSQL + Pipeline Run Log")]
-    E --> F["6. Serve & Visualize: REST API /api/sessions & Charts"]
+    A[Acquire] --> B[Validate] --> C[Clean] --> D[Process]
+    B -->|invalid| X[Error log]
+    D --> E[(Store)] --> F[Serve and visualize]
+    F --> G[Dictionary lookup via cache / API]
 ```
 
-| Stage | Module | Input | Output |
-| :--- | :--- | :--- | :--- |
-| **1. Acquire** | `pipeline/acquire.py` | Raw form/JSON submission, CSV passages, or ZenQuotes/Dictionary API response | Raw session/passage dictionaries |
-| **2. Validate** | `pipeline/validate.py` | Raw dictionaries | Validated records (raises custom `ValidationError` / `InvalidSessionError` on bad types or out-of-range values) |
-| **3. Clean** | `pipeline/clean.py` | Validated records | Normalized strings, unified timestamps, deduplicated entries using `set` |
-| **4. Process** | `pipeline/process.py` | Cleaned session data | Computed Gross WPM, Net WPM, Accuracy %, and mistyped character counts |
-| **5. Store** | `pipeline/store.py` | Processed domain objects | Persisted database rows + `pipeline_runs` log record |
-| **6. Serve & Visualize** | `app.py` / `services/` | Stored database records | JSON API responses and Matplotlib/dashboard charts |
+| Stage / planned module | Input | Output |
+|---|---|---|
+| Acquire — `pipeline/acquire.py` | HTTP envelope or fixture | Authorized attempt context and immutable target |
+| Validate — `pipeline/validate.py` | Attempt context | Validated sequence, timing and events, or error |
+| Clean — `pipeline/clean.py` | Validated events | Replayed buffer, counts and error dictionary; preserve scored spaces |
+| Process — `pipeline/process.py` | Replay and elapsed time | Score result and rank eligibility |
+| Store — `pipeline/store.py` | Score result | Atomic persisted result and errors |
+| Serve — `pipeline/serve.py` | Persisted result | Authorized JSON and report links |
 
----
+The runner (`pipeline/run.py`), stage logs, failure/skip behavior, CLI, `docs/pipeline.md` and live Pipeline page remain pending. Do not normalize away scored spaces or silently correct typing errors. Dictionary lookup is a separate branch, not a mandatory step in scoring.
 
-## 6. Course Topics Map
+## 7. Course Topics Map
 
-Each ELEC4 syllabus topic is implemented directly in working application code:
+| Syllabus topic | Current code evidence |
+|---|---|
+| Basic elements, variables, data types, arithmetic | `scripts/seed.py` — `seed_memberships()` |
+| Strings, selection and loops | `services/text_service.py` — `validate_text()`; `scripts/seed.py` — `seed_users()` |
+| Lists, tuples and dictionaries | `scripts/seed.py` — `TOPICS`, `PASSAGE_TEMPLATES`; `routes/auth.py` — rate-limit buckets |
+| Functions, modules and sets | `services/text_service.py` — `DIFFICULTIES`, `list_texts()`; `models/`, `routes/`, `services/` |
+| Exceptions | `exceptions.py` — `ApiError`; `routes/auth.py` — `register_auth()` |
+| OOP and inheritance | `models/user.py` — `User`; `models/practice_text.py` — `PracticeText`, `archive()`; SQLAlchemy model inheritance |
+| Testing | `tests/` — unittest test cases |
+| Git and GitHub | Feature branches, meaningful commits and planned reviewed PRs |
 
-| Syllabus Topic | Where It Appears (File & Function / Class) |
-| :--- | :--- |
-| **Basic elements** (variables, data types, comments, arithmetic `+ - * / // % **`) | `pipeline/process.py` — `compute_typing_metrics()` (WPM, net WPM, accuracy calculations) |
-| **Strings, numbers, selection (`if`/`elif`/`else`), loops (`for`/`while`, `break`/`continue`)** | `pipeline/validate.py` & `pipeline/clean.py` — `validate_session()`, `clean_passages()` |
-| **Lists, tuples, dictionaries** | `services/analytics.py` — leaderboard records, key-error frequency maps, API payloads |
-| **Functions, modules, sets** | `pipeline/` (one module per stage); `pipeline/clean.py` — `set` for duplicate passage/word checks |
-| **Exceptions, file I/O, recursion** | `models/exceptions.py` (custom exceptions); `pipeline/acquire.py` (CSV/JSON I/O with `try/except/else/finally`); `services/analytics.py` — recursive streak/tree calculation |
-| **OOP** (classes, objects, instance variables, methods, constructors, `_protected`, `__private`) | `models/user.py` (`User`), `models/session.py` (`TypingSession`), `models/passage.py` (`Passage`) |
-| **Inheritance & polymorphism** | `pipeline/base.py` (`PipelineStage` base class) overridden by `AcquireStage`, `ValidateStage`, `CleanStage`, `ProcessStage`, `StoreStage` |
-| **Git and GitHub** | Feature branches, pull requests, and commit history in this repository |
+Full syllabus coverage is pending. File I/O, recursive report aggregation, course-specific protected/private attributes and polymorphic pipeline stages must be mapped to actual implemented functions, not merely proposed filenames. The final group must review all syllabus items against the instructor guide.
 
----
+## 8. RESTful API
 
-## 7. RESTful API
+Current API base: `/api`. The table describes implemented endpoints; request/response examples show shapes and illustrative values, not additional live test evidence. JSON error format: `{"error":"message","code":"stable_code"}`.
 
-All endpoints return JSON and use a consistent error format: `{"error": "Descriptive error message"}`.
+| Method | Path | Request example | Success response example | Role |
+|---|---|---|---|---|
+| GET | `/api/health` | — | 200 `{"status":"ok","database":"connected"}` | Public |
+| GET | `/api/auth/csrf` | — | 200 `{"csrf_token":"..."}` | Public |
+| POST | `/api/users` | `{"full_name":"Demo Student","email":"demo@example.com","password":"<private>"}` | 201 `{"id":1,"full_name":"Demo Student","role":"student"}` | Public, student only |
+| POST | `/api/auth/login` | `{"email":"demo@example.com","password":"<private>"}` | 200 `{"id":1,"full_name":"Demo Student","role":"student"}` | Public |
+| POST | `/api/auth/logout` | `{}` | 204 empty | Authenticated |
+| GET | `/api/me` | — | 200 `{"id":1,"full_name":"Demo Student","role":"student"}` | Authenticated |
+| GET | `/api/classes` | — | 200 paginated `items` containing authorized classes | Authenticated |
+| POST | `/api/classes` | `{"class_name":"Typing Class","section":"DEMO"}` | 201 class ID, name, section and private join code | Instructor |
+| POST | `/api/class-memberships` | `{"join_code":"<private>"}` | 201 `{"id":61,"class_id":21,"student_id":1}` | Student |
+| GET | `/api/classes/{id}/members` | — | 200 paginated `items` with student_id and full_name | Class owner |
+| GET | `/api/practice-texts` | Query: `difficulty=beginner` | 200 paginated passage summaries | Authenticated |
+| GET | `/api/practice-texts/{id}` | — | 200 id, title, content, difficulty, active and benchmark flags | Authorized user |
+| POST | `/api/practice-texts` | `{"title":"Practice","content":"Regular typing practice improves accuracy.","difficulty":"beginner"}` | 201 passage summary and Location header | Instructor |
+| PUT | `/api/practice-texts/{id}` | Same full fields as POST | 200 updated passage with content | Owner of non-benchmark |
+| DELETE | `/api/practice-texts/{id}` | No body | 204 unused text deleted, or 200 `{"id":31,"is_active":false}` if referenced | Owner of non-benchmark |
 
-| Method | Path | Description | Request Body | Sample Response | Role |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | Health check | — | `{"status": "ok"}` | Public |
-| `POST` | `/api/auth/register` | Register a new user | `{"username": "jdoe", "password": "...", "role": "student"}` | `{"id": 21, "username": "jdoe", "role": "student"}` | Public |
-| `POST` | `/api/auth/login` | Authenticate user | `{"username": "jdoe", "password": "..."}` | `{"message": "Logged in", "role": "student"}` | Public |
-| `GET` | `/api/passages` | List practice passages | — | `[{"id": 1, "title": "Python Zen", "difficulty": "medium"}]` | Student / Instructor |
-| `POST` | `/api/passages` | Create a new passage | `{"title": "...", "content": "...", "difficulty": "easy"}` | `{"id": 21, "title": "..."}` | Instructor |
-| `GET` | `/api/sessions` | List typing sessions | — | `[{"id": 1, "wpm": 68.5, "accuracy": 96.4}]` | Student / Instructor |
-| `POST` | `/api/sessions` | Submit a typing test result (runs pipeline) | `{"passage_id": 1, "typed_text": "...", "duration_sec": 60}` | `{"id": 21, "net_wpm": 64.0, "accuracy": 95.2}` | Student |
-| `PUT` | `/api/passages/<id>` | Update a passage | `{"title": "Updated", "difficulty": "hard"}` | `{"id": 1, "title": "Updated"}` | Instructor |
-| `DELETE` | `/api/sessions/<id>` | Delete a typing session | — | `204 No Content` | Student (owner) / Instructor |
-| `GET` | `/api/dictionary/<word>` | Lookup word definition via external API | — | `{"word": "algorithm", "definition": "..."}` | Student / Instructor |
-| `GET` | `/api/pipeline/runs` | View recent pipeline execution logs | — | `[{"stage": "process", "status": "done", "records_in": 1, "records_out": 1}]` | Student / Instructor |
+- Use `Content-Type: application/json` for POST/PUT and `X-CSRFToken` on state-changing requests. Obtain a fresh CSRF token after login and keep the session cookie.
+- Pagination returns `items`, `page`, `per_page`, `total`; defaults are 1 and 20, maximum page size 100.
+- Practice text filters: `difficulty=beginner|intermediate|advanced`, `mode=practice|ranked`, `scope=all|owned` (owned for instructors; not combined with ranked). The ranked list contains active benchmarks.
+- Expected errors include 400 invalid input/CSRF, 401 unauthenticated, 403 forbidden, 404 missing/inaccessible, 409 conflict, 413 oversized request, 415 incorrect content type, 429 throttled, and 503 database unavailable.
+- Attempt, dictionary, pipeline and analytics/report endpoints remain pending. Completed attempts must not be exposed to arbitrary user deletion.
 
----
+## 9. External APIs
 
-## 8. External APIs
+| API | Link | Purpose | API key |
+|---|---|---|---|
+| Free Dictionary API | https://dictionaryapi.dev/ | Word definitions for typing-related learning | No key planned; provider usage to be verified |
 
-| API Name | Link | Purpose | API Key Required? |
-| :--- | :--- | :--- | :--- |
-| **Free Dictionary API** | https://dictionaryapi.dev/ | Fetch definitions, phonetics, and part-of-speech for unfamiliar words encountered during typing practice | No |
-| **ZenQuotes API** | https://zenquotes.io/ | Fetch inspirational/literary quotes as dynamic typing practice passages | No |
+Status: pending Member 2 implementation. The `dictionary_cache` database model exists. Timeout, normalization, caching, throttling and graceful fallback need implementation and tests. ZenQuotes is not included in Blueprint v1.0's selected scope and would require group agreement before adding it. Payments: not applicable.
 
-- **Failure Handling & Caching:** All external API calls live in `services/` using `requests.get(..., timeout=5)` with `raise_for_status()` wrapped in `try/except requests.RequestException`. Responses are cached in memory/database to respect rate limits and return a friendly fallback message if the upstream API is unavailable.
-- **Payments:** Not applicable (CS-27 does not collect payments).
+## 10. Installation and Run (Local)
 
----
+Windows PowerShell, from a fresh clone:
 
-## 9. Installation and Run (Local)
-
-```bash
-# 1. Clone the repository
-git clone <repository-url>
+```powershell
+git clone https://github.com/JesseZero2/typetrack-cs27.git
 cd typetrack-cs27
-
-# 2. Create and activate virtual environment (Python 3.11+)
+# Until the foundation PR is merged:
+git switch feature/project-foundation
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip list
+Copy-Item .env.example .env
+python -c "import secrets; print(secrets.token_hex(32))"
+```
 
-# 3. Install dependencies and verify installed modules
-pip install -r requirements.txt
-pip list
+Put the generated random value in `SECRET_KEY` in the private `.env` file. Leave `APP_ENV=development` and `DATABASE_URL` blank for local SQLite. Choose a private demo password of 12–128 characters or enter it interactively when seeding. Do not overwrite an existing `.env` when updating a clone.
 
-# 4. Configure environment variables
-cp .env.example .env
-
-# 5. Seed the database with sample data
+```powershell
+python -m flask --app app db upgrade
 python -m scripts.seed
-
-# 6. Run the processing pipeline manually (optional)
-python -m pipeline.run
-
-# 7. Run all unit tests
+python -m scripts.verify_seed
 python -m unittest discover -s tests -v
-
-# 8. Start the Flask development server
-flask --app app run --debug
-# (or: python app.py)
+python -m flask --app app run --port 8000
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Open http://127.0.0.1:8000 and http://127.0.0.1:8000/api/health. The current server returns JSON, not a completed UI. Stop it with Ctrl+C. The future `python -m pipeline.run` command is not yet available.
 
----
+## 11. Environment Variables
 
-## 10. Environment Variables
+See [.env.example](.env.example). Store actual values privately.
 
-Matches [`.env.example`](.env.example):
+| Variable | Purpose / local default |
+|---|---|
+| `APP_ENV` | `development`; use `production` only with appropriate hosting |
+| `SECRET_KEY` | Required private random Flask session signing secret |
+| `DATABASE_URL` | Empty for local SQLite (`sqlite:///typing_trainer.db`, in Flask instance directory); production requires PostgreSQL |
+| `DEMO_PASSWORD` | Private seed-account password; blank prompts interactively in local development |
+| `DICTIONARY_API_BASE_URL` | `https://api.dictionaryapi.dev/api/v2/entries/en` |
 
-| Variable | Description | Example / Default |
-| :--- | :--- | :--- |
-| `SECRET_KEY` | Flask session signing secret | `change-me-in-production` |
-| `DATABASE_URL` | SQLite or PostgreSQL connection URI | `sqlite:///instance/typetrack.db` |
-| `DICTIONARY_API_BASE_URL` | Base URL for Free Dictionary API | `https://api.dictionaryapi.dev/api/v2/entries/en` |
+Do not commit `.env`, private database files, real passwords, join codes or session tokens. Existing seed account passwords are not replaced by reseeding.
 
-> Never commit `.env` or real secrets to GitHub.
+## 12. Database Schema and Sample Data
 
----
+### Database schema (nine tables)
 
-## 11. Database Setup and Sample Data
+```mermaid
+erDiagram
+    USERS ||--o{ CLASSES : owns
+    USERS ||--o{ CLASS_MEMBERSHIPS : enrolls
+    CLASSES ||--o{ CLASS_MEMBERSHIPS : includes
+    USERS ||--o{ PRACTICE_TEXTS : creates
+    USERS ||--o{ TYPING_ATTEMPTS : performs
+    CLASSES o|--o{ TYPING_ATTEMPTS : associates
+    PRACTICE_TEXTS ||--o{ TYPING_ATTEMPTS : references
+    TYPING_ATTEMPTS ||--o{ CHARACTER_ERRORS : records
+    USERS o|--o{ PIPELINE_RUNS : initiates
+    TYPING_ATTEMPTS o|--o{ PIPELINE_RUNS : associates
+    PIPELINE_RUNS ||--o{ PIPELINE_STAGE_LOGS : contains
+    DICTIONARY_CACHE {
+        string word PK
+    }
+```
 
-### Seed Command
-```bash
+Simplified logical ERD based on Blueprint v1.0, pages 9–12: not a full column-level schema. Models and migrations are the physical schema source of truth. Review the full ERD during integration.
+
+| Table | Purpose | Verified foundation seed count |
+|---|---|---:|
+| `users` | Student and instructor accounts | 20 students + 20 instructors |
+| `classes` | Instructor-owned classrooms | 20 |
+| `class_memberships` | Enrollments | 60 |
+| `practice_texts` | Passages and fixed benchmarks | 30 |
+| `typing_attempts` | Assessments and immutable snapshots | Historical fixtures pending |
+| `character_errors` | Expected/actual character counts | Historical fixtures pending |
+| `pipeline_runs` | Pipeline execution records | Real fixture runs pending |
+| `pipeline_stage_logs` | Per-stage evidence | Real fixture logs pending |
+| `dictionary_cache` | Dictionary responses | Real lookups pending |
+
+Counts describe the fictional seed subset, not all local records. Separate manually created demo users/classes may exist. Group historical data must be generated through the working engine, not invented database rows. Blueprint targets: 120 completed fixture attempts, at least 240 grouped error rows, 120 real pipeline runs and 720 stage logs. The dictionary cache is populated only through real lookups.
+
+### Fixed benchmarks (included in the 30 passages)
+
+| Difficulty | Key | Revision |
+|---|---|---:|
+| Beginner | `cs27-beginner` | 1 |
+| Intermediate | `cs27-intermediate` | 1 |
+| Advanced | `cs27-advanced` | 1 |
+
+### Seed and test accounts
+
+```powershell
 python -m scripts.seed
+python -m scripts.verify_seed
+python -m scripts.provision_instructor
 ```
-Sample CSV passages are also stored in `data/raw/` (at least 20 rows). All user passwords are stored hashed.
 
-### Sample Data Counts (Minimum 20 per Role & Main Table)
+| Role | Example fictional seed account | Password |
+|---|---|---|
+| Student | `seed.student01@example.com` | Configured when seeding; shared privately |
+| Instructor | `seed.instructor01@example.com` | Configured when seeding; shared privately |
 
-| Table / Role | Minimum Required | Planned Seed Count |
-| :--- | :--- | :--- |
-| Users — `student` | 20 | 20+ |
-| Users — `instructor` | 20 | 20+ |
-| `passages` | 20 | 20+ |
-| `typing_sessions` | 20 | 20+ |
-| `pipeline_runs` | 20 | 20+ |
+Public registration cannot create instructors. Authorized maintainers use the provisioning CLI. Seed accounts are fictional and passwords are hashed. No actual passwords in this README.
 
-### Test Login Accounts (Demo Only)
-*(To be populated once `scripts/seed.py` is implemented.)*
+## 13. Testing
 
-| Role | Username | Password |
-| :--- | :--- | :--- |
-| Student | `student_demo` | *(see seed script)* |
-| Instructor | `instructor_demo` | *(see seed script)* |
-
----
-
-## 12. Testing
-
-Run the full test suite using Python's built-in `unittest` module:
-
-```bash
+```powershell
 python -m unittest discover -s tests -v
+python -m scripts.verify_seed
 ```
 
-### Coverage Plan
-- **Pipeline stages:** Positive, negative, and boundary test cases for `acquire`, `validate`, `clean`, `process`, and `store`.
-- **OOP & Inheritance:** Unit tests for domain models, protected/private attributes, and overridden `PipelineStage.run()` methods.
-- **Custom Exceptions:** `assertRaises` checks for all custom exception classes.
-- **REST API Endpoints:** `app.test_client()` tests verifying status codes (`200`, `201`, `204`, `400`, `401`, `404`) and JSON payloads.
-- **External API Mocking:** `unittest.mock.patch` for Free Dictionary API and ZenQuotes calls (success and timeout/error fallback paths).
+Verified December 4, 2026 at backend commit `978fdcd`:
 
-> *Test output (`docs/test-results.txt`) and screenshot will be added after implementation.*
+- 115 automated tests passed, no failures or errors, in 94.113 seconds.
+- 20/20 foundation seed verification checks passed.
+- Local live authentication, classroom and practice text workflows exercised.
+- Tests cover model constraints, registration, sessions, roles, ownership, CRUD, archiving, seeding, benchmark metadata, CSRF and authentication throttling/configuration.
 
----
+![Final backend tests](docs/screenshots/29_final_backend_test_results.png)
 
-## 13. Deployment
+See [test-results.txt](docs/test-results.txt). Pipeline stage tests, scoring, analytics, mocked and live dictionary calls, integration and hosted persistence tests remain pending. Configuration tests do not prove a live HTTPS/PostgreSQL deployment.
 
-- **Platform:** Render (free tier) / PythonAnywhere
-- **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `gunicorn app:app`
-- **Environment:** Variables from `.env.example` configured in the hosting dashboard.
-- **Free-Tier Notes:** Free web services sleep after inactivity (cold start ~30–60s) and have ephemeral local disks, so the app auto-seeds sample data on startup if the database is empty.
+## 14. Deployment
 
----
+Proposed: Render free web service with durable Neon PostgreSQL storage, subject to account/provider checks. The proposed URL is not confirmed live.
 
-## 14. AI Slop vs. Engineered Comparison
+- Planned build: install pinned dependencies, including the future production driver and Gunicorn.
+- Planned start: apply migrations, run controlled repeatable seed, and serve the Flask application factory (e.g. `gunicorn 'app:create_app()'`). Final command and dependencies require testing.
+- Set production environment and secrets privately; use HTTPS and a TLS database connection. Secure session cookies are configured for production.
+- Authentication throttling is currently in-memory, per process and per IP (20 login and 10 registration requests per 60 seconds). Shared rate-limit storage and trusted proxy setup require review if appropriate for hosting.
+- Free-tier sleep, quotas and local storage durability are not yet verified in this deployment. Record observed limits and restart persistence during integration.
 
-| Criterion | AI Slop Version (`ai-slop/`) | Engineered Version (`main`) |
-| :--- | :--- | :--- |
-| **Code Structure** | Monolithic single-file script | Modular `models/`, `pipeline/`, `services/`, `templates/`, `tests/` |
-| **Readability** | Generic names, duplicated blocks | PEP 8 naming, docstrings, shared helpers |
-| **Validation** | Trust client JSON directly | Dedicated `ValidateStage` with custom exceptions |
-| **Error Handling** | Unhandled 500 tracebacks | `try/except` with consistent JSON `{"error": ...}` and friendly UI states |
-| **Security** | Hardcoded secrets / raw SQL strings | `.env` config, hashed passwords, parameterized queries |
-| **Accessibility** | Low-contrast text, missing labels | Semantic HTML, ARIA labels, keyboard navigation |
-| **Responsiveness** | Fixed-width desktop layout | Mobile-friendly responsive CSS |
-| **Performance** | Uncached repeated external API calls | Cached dictionary/quote responses with 5s timeout |
-| **Tests** | None | `unittest` suite with mocked external APIs |
-| **Documentation** | None | Complete 17-section README, Mermaid diagrams, and `/architecture` page |
+Do not deploy with debug mode, local SQLite as persistent production storage, or public real credentials. Actual online verification and final deployment commands remain pending.
 
-> *Before/after screenshots and test comparison results will be added to `/compare` and `docs/screenshots/`.*
+## 15. AI Slop vs. Engineered Comparison
 
----
+The original comparison structure is retained below as an **evaluation plan**, not measured results. Preserve the actual unreviewed baseline before implementing improvements; compare the same UI and feature using matched screenshots and tests.
 
-## 15. AI Usage Disclosure
+| Criterion | Baseline to inspect | Engineered target / evidence |
+|---|---|---|
+| Code structure | Monolithic or duplicated code | Modular models, routes, services, pipeline, templates and tests |
+| Readability | Generic names or duplicated blocks | Clear names, docstrings and shared helpers |
+| Validation | Unvalidated client input | Dedicated validation and rejected invalid cases |
+| Error handling | Unhandled failures | Consistent JSON errors and friendly UI states |
+| Security | Unsafe secret handling or queries | Private configuration, password hashes and authorized ORM operations |
+| Accessibility | Labels, contrast and keyboard issues | Semantic HTML, labels, keyboard navigation |
+| Responsiveness | Fixed-width layout | Desktop and mobile comparison |
+| Performance | Repeated external calls | Cache and bounded network requests |
+| Tests | Actual baseline test outcomes | Engineered test outcomes on matched cases |
+| Documentation | Actual baseline documentation | Complete README and architecture page |
 
-- **Tools Used:** *(List AI coding assistants and design skills used during development, e.g., Google Antigravity, Free Claude Code, UI/UX skills.)*
-- **Purpose:** Boilerplate scaffolding, UI/UX critique and refinement, and documentation drafting. All generated code is reviewed, tested, and understood by every group member.
+Actual baseline preservation, screenshots, measured comparison and `/compare` are pending. No invented before/after evidence.
 
----
+## 16. AI Usage Disclosure
 
-## 16. Contributors
+- ChatGPT assisted Member 1 with planning, code generation/guidance, debugging, test design, code review and documentation.
+- The developer executed the local application and tests, collected screenshots, and managed Git commits.
+- All members should review, test and understand contributed code. Add the actual AI tools and purposes used by Members 2 and 3 before final submission; do not list unconfirmed tools as used.
 
-To be updated with official group members.
+## 17. Contributors
 
-| Name | GitHub Username | Role |
-| :--- | :--- | :--- |
-| *Member 1* | `@username1` | *Backend / Pipeline & Database* |
-| *Member 2* | `@username2` | *REST API & External API Integration* |
-| Jake Bernal | [@JakeBernal](https://github.com/JakeBernal) | Frontend UI/UX, Architecture & Testing |
+| Name | GitHub username | Role |
+|---|---|---|
+| Member 1 — official name to confirm | [@JesseZero2](https://github.com/JesseZero2) | Backend/database foundation, auth, migrations, seeding and CRUD; deployment coordination |
+| Member 2 — name to confirm | Username to confirm | Typing/scoring engine, pipeline, character error analysis, dictionary integration and tests |
+| Jake Bernal | [@JakeBernal](https://github.com/JakeBernal) | Frontend UI/UX, architecture, analytics and testing/integration |
+
+Member 1 branch: `feature/project-foundation`. Each member must use their own account, make meaningful commits, open their own PR and review another member's PR. Confirm official roster and workstream allocations before final submission.
+
+This README combines Jake's documentation draft (main commit `ea9dfa7`) with verified backend evidence and the group design baseline. Remaining planned sections must be updated as implementation and integration evidence becomes available.

@@ -1,0 +1,97 @@
+test_health_endpoint (test_app.TestApplication.test_health_endpoint)
+Check if the database connection works. ... ok
+test_home_route (test_app.TestApplication.test_home_route)
+Check if the main application route works. ... ok
+test_missing_secret_key (test_app.TestApplication.test_missing_secret_key)
+Reject application configuration without a secret. ... ok
+test_unknown_route (test_app.TestApplication.test_unknown_route)
+Check if an unknown page returns 404. ... ok
+test_duplicate_registration (test_auth.TestAuthentication.test_duplicate_registration) ... ok
+test_inactive_account (test_auth.TestAuthentication.test_inactive_account) ... ok
+test_instructor_login (test_auth.TestAuthentication.test_instructor_login) ... ok
+test_instructor_role_injection (test_auth.TestAuthentication.test_instructor_role_injection) ... ok
+test_invalid_content_type (test_auth.TestAuthentication.test_invalid_content_type) ... ok
+test_invalid_json (test_auth.TestAuthentication.test_invalid_json) ... ok
+test_invalid_registration (test_auth.TestAuthentication.test_invalid_registration) ... ok
+test_login_and_logout (test_auth.TestAuthentication.test_login_and_logout) ... ok
+test_missing_csrf_token (test_auth.TestAuthentication.test_missing_csrf_token) ... ok
+test_registration (test_auth.TestAuthentication.test_registration) ... ok
+test_unauthenticated_profile (test_auth.TestAuthentication.test_unauthenticated_profile) ... ok
+test_wrong_password (test_auth.TestAuthentication.test_wrong_password) ... ok
+test_class_list_permissions (test_classroom.TestClassroomAPI.test_class_list_permissions) ... ok
+test_create_class (test_classroom.TestClassroomAPI.test_create_class) ... ok
+test_duplicate_enrollment (test_classroom.TestClassroomAPI.test_duplicate_enrollment) ... ok
+test_instructor_cannot_join_class (test_classroom.TestClassroomAPI.test_instructor_cannot_join_class) ... ok
+test_invalid_class_input (test_classroom.TestClassroomAPI.test_invalid_class_input) ... ok
+test_invalid_join_code (test_classroom.TestClassroomAPI.test_invalid_join_code) ... ok
+test_invalid_pagination (test_classroom.TestClassroomAPI.test_invalid_pagination) ... ok
+test_join_class (test_classroom.TestClassroomAPI.test_join_class) ... ok
+test_missing_csrf (test_classroom.TestClassroomAPI.test_missing_csrf) ... ok
+test_other_instructor_cannot_view_members (test_classroom.TestClassroomAPI.test_other_instructor_cannot_view_members) ... ok
+test_owner_can_view_members (test_classroom.TestClassroomAPI.test_owner_can_view_members) ... ok
+test_student_cannot_create_class (test_classroom.TestClassroomAPI.test_student_cannot_create_class) ... ok
+test_student_cannot_view_members (test_classroom.TestClassroomAPI.test_student_cannot_view_members) ... ok
+test_unauthenticated_access (test_classroom.TestClassroomAPI.test_unauthenticated_access) ... ok
+test_unknown_join_code (test_classroom.TestClassroomAPI.test_unknown_join_code) ... ok
+test_valid_pagination (test_classroom.TestClassroomAPI.test_valid_pagination) ... ok
+test_create_classroom (test_models.TestModels.test_create_classroom) ... ok
+test_create_membership (test_models.TestModels.test_create_membership) ... ok
+test_create_user (test_models.TestModels.test_create_user) ... ok
+test_duplicate_email (test_models.TestModels.test_duplicate_email) ... ok
+test_duplicate_membership (test_models.TestModels.test_duplicate_membership) ... ok
+test_email_normalization (test_models.TestModels.test_email_normalization) ... ok
+test_empty_password (test_models.TestModels.test_empty_password) ... ok
+test_foreign_keys_enabled (test_models.TestModels.test_foreign_keys_enabled) ... ok
+test_invalid_foreign_key (test_models.TestModels.test_invalid_foreign_key) ... ok
+test_invalid_role (test_models.TestModels.test_invalid_role) ... ok
+test_password_hashing (test_models.TestModels.test_password_hashing) ... ok
+test_user_role_methods (test_models.TestModels.test_user_role_methods) ... ok
+test_cache_requires_found_payload (test_operation_models.TestOperationModels.test_cache_requires_found_payload) ... ok
+test_cache_word_normalization (test_operation_models.TestOperationModels.test_cache_word_normalization) ... ok
+test_create_pipeline_run (test_operation_models.TestOperationModels.test_create_pipeline_run) ... ok
+test_create_stage_log (test_operation_models.TestOperationModels.test_create_stage_log) ... ok
+test_duplicate_stage_log (test_operation_models.TestOperationModels.test_duplicate_stage_log) ... ok
+test_invalid_cache_expiration (test_operation_models.TestOperationModels.test_invalid_cache_expiration) ... ok
+test_invalid_dictionary_word (test_operation_models.TestOperationModels.test_invalid_dictionary_word) ... ok
+test_invalid_pipeline_actor (test_operation_models.TestOperationModels.test_invalid_pipeline_actor) ... ok
+test_invalid_pipeline_state (test_operation_models.TestOperationModels.test_invalid_pipeline_state) ... ok
+test_invalid_stage_values (test_operation_models.TestOperationModels.test_invalid_stage_values) ... ok
+test_not_found_cache (test_operation_models.TestOperationModels.test_not_found_cache) ... ok
+test_pipeline_log_cascade (test_operation_models.TestOperationModels.test_pipeline_log_cascade) ... ok
+test_archive_practice_text (test_typing_models.TestTypingModels.test_archive_practice_text) ... ok
+test_completed_attempt (test_typing_models.TestTypingModels.test_completed_attempt) ... ok
+test_create_character_error (test_typing_models.TestTypingModels.test_create_character_error) ... ok
+test_create_practice_text (test_typing_models.TestTypingModels.test_create_practice_text) ... ok
+test_create_started_attempt (test_typing_models.TestTypingModels.test_create_started_attempt) ... ok
+test_duplicate_character_error (test_typing_models.TestTypingModels.test_duplicate_character_error) ... ok
+test_incomplete_benchmark_pair (test_typing_models.TestTypingModels.test_incomplete_benchmark_pair) ... ok
+test_invalid_accuracy (test_typing_models.TestTypingModels.test_invalid_accuracy) ... ok
+test_invalid_character_error_count (test_typing_models.TestTypingModels.test_invalid_character_error_count) ... ok
+test_invalid_difficulty (test_typing_models.TestTypingModels.test_invalid_difficulty) ... ok
+test_invalid_duration (test_typing_models.TestTypingModels.test_invalid_duration) ... ok
+test_missing_completed_scores (test_typing_models.TestTypingModels.test_missing_completed_scores) ... ok
+test_ranked_attempt_requires_class_and_benchmark (test_typing_models.TestTypingModels.test_ranked_attempt_requires_class_and_benchmark) ... ok
+test_snapshot_preserves_original_text (test_typing_models.TestTypingModels.test_snapshot_preserves_original_text) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 32.299s
+
+OK
+
+=== FINAL MEMBER 1 BACKEND VERIFICATION ===
+Date: December 4, 2026
+Backend commit: 978fdcd
+
+Ran 115 tests in 94.113s
+OK
+
+Passed: 115
+Failures: 0
+Errors: 0
+Seed verification: 20/20
+Fixed benchmarks: 3/3
+Database tables: 9/9
+
+Evidence:
+docs/screenshots/28_security_test_results.png
+docs/screenshots/29_final_backend_test_results.png
