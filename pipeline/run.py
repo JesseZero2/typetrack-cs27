@@ -250,3 +250,9 @@ def run_submission(
     }
 
     return PipelineRunner().execute(context)
+
+
+if __name__ == "__main__":
+    from pipeline.cli import main
+
+    raise SystemExit(main())

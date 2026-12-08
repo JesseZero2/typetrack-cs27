@@ -1,0 +1,49 @@
+
+{
+    "student_email": "seed.student01@example.com",
+    "benchmark_key": "cs27-beginner",
+    "duration_seconds": 30,
+    "events": [
+        {
+            "seq": 1,
+            "t_ms": 100,
+            "type": "char",
+            "char": "L"
+        },
+        {
+            "seq": 2,
+            "t_ms": 200,
+            "type": "char",
+            "char": "e"
+        },
+        {
+            "seq": 3,
+            "t_ms": 300,
+            "type": "char",
+            "char": "x"
+        },
+        {
+            "seq": 4,
+            "t_ms": 400,
+            "type": "backspace"
+        },
+        {
+            "seq": 5,
+            "t_ms": 500,
+            "type": "char",
+            "char": "a"
+        },
+        {
+            "seq": 6,
+            "t_ms": 600,
+            "type": "char",
+            "char": "r"
+        },
+        {
+            "seq": 7,
+            "t_ms": 700,
+            "type": "char",
+            "char": "n"
+        }
+    ]
+}
