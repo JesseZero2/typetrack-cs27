@@ -38,10 +38,20 @@ def replay_events(target_text, events, elapsed_ms):
     correct_keystrokes = 0
     previous_time = 0
 
-    for position, event in enumerate(events, start=1):
+    position = 0
+    stream_error = None
 
+    # Consume events sequentially using a while loop.
+    while position < len(events):
+
+        event = events[position]
+
+        position += 1
+
+        # Stop replay immediately on a malformed event.
         if not isinstance(event, dict):
-            raise ValueError("Invalid event.")
+            stream_error = "Invalid event."
+            break
 
         sequence = event.get("seq")
         timestamp = event.get("t_ms")
@@ -111,6 +121,11 @@ def replay_events(target_text, events, elapsed_ms):
 
         buffer.append(char)
 
+    # Reject the entire malformed stream.
+    # Never return a partially processed successful result.
+    if stream_error is not None:
+        raise ValueError(stream_error)
+
     typed_text = "".join(buffer)
 
     # Count correct characters remaining in the final buffer.
@@ -140,6 +155,7 @@ class CleanStage(PipelineStage):
         super().__init__("clean")
 
     def run(self, context):
+
         attempt = context["attempt"]
 
         try:
@@ -150,6 +166,7 @@ class CleanStage(PipelineStage):
             )
 
         except ValueError as error:
+
             raise ValidationError(
                 str(error),
                 "invalid_events"

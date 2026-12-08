@@ -21,6 +21,7 @@ from models import (
 )
 
 from services.attempt_service import start_attempt
+from services.time_format import format_duration
 from pipeline.run import run_submission
 
 
@@ -293,6 +294,7 @@ def display_execution(context, output_path):
     print("\n=== TYPING RESULT ===")
 
     print(f"Attempt ID: {result['id']}")
+    print("Configured duration:", format_duration(result["duration_seconds"]))
     print(f"WPM: {result['wpm']:.2f}")
     print(f"Accuracy: {result['accuracy']:.2f}%")
 
