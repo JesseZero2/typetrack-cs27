@@ -11,6 +11,7 @@ from flask_login import current_user, login_required
 
 from routes.auth import require_json
 from services.attempt_service import start_attempt
+from services.attempt_lifecycle import get_attempt_result
 from pipeline.run import run_submission
 
 
@@ -36,6 +37,8 @@ def submission_received_at():
 @attempt_api.post("/attempts")
 @login_required
 def post_attempt():
+    """Initialize a new typing attempt."""
+
     result = start_attempt(
         current_user,
         require_json()
@@ -59,3 +62,16 @@ def put_attempt(attempt_id):
     )
 
     return jsonify(context["result"]), 200
+
+
+@attempt_api.get("/attempts/<int:attempt_id>")
+@login_required
+def get_attempt(attempt_id):
+    """Retrieve an authorized typing attempt result."""
+
+    result = get_attempt_result(
+        current_user,
+        attempt_id
+    )
+
+    return jsonify(result), 200
