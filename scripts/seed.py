@@ -271,7 +271,7 @@ def seed_data(password):
             "sample_classrooms": len(classrooms),
             "sample_memberships": memberships,
             "sample_practice_texts": practice_texts
-                }
+        }
 
 
 def main():
