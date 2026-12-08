@@ -1,0 +1,26 @@
+{
+    "run_id": 2,
+    "origin": "cli",
+    "is_demo": true,
+    "result": {
+        "id": 2,
+        "status": "completed",
+        "mode": "practice",
+        "duration_seconds": 30,
+        "elapsed_ms": 30000,
+        "wpm": 2.0,
+        "accuracy": 83.3333,
+        "total_keystrokes": 6,
+        "correct_keystrokes": 5,
+        "incorrect_chars": 1,
+        "correct_final_chars": 5,
+        "rank_eligible": false,
+        "errors": [
+            {
+                "expected_char": "a",
+                "actual_char": "x",
+                "error_count": 1
+            }
+        ]
+    }
+}

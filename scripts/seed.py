@@ -289,9 +289,9 @@ def main():
             print("Error: DEMO_PASSWORD must be configured.")
             return 1
 
-    password = getpass(
-        "Enter a password for new sample accounts: "
-    )
+        password = getpass(
+            "Enter a password for new sample accounts: "
+        )
 
     with app.app_context():
         try:
