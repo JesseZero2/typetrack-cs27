@@ -1,14 +1,22 @@
-﻿
-# TypeTrack CS-27 â€” Processing Pipeline
 
-**Course:** ELEC 4 â€” Python Programming  
-**Project:** Typing Speed and Accuracy Trainer  
-**Instructor:** Carl Gustaf Patrik B. Ferrer  
-**Developer:** John Nicole Adolfo  
-**Responsibility:** Member 2 â€” Typing Engine and Processing Pipeline  
-**GitHub:** adolfojohn29-blip  
-**Branch:** feature/typing-pipeline  
-**Last updated:** December 8, 2026  
+# TypeTrack CS-27 — Processing Pipeline
+
+**Course:** ELEC 4 — Python Programming
+
+**Project:** Typing Speed and Accuracy Trainer
+
+**Instructor:** Carl Gustaf Patrik B. Ferrer
+
+**Developer:** John Nicole Adolfo
+
+**Responsibility:** Member 2 — Typing Engine and Processing Pipeline
+
+**GitHub:** adolfojohn29-blip
+
+**Branch:** feature/typing-pipeline
+
+**Last updated:** December 8, 2026
+
 
 ---
 
@@ -473,4 +481,3 @@ Relevant pages:
 - Page 22: Repository structure and local setup.
 - Page 23: Automated acceptance tests.
 - Page 26: README, GitHub workflow and presentation.
-
