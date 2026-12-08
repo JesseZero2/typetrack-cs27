@@ -11,7 +11,12 @@ from flask_login import current_user, login_required
 
 from routes.auth import require_json
 from services.attempt_service import start_attempt
-from services.attempt_lifecycle import get_attempt_result
+
+from services.attempt_lifecycle import (
+    get_attempt_result,
+    cancel_attempt
+)
+
 from pipeline.run import run_submission
 
 
@@ -29,7 +34,7 @@ def prevent_caching(response):
 
 
 def submission_received_at():
-    """Capture the submission time using the server clock."""
+    """Capture request time using the server clock."""
 
     return datetime.now(timezone.utc)
 
@@ -71,7 +76,22 @@ def get_attempt(attempt_id):
 
     result = get_attempt_result(
         current_user,
-        attempt_id
+        attempt_id,
+        now=submission_received_at()
     )
 
     return jsonify(result), 200
+
+
+@attempt_api.delete("/attempts/<int:attempt_id>")
+@login_required
+def delete_attempt(attempt_id):
+    """Cancel an unfinished typing attempt."""
+
+    cancel_attempt(
+        current_user,
+        attempt_id,
+        now=submission_received_at()
+    )
+
+    return "", 204
