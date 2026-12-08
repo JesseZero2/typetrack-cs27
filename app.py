@@ -14,6 +14,7 @@ from extensions import db, migrate, login_manager, csrf
 from routes.auth import register_auth
 from routes.classroom import classroom_api
 from routes.practice_text import practice_text_api
+from routes.attempts import attempt_api
 
 # Register database models for SQLAlchemy and migrations
 import models  # noqa: F401
@@ -52,6 +53,7 @@ def create_app(test_config=None):
     # Register classroom API routes
     app.register_blueprint(classroom_api)
     app.register_blueprint(practice_text_api)
+    app.register_blueprint(attempt_api)
 
     # Basic application route
     @app.get("/")
