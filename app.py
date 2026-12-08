@@ -19,6 +19,7 @@ from routes.attempts import attempt_api
 
 # Member 2 - Pipeline diagnostics integration
 from routes.pipeline import pipeline_api
+from routes.dictionary import dictionary_api
 
 # Register database models for SQLAlchemy and migrations
 import models  # noqa: F401
@@ -61,6 +62,7 @@ def create_app(test_config=None):
 
     # Register pipeline diagnostics API
     app.register_blueprint(pipeline_api)
+    app.register_blueprint(dictionary_api)
 
     # Basic application route
     @app.get("/")
