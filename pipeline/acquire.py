@@ -4,7 +4,7 @@
 # Member 2 - Pipeline Acquire Stage
 # Date: December 8, 2026
 
-from exceptions import ApiError
+from exceptions import ApiError, AccessDenied
 from extensions import db
 from models import TypingAttempt
 from pipeline.base import PipelineStage
@@ -19,9 +19,23 @@ class AcquireStage(PipelineStage):
         super().__init__("acquire")
 
     def run(self, context):
+
         actor = context["actor"]
 
-        require_role(actor, "student")
+        try:
+            require_role(actor, "student")
+
+        except ApiError as error:
+
+            if error.status == 403:
+
+                raise AccessDenied(
+                    error.message,
+                    error.code,
+                    error.status
+                ) from error
+
+            raise
 
         attempt_id = validate_id(
             context["requested_id"]
@@ -32,11 +46,17 @@ class AcquireStage(PipelineStage):
             attempt_id
         )
 
-        if (
-            attempt is None
-            or attempt.student_id != actor.id
-        ):
+        if attempt is None:
+
             raise ApiError(
+                "Typing attempt not found.",
+                "attempt_not_found",
+                404
+            )
+
+        if attempt.student_id != actor.id:
+
+            raise AccessDenied(
                 "Typing attempt not found.",
                 "attempt_not_found",
                 404
