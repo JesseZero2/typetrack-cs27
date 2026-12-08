@@ -1,7 +1,14 @@
+
 # TypeTrack - CS-27
 # Developer: John Nicole Adolfo
 # Member 2 - Character Event Replay
 # Date: December 8, 2026
+
+from pipeline.base import PipelineStage
+from pipeline.validate import (
+    ValidationError,
+    validate_early_finish
+)
 
 
 def replay_events(target_text, events, elapsed_ms):
@@ -61,6 +68,7 @@ def replay_events(target_text, events, elapsed_ms):
 
         previous_time = timestamp
 
+        # Handle backspace without adding a scored keystroke.
         if event_type == "backspace":
 
             if set(event) != {"seq", "t_ms", "type"}:
@@ -105,6 +113,7 @@ def replay_events(target_text, events, elapsed_ms):
 
     typed_text = "".join(buffer)
 
+    # Count correct characters remaining in the final buffer.
     correct_final_chars = sum(
         actual == expected
         for actual, expected in zip(
@@ -122,3 +131,37 @@ def replay_events(target_text, events, elapsed_ms):
         "correct_final_chars": correct_final_chars,
         "errors": errors
     }
+
+
+class CleanStage(PipelineStage):
+    """Replay validated events and reconstruct typed text."""
+
+    def __init__(self):
+        super().__init__("clean")
+
+    def run(self, context):
+        attempt = context["attempt"]
+
+        try:
+            replay = replay_events(
+                attempt.target_text_snapshot,
+                context["events"],
+                context["elapsed_ms"]
+            )
+
+        except ValueError as error:
+            raise ValidationError(
+                str(error),
+                "invalid_events"
+            ) from error
+
+        validate_early_finish(
+            replay["typed_text"],
+            attempt.target_text_snapshot,
+            context["elapsed_ms"],
+            attempt.duration_seconds
+        )
+
+        context["replay"] = replay
+
+        return context

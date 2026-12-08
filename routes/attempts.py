@@ -1,13 +1,17 @@
+
 # TypeTrack - CS-27
 # Developer: John Nicole Adolfo
 # Member 2 - Typing Attempt API
 # Date: December 8, 2026
+
+from datetime import datetime, timezone
 
 from flask import Blueprint, jsonify
 from flask_login import current_user, login_required
 
 from routes.auth import require_json
 from services.attempt_service import start_attempt
+from pipeline.run import run_submission
 
 
 attempt_api = Blueprint(
@@ -23,6 +27,12 @@ def prevent_caching(response):
     return response
 
 
+def submission_received_at():
+    """Capture the submission time using the server clock."""
+
+    return datetime.now(timezone.utc)
+
+
 @attempt_api.post("/attempts")
 @login_required
 def post_attempt():
@@ -32,3 +42,20 @@ def post_attempt():
     )
 
     return jsonify(result), 201
+
+
+@attempt_api.put("/attempts/<int:attempt_id>")
+@login_required
+def put_attempt(attempt_id):
+    """Submit a typing attempt for official processing."""
+
+    received_at = submission_received_at()
+
+    context = run_submission(
+        actor=current_user,
+        attempt_id=attempt_id,
+        load_data=require_json,
+        received_at=received_at
+    )
+
+    return jsonify(context["result"]), 200
