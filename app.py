@@ -1,3 +1,4 @@
+
 # TypeTrack - CS-27
 # Main Flask application
 # ELEC4 Python Case Study Project
@@ -15,6 +16,9 @@ from routes.auth import register_auth
 from routes.classroom import classroom_api
 from routes.practice_text import practice_text_api
 from routes.attempts import attempt_api
+
+# Member 2 - Pipeline diagnostics integration
+from routes.pipeline import pipeline_api
 
 # Register database models for SQLAlchemy and migrations
 import models  # noqa: F401
@@ -55,6 +59,9 @@ def create_app(test_config=None):
     app.register_blueprint(practice_text_api)
     app.register_blueprint(attempt_api)
 
+    # Register pipeline diagnostics API
+    app.register_blueprint(pipeline_api)
+
     # Basic application route
     @app.get("/")
     def home():
@@ -77,7 +84,9 @@ def create_app(test_config=None):
             }), 200
 
         except SQLAlchemyError:
-            app.logger.exception("Database connection failed.")
+            app.logger.exception(
+                "Database connection failed."
+            )
 
             return jsonify({
                 "error": "Database unavailable"
