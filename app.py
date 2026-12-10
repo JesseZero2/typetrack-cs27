@@ -21,6 +21,9 @@ from routes.attempts import attempt_api
 from routes.pipeline import pipeline_api
 from routes.dictionary import dictionary_api
 
+# Member 3 - Frontend integration
+from typetrack_ui import register_ui
+
 # Register database models for SQLAlchemy and migrations
 import models  # noqa: F401
 
@@ -64,16 +67,6 @@ def create_app(test_config=None):
     app.register_blueprint(pipeline_api)
     app.register_blueprint(dictionary_api)
 
-    # Basic application route
-    @app.get("/")
-    def home():
-        return jsonify({
-            "system": "TypeTrack",
-            "case_study": "CS-27",
-            "description": "Typing Speed and Accuracy Trainer",
-            "status": "running"
-        })
-
     # Application and database health check
     @app.get("/api/health")
     def health():
@@ -93,6 +86,9 @@ def create_app(test_config=None):
             return jsonify({
                 "error": "Database unavailable"
             }), 503
+
+    # Member 3 - Register frontend pages
+    register_ui(app)
 
     return app
 
