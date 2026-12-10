@@ -1,1 +1,41 @@
-{% extends 'tt/base.html' %}{% block dashboard %}<div class="page-heading"><p class="eyebrow">TRAINING // ACTIVE SESSION</p><h1>TYPING ARENA.</h1><p id="typing-status" role="status">Waiting for server-issued attempt.</p></div><section class="metrics three"><article class="metric"><span>TIME LEFT</span><strong id="timer" aria-label="Time remaining">--:--</strong></article><article class="metric"><span>CHARACTERS</span><strong id="character-count">0 / —</strong></article><article class="metric"><span>DIFFICULTY</span><strong id="test-difficulty">—</strong></article></section><progress id="typing-progress" max="100" value="0" aria-label="Typing completion"></progress><section class="panel typing-panel"><p class="eyebrow">SERVER TARGET // TYPE EXACTLY</p><div id="target" class="target" aria-label="Target text">No target loaded.</div><label for="typing-input">Type here (keyboard input only)</label><textarea id="typing-input" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" disabled></textarea><div class="legend"><span class="correct">✓ Correct</span><span class="wrong">× Incorrect</span><span>▏ Current character</span></div><div class="actions"><button id="submit-attempt" class="btn" disabled>Submit</button><button id="cancel-attempt" class="outline" disabled>Cancel</button><a href="/practice">Back to setup</a></div></section>{% endblock %}
+{% extends 'tt/base.html' %}
+{% block dashboard %}
+<div class="page-heading">
+<p class="eyebrow">TRAINING // ACTIVE SESSION</p>
+<h1>TYPING ARENA.</h1>
+<p id="typing-status" role="status">Waiting for server-issued attempt.</p>
+</div>
+<section class="metrics three">
+<article class="metric">
+<span>TIME LEFT</span>
+<strong id="timer" aria-label="Time remaining">--:--</strong>
+</article>
+<article class="metric">
+<span>CHARACTERS</span>
+<strong id="character-count">0 / —</strong>
+</article>
+<article class="metric">
+<span>DIFFICULTY</span>
+<strong id="test-difficulty">—</strong>
+</article>
+</section>
+<progress id="typing-progress" max="100" value="0" aria-label="Typing completion">
+</progress>
+<section class="panel typing-panel">
+<p class="eyebrow">SERVER TARGET // TYPE EXACTLY</p>
+<div id="target" class="target" aria-label="Target text">No target loaded.</div>
+<label for="typing-input">Type here (keyboard input only)</label>
+<textarea id="typing-input" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" disabled>
+</textarea>
+<div class="legend">
+<span class="correct">✓ Correct</span>
+<span class="wrong">× Incorrect</span>
+<span>▏ Current character</span>
+</div>
+<div class="actions">
+<button type="button" id="submit-attempt" class="btn" disabled>Submit</button>
+<button type="button" id="cancel-attempt" class="outline" disabled>Cancel</button>
+<a href="/practice">Back to setup</a>
+</div>
+</section>
+{% endblock %}

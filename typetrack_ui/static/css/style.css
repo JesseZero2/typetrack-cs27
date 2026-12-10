@@ -38,6 +38,20 @@ textarea {
 }
 button,
 a,
+.btn,
+.outline,
+.nav-button {
+    -webkit-tap-highlight-color: transparent;
+}
+button {
+    appearance: none;
+}
+button {
+    border-radius: 0;
+    line-height: 1.2;
+}
+button,
+a,
 input,
 textarea,
 select {

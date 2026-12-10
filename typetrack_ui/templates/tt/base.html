@@ -1,108 +1,150 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{{ title }} // TypeTrack</title>
-        <link
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ title }} // TypeTrack</title>
+<link
             rel="stylesheet"
             href="{{ url_for('typetrack_ui.static', filename='css/style.css') }}"
         />
-        <script
+<script
             type="module"
             src="{{ url_for('typetrack_ui.static', filename='js/main.js') }}"
-        ></script>
-    </head>
-    <body
+        >
+</script>
+</head>
+<body
         data-page="{{ page }}"
         data-required-role="{{ role }}"
         data-attempt-id="{{ attempt_id }}"
         data-preview="{{ 'true' if preview else 'false' }}"
     >
-        <a class="skip" href="#content">Skip to content</a>
-        {% if preview %}
-        <div class="preview">
+<a class="skip" href="#content">Skip to content</a>
+{% if preview %}
+<div class="preview">
             LOCAL DESIGN PREVIEW // API unavailable. No live authentication, scores or reports.
         </div>
-        {% endif %} {% if role == 'public' %}
-        <header class="public-nav">
-            <a href="/" class="brand"><span class="brand-mark">T</span> TYPE<span>//</span>TRACK</a>
-            <nav aria-label="Public navigation">
-                <a href="/architecture">Architecture</a><a href="/compare">AI comparison</a
-                ><a class="btn small" href="/login">Sign in ↗</a>
-            </nav>
-        </header>
-        <main id="content" class="public-content">{% block public %}{% endblock %}</main>
-        {% else %}
-        <div class="shell">
-            <aside class="sidebar" id="sidebar">
-                <a href="/" class="brand"
-                    ><span class="brand-mark">T</span> TYPE<span>//</span>TRACK</a
+{% endif %}
+{% if role == 'public' %}
+<header class="public-nav">
+<a href="/" class="brand">
+<span class="brand-mark">T</span> TYPE<span>//</span>TRACK</a>
+<nav aria-label="Public navigation">
+<a href="/architecture">Architecture</a>
+<a href="/compare">AI comparison</a
                 >
-                <div class="side-label">01 // WORKSPACE</div>
-                <nav aria-label="Dashboard navigation" id="role-nav">
-                    <div data-nav="student" {% if role == 'instructor' %}hidden{% endif %}>
-                        <a href="/student/dashboard" data-match="student">◈ <span>Overview</span></a
-                        ><a href="/practice" data-match="practice,typing,results"
-                            >⌖ <span>Training arena</span></a
-                        ><a href="/progress" data-match="progress">▥ <span>Performance</span></a
-                        ><a href="/leaderboard" data-match="leaderboard">♜ <span>Rankings</span></a
-                        ><a href="/student/dashboard#classes">⊞ <span>My classes</span></a>
-                    </div>
-                    <div data-nav="instructor" {% if role != 'instructor' %}hidden{% endif %}>
-                        <a href="/instructor/dashboard" data-match="instructor"
-                            >◈ <span>Command center</span></a
-                        ><a href="/instructor/classes" data-match="classes"
-                            >⊞ <span>Class management</span></a
-                        ><a href="/instructor/classes#reports">▥ <span>Student reports</span></a
-                        ><a href="/instructor/practice-texts" data-match="passages"
-                            >▤ <span>Training library</span></a
+<a class="btn small" href="/login">Sign in ↗</a>
+</nav>
+</header>
+<main id="content" class="public-content">
+{% block public %}
+{% endblock %}
+</main>
+{% else %}
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a href="/" class="brand"
+                    >
+<span class="brand-mark">T</span> TYPE<span>//</span>TRACK</a
+                >
+<div class="side-label">01 // WORKSPACE</div>
+<nav aria-label="Dashboard navigation" id="role-nav">
+<div data-nav="student" {% if role == 'instructor' %}hidden{% endif %}>
+<a href="/student/dashboard" data-match="student">◈ <span>Overview</span>
+</a
                         >
-                    </div>
-                </nav>
-                <div class="side-label">02 // SYSTEM</div>
-                <nav aria-label="System navigation">
-                    <button class="nav-button" id="open-dictionary">
-                        ◇ <span>Dictionary</span></button
-                    ><a href="/pipeline" data-match="pipeline">⟐ <span>Diagnostics</span></a
-                    ><a href="/architecture">⌘ <span>Architecture</span></a
-                    ><a href="/compare">⇄ <span>AI comparison</span></a>
-                </nav>
-                <div class="side-bottom">
-                    <span id="identity">Session not loaded</span
-                    ><button class="nav-button" id="logout">↪ <span>Sign out</span></button>
-                </div>
-            </aside>
-            <div class="workspace">
-                <header class="topbar">
-                    <button
+<a href="/practice" data-match="practice,typing,results"
+                            >⌖ <span>Training arena</span>
+</a
+                        >
+<a href="/progress" data-match="progress">▥ <span>Performance</span>
+</a
+                        >
+<a href="/leaderboard" data-match="leaderboard">♜ <span>Rankings</span>
+</a
+                        >
+<a href="/student/dashboard#classes">⊞ <span>My classes</span>
+</a>
+</div>
+<div data-nav="instructor" {% if role != 'instructor' %}hidden{% endif %}>
+<a href="/instructor/dashboard" data-match="instructor"
+                            >◈ <span>Command center</span>
+</a
+                        >
+<a href="/instructor/classes" data-match="classes"
+                            >⊞ <span>Class management</span>
+</a
+                        >
+<a href="/instructor/classes#reports">▥ <span>Student reports</span>
+</a
+                        >
+<a href="/instructor/practice-texts" data-match="passages"
+                            >▤ <span>Training library</span>
+</a
+                        >
+</div>
+</nav>
+<div class="side-label">02 // SYSTEM</div>
+<nav aria-label="System navigation">
+<button type="button" class="nav-button" id="open-dictionary">
+                        ◇ <span>Dictionary</span>
+</button
+                    >
+<a href="/pipeline" data-match="pipeline">⟐ <span>Diagnostics</span>
+</a
+                    >
+<a href="/architecture">⌘ <span>Architecture</span>
+</a
+                    >
+<a href="/compare">⇄ <span>AI comparison</span>
+</a>
+</nav>
+<div class="side-bottom">
+<span id="identity">Session not loaded</span
+                    >
+<button type="button" class="nav-button" id="logout">↪ <span>Sign out</span>
+</button>
+</div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<button
+                        type="button"
                         id="menu-toggle"
                         class="outline small"
                         aria-controls="sidebar"
                         aria-expanded="false"
                     >
                         ☰ Menu</button
-                    ><span>SYSTEM / {{ title|upper }}</span
-                    ><span class="connection" id="connection">● CONNECTING</span>
-                </header>
-                <main id="content" class="content">
-                    <div class="notice" id="global-notice" role="status" hidden></div>
-                    {% block dashboard %}{% endblock %}
-                </main>
-            </div>
-        </div>
-        <dialog id="dictionary-dialog">
-            <form method="dialog">
-                <button class="outline small close" aria-label="Close dictionary">×</button>
-            </form>
-            <h2>Dictionary // lookup</h2>
-            <form id="dictionary-form">
-                <label>Word<input name="word" required maxlength="100" autocomplete="off" /></label
-                ><button class="btn">Look up</button>
-            </form>
-            <div id="dictionary-output" class="notice" role="status">Enter a word to begin.</div>
-        </dialog>
-        {% endif %}
-        <footer>TYPE//TRACK <span>CS-27 · ELEC 4 — Python Programming</span></footer>
-    </body>
+                    >
+<span>SYSTEM / {{ title|upper }}</span
+                    >
+<span class="connection" id="connection">● CONNECTING</span>
+</header>
+<main id="content" class="content">
+<div class="notice" id="global-notice" role="status" hidden>
+</div>
+{% block dashboard %}
+{% endblock %}
+</main>
+</div>
+</div>
+<dialog id="dictionary-dialog">
+<form method="dialog">
+<button type="submit" class="outline small close" aria-label="Close dictionary">×</button>
+</form>
+<h2>Dictionary // lookup</h2>
+<form id="dictionary-form">
+<label>Word<input name="word" required maxlength="100" autocomplete="off" />
+</label
+                >
+<button type="submit" class="btn">Look up</button>
+</form>
+<div id="dictionary-output" class="notice" role="status">Enter a word to begin.</div>
+</dialog>
+{% endif %}
+<footer>TYPE//TRACK <span>CS-27 · ELEC 4 — Python Programming</span>
+</footer>
+</body>
 </html>

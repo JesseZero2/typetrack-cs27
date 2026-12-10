@@ -1,1 +1,33 @@
-{% extends 'tt/base.html' %}{% block dashboard %}<div class="page-heading"><p class="eyebrow">COMPETITIVE // CLASS BENCHMARK</p><h1>THE LEADERBOARD.</h1><p>Eligible comparable ranked attempts only.</p></div><section class="panel"><form id="rank-filter" class="filters"><label>Class<select name="class_id" id="rank-class" required></select></label><label>Difficulty<select name="difficulty"><option>beginner</option><option>intermediate</option><option>advanced</option></select></label><button class="btn">Load rankings</button></form><p id="rank-benchmark" class="notice">Select a class.</p></section><div class="podium" id="podium"><div>02<br>—</div><div>01<br>—</div><div>03<br>—</div></div><section class="panel"><h2>Class rankings</h2><div id="rank-table" class="table-wrap"></div></section>{% endblock %}
+{% extends 'tt/base.html' %}
+{% block dashboard %}
+<div class="page-heading">
+<p class="eyebrow">COMPETITIVE // CLASS BENCHMARK</p>
+<h1>THE LEADERBOARD.</h1>
+<p>Eligible comparable ranked attempts only.</p>
+</div>
+<section class="panel">
+<form id="rank-filter" class="filters">
+<label>Class<select name="class_id" id="rank-class" required>
+</select>
+</label>
+<label>Difficulty<select name="difficulty">
+<option>beginner</option>
+<option>intermediate</option>
+<option>advanced</option>
+</select>
+</label>
+<button type="submit" class="btn">Load rankings</button>
+</form>
+<p id="rank-benchmark" class="notice">Select a class.</p>
+</section>
+<div class="podium" id="podium">
+<div>02<br>—</div>
+<div>01<br>—</div>
+<div>03<br>—</div>
+</div>
+<section class="panel">
+<h2>Class rankings</h2>
+<div id="rank-table" class="table-wrap">
+</div>
+</section>
+{% endblock %}

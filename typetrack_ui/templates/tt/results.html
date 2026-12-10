@@ -1,1 +1,24 @@
-{% extends 'tt/base.html' %}{% block dashboard %}<div class="page-heading"><p class="eyebrow">MISSION // DEBRIEF</p><h1>YOUR RESULTS.</h1><p id="result-state" role="status">Loading stored result…</p></div><div class="metrics" id="result-metrics"></div><section class="panel"><h2>Character error analysis</h2><div id="result-errors" class="table-wrap"></div></section><section class="panel"><h2>Dictionary lookup</h2><p>Review unfamiliar words with definitions from the connected dictionary.</p><button class="outline" data-dictionary>Open dictionary</button></section><div class="actions"><a href="/practice" class="btn">Try again ↗</a><a href="/progress" class="outline">View progress</a></div>{% endblock %}
+{% extends 'tt/base.html' %}
+{% block dashboard %}
+<div class="page-heading">
+<p class="eyebrow">MISSION // DEBRIEF</p>
+<h1>YOUR RESULTS.</h1>
+<p id="result-state" role="status">Loading stored result…</p>
+</div>
+<div class="metrics" id="result-metrics">
+</div>
+<section class="panel">
+<h2>Character error analysis</h2>
+<div id="result-errors" class="table-wrap">
+</div>
+</section>
+<section class="panel">
+<h2>Dictionary lookup</h2>
+<p>Review unfamiliar words with definitions from the connected dictionary.</p>
+<button type="button" class="outline" data-dictionary>Open dictionary</button>
+</section>
+<div class="actions">
+<a href="/practice" class="btn">Try again ↗</a>
+<a href="/progress" class="outline">View progress</a>
+</div>
+{% endblock %}

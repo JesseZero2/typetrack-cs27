@@ -1,4 +1,52 @@
-{% extends 'tt/base.html' %}{% block public %}
-<section class="hero"><div><p class="eyebrow">01 // THE TYPING EXPERIENCE</p><h1>EVERY<br>KEYSTROKE<br><em>COUNTS.</em></h1><p class="lead">Master your speed. Sharpen your accuracy. Push beyond your limits.</p><div class="actions"><a href="/register" class="btn">Enter the arena ↗</a><a href="/login" class="outline">Sign in</a></div></div><div class="hero-art"><div class="art-meta">TRAINING SYSTEM <span>TT / 027</span></div><div class="crosshair">⌖</div><div class="keyboard" aria-hidden="true">{% for row in ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'] %}<div>{% for key in row %}<span class="{{ 'active-key' if key in 'ASDF' else '' }}">{{key}}</span>{% endfor %}</div>{% endfor %}<div><span class="space-key">SPACE</span></div></div><div class="art-meta">SPEED // PRECISION <span>ONLINE TRAINING</span></div></div></section>
-<section class="feature-grid"><article class="panel"><p class="eyebrow">01 / SPEED</p><h2>Build your pace</h2><p>Practice with multiple difficulty levels and timed sessions.</p></article><article class="panel"><p class="eyebrow">02 / PRECISION</p><h2>Improve accuracy</h2><p>Review your character errors and monitor real progress.</p></article><article class="panel"><p class="eyebrow">03 / RANKED</p><h2>Compete fairly</h2><p>Compare eligible benchmark attempts within your class.</p></article></section>
+{% extends 'tt/base.html' %}
+{% block public %}
+<section class="hero">
+<div>
+<p class="eyebrow">01 // THE TYPING EXPERIENCE</p>
+<h1>EVERY<br>KEYSTROKE<br>
+<em>COUNTS.</em>
+</h1>
+<p class="lead">Master your speed. Sharpen your accuracy. Push beyond your limits.</p>
+<div class="actions">
+<a href="/register" class="btn">Enter the arena ↗</a>
+<a href="/login" class="outline">Sign in</a>
+</div>
+</div>
+<div class="hero-art">
+<div class="art-meta">TRAINING SYSTEM <span>TT / 027</span>
+</div>
+<div class="crosshair">⌖</div>
+<div class="keyboard" aria-hidden="true">
+{% for row in ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'] %}
+<div>
+{% for key in row %}
+<span class="{{ 'active-key' if key in 'ASDF' else '' }}">{{key}}</span>
+{% endfor %}
+</div>
+{% endfor %}
+<div>
+<span class="space-key">SPACE</span>
+</div>
+</div>
+<div class="art-meta">SPEED // PRECISION <span>ONLINE TRAINING</span>
+</div>
+</div>
+</section>
+<section class="feature-grid">
+<article class="panel">
+<p class="eyebrow">01 / SPEED</p>
+<h2>Build your pace</h2>
+<p>Practice with multiple difficulty levels and timed sessions.</p>
+</article>
+<article class="panel">
+<p class="eyebrow">02 / PRECISION</p>
+<h2>Improve accuracy</h2>
+<p>Review your character errors and monitor real progress.</p>
+</article>
+<article class="panel">
+<p class="eyebrow">03 / RANKED</p>
+<h2>Compete fairly</h2>
+<p>Compare eligible benchmark attempts within your class.</p>
+</article>
+</section>
 {% endblock %}
