@@ -2441,3 +2441,69 @@ footer {
         font-size: 16px;
     }
 }
+/* ==========================================
+   OPTIMIZED TYPING ARENA
+========================================== */
+
+.typing-panel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#target {
+    width: 100%;
+    min-width: 0;
+
+    font-family: var(--mono);
+    font-size: clamp(18px, 2vw, 25px);
+    line-height: 1.65;
+
+    height: calc(4.95em + 34px);
+    padding: 16px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-anchor: none;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    contain: layout paint;
+
+    background: #0b0e14;
+    color: #8490a3;
+
+    scroll-behavior: auto;
+}
+
+#target .correct {
+    color: #00e6a0;
+}
+
+#target .wrong {
+    color: #ff4655;
+    background: #ff465522;
+}
+
+#target .current {
+    color: #ffffff;
+    background: #ff465533;
+    border-bottom: 2px solid #ff4655;
+}
+
+#typing-input {
+    height: 80px;
+    min-height: 80px;
+    max-height: 80px;
+
+    font-family: var(--mono);
+    font-size: 18px;
+
+    resize: none;
+    overflow-y: auto;
+}
+
+#typing-input:focus {
+    border-color: #ff4655;
+}
