@@ -1,6 +1,7 @@
 # TypeTrack - CS-27
 # Practice text business logic
 # ELEC4 Python Case Study Project
+# Integration activity: Codex, for Jesse - safe benchmark display metadata
 
 from sqlalchemy.exc import IntegrityError
 
@@ -27,6 +28,10 @@ def text_data(passage, include_content=False):
         "is_active": passage.is_active,
         "is_benchmark": passage.is_benchmark
     }
+
+    if passage.is_benchmark:
+        data["benchmark_key"] = passage.benchmark_key
+        data["benchmark_revision"] = passage.benchmark_revision
 
     if include_content:
         data["content"] = passage.content

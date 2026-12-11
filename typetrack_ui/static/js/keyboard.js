@@ -1,8 +1,8 @@
 const keyboard = document.getElementById('keyboard-model');
 
 if (keyboard) {
-    keyboard.addEventListener('load', () => {
-        const materials = keyboard.model.materials;
+    const styleKeyboard = () => {
+        const materials = keyboard.model?.materials ?? [];
 
         materials.forEach((material) => {
             const name = material.name.toLowerCase();
@@ -35,5 +35,7 @@ if (keyboard) {
                 name: material.name,
             })),
         );
-    });
+    };
+    keyboard.addEventListener('load', styleKeyboard);
+    if(keyboard.loaded)styleKeyboard();
 }

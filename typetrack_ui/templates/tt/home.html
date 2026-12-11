@@ -99,8 +99,7 @@
         document.getElementById('keyboard-model').removeAttribute('auto-rotate');
     }
 
-    type = 'module';
-    src = "{{ url_for('typetrack_ui.static', filename='js/keyboard.js') }}";
 </script>
+<script type="module" src="{{ url_for('typetrack_ui.static', filename='js/keyboard.js') }}"></script>
 
 {% endblock %}

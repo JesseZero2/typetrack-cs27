@@ -121,6 +121,7 @@ export function initTyping() {
     let dirty = false;
     let storageWarned = false;
     let lastTime = 0;
+    let recoveryInvalid = false;
 
     const maxEvents = 10000;
     const MAX_BYTES = 1048576;
@@ -135,9 +136,11 @@ export function initTyping() {
         const old = JSON.parse(sessionStorage.getItem(eventKey));
 
         if (Array.isArray(old)) {
-            for (const e of old) {
+            if(old.length>maxEvents)recoveryInvalid=true;
+            for (const e of old.slice(0, maxEvents)) {
                 if (
                     !e ||
+                    (e.type === 'char' && typed.length >= target.length) ||
                     e.seq !== events.length + 1 ||
                     !Number.isInteger(e.t_ms) ||
                     e.t_ms < lastTime ||
@@ -149,6 +152,7 @@ export function initTyping() {
                             /^[\x20-\x7E]$/.test(e.char))
                     )
                 ) {
+                    recoveryInvalid = true;
                     break;
                 }
 
@@ -191,6 +195,7 @@ export function initTyping() {
         const time = now();
 
         submit.disabled =
+            recoveryInvalid ||
             busy ||
             finished ||
             time > deadline + 5000 ||
@@ -422,7 +427,7 @@ export function initTyping() {
 
             cancel.disabled = false;
 
-            input.disabled = now() >= deadline;
+            input.disabled = recoveryInvalid || now() >= deadline;
 
             updateSubmitState();
         }
@@ -433,7 +438,7 @@ export function initTyping() {
     // ==========================================
 
     async function submitAttempt() {
-        if (busy || finished || now() > deadline + 5000) {
+        if (recoveryInvalid || busy || finished || now() > deadline + 5000) {
             return;
         }
 
@@ -560,9 +565,12 @@ export function initTyping() {
     function capture(type, char) {
         const time = now();
 
-        if (busy || finished || time >= deadline || time < start || events.length >= maxEvents) {
+        if (recoveryInvalid || busy || finished || time >= deadline || time < start || events.length >= maxEvents) {
             return;
         }
+
+        // Full targets still allow backspace and correction, never overflow.
+        if (type === 'char' && typed.length >= target.length) return;
 
         const t = Math.min(deadline - start, Math.max(lastTime, 0, time - start));
 
@@ -657,6 +665,14 @@ export function initTyping() {
     submit.addEventListener('click', submitAttempt);
 
     cancel.addEventListener('click', cancelAttempt);
+
+    if(recoveryInvalid){
+        input.disabled=true;
+        submit.disabled=true;
+        cancel.disabled=false;
+        message(status,'Saved events are invalid. Cancel this attempt and start again.','error');
+        return;
+    }
 
     input.disabled = false;
 

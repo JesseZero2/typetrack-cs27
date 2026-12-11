@@ -425,7 +425,7 @@ Verified December 4, 2026 at backend commit `978fdcd`:
 
 ![Final backend tests](docs/screenshots/29_final_backend_test_results.png)
 
-See [test-results.txt](docs/test-results.txt). Pipeline stage tests, scoring, analytics, mocked and live dictionary calls, integration and hosted persistence tests remain pending. Configuration tests do not prove a live HTTPS/PostgreSQL deployment.
+See [test-results.txt](docs/test-results.txt) for the latest isolated regression output. Batch 3 adds focused frontend contract checks and disposable student/instructor API workflows; [frontend verification](docs/frontend-verification.md) records their boundaries and exact manual browser steps. Actual browser execution was blocked by the available computer-use permissions. Live external-provider, visual browser, and hosted PostgreSQL persistence verification remain separate from these tests. Configuration tests do not prove a live HTTPS/PostgreSQL deployment.
 
 ## 14. Deployment
 

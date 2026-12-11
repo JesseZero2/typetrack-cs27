@@ -130,13 +130,13 @@
 </main>
 </div>
 </div>
-<dialog id="dictionary-dialog">
+<dialog id="dictionary-dialog" aria-labelledby="dictionary-title">
 <form method="dialog">
 <button type="submit" class="outline small close" aria-label="Close dictionary">×</button>
 </form>
-<h2>Dictionary // lookup</h2>
+<h2 id="dictionary-title">Dictionary // lookup</h2>
 <form id="dictionary-form">
-<label>Word<input name="word" required maxlength="100" autocomplete="off" />
+<label>Word<input name="word" required maxlength="64" pattern="[A-Za-z]+" autocomplete="off" />
 </label
                 >
 <button type="submit" class="btn">Look up</button>

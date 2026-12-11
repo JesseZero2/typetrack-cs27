@@ -2507,3 +2507,27 @@ footer {
 #typing-input:focus {
     border-color: #ff4655;
 }
+
+/* Integration fixes: keep data-heavy panels usable on small screens. */
+.workspace,
+.content,
+.panel {
+    min-width: 0;
+}
+
+.topbar > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .stage {
+        grid-template-columns: 32px minmax(0, 1fr);
+    }
+    .stage > span:last-child {
+        grid-column: 2;
+    }
+    .metric span {
+        font-size: 11px;
+    }
+}
