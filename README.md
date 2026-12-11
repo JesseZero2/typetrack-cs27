@@ -170,7 +170,57 @@ Current API base: `/api`. The table describes implemented endpoints; request/res
 - Pagination returns `items`, `page`, `per_page`, `total`; defaults are 1 and 20, maximum page size 100.
 - Practice text filters: `difficulty=beginner|intermediate|advanced`, `mode=practice|ranked`, `scope=all|owned` (owned for instructors; not combined with ranked). The ranked list contains active benchmarks.
 - Expected errors include 400 invalid input/CSRF, 401 unauthenticated, 403 forbidden, 404 missing/inaccessible, 409 conflict, 413 oversized request, 415 incorrect content type, 429 throttled, and 503 database unavailable.
-- Attempt, dictionary, pipeline and analytics/report endpoints remain pending. Completed attempts must not be exposed to arbitrary user deletion.
+- Student progress is documented below; the remaining analytics/report endpoints are pending. Completed attempts must not be exposed to arbitrary user deletion.
+
+### Student progress API (integrated endpoint)
+
+`GET /api/me/progress` requires an authenticated, active student. Identity comes
+only from the session; student IDs and all other unknown parameters are rejected.
+Responses include `Cache-Control: no-store`. Errors use `{"error":"message","code":"stable_code"}`:
+401 for missing/inactive authentication, 403 for instructors, 400 for invalid
+queries, and 503 for database failures.
+
+Optional filters: `mode=practice|ranked`,
+`difficulty=beginner|intermediate|advanced`, and `from`/`to` as `YYYY-MM-DD`.
+Dates apply to completion timestamps in UTC, including the entire `to` day
+through `23:59:59.999999`; years 0001–9999 are supported without next-day overflow.
+Omit unused filters. Duplicate parameters, invalid dates, reversed ranges and
+empty filter values are rejected. Pagination uses positive ASCII decimal integers
+without signs or leading zeroes: `page=1` by default (maximum 1000000),
+`per_page=20` by default (maximum 100).
+
+Example: `/api/me/progress?mode=practice&from=2026-12-01&to=2026-12-31&page=1&per_page=20`.
+
+```json
+{
+  "summary": {
+    "best_wpm": null,
+    "average_accuracy": null,
+    "total_attempts": 0,
+    "wpm_change": null
+  },
+  "history": [],
+  "pagination": {
+    "page": 1, "per_page": 20, "total": 0,
+    "total_pages": 0, "has_next": false, "has_prev": false
+  }
+}
+```
+
+Only the student's completed attempts contribute. Summary values cover the full
+filtered set: best WPM is the maximum stored WPM; average accuracy is the
+arithmetic mean of stored accuracies; total attempts is the count; WPM change is
+latest minus earliest stored WPM, with attempt ID breaking timestamp ties.
+Unavailable metrics are null, including WPM change with fewer than two results.
+History is ordered by completion timestamp descending, then ID descending.
+Each item contains `id`, UTC ISO `completed_at`, `mode`, `difficulty` (the saved
+difficulty snapshot), numeric `wpm`/`accuracy`, and boolean `rank_eligible`/`is_demo`.
+Out-of-range pages return empty history with the full summary and total preserved;
+`has_prev` means `page > 1`, and `has_next` means `page < total_pages`.
+
+This read-only endpoint supplies the existing student dashboard and progress
+history. PNG charts and class analytics/report endpoints remain pending. No schema,
+scoring, ranking eligibility or pipeline rules are changed by progress queries.
 
 ## 9. External APIs
 
