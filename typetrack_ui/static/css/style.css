@@ -2507,3 +2507,34 @@ footer {
 #typing-input:focus {
     border-color: #ff4655;
 }
+/* ==========================================
+   TYPETRACK LOGO
+========================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.brand-logo {
+    display: block;
+
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+
+    filter: drop-shadow(0 0 8px rgba(255, 70, 85, 0.25));
+
+    transition: filter 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+    filter: drop-shadow(0 0 12px rgba(255, 70, 85, 0.65));
+}
+
+.brand:hover {
+    text-decoration: none;
+}
