@@ -2515,6 +2515,26 @@ footer {
     min-width: 0;
 }
 
+/* Batch 4 - Codex, for Jesse: bounded metrics and readable lists/diagrams. */
+.metric { min-width: 0; }
+.metric strong {
+    font-size: clamp(1.35rem, 2.4vw, 2.25rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+.table-wrap { max-height: 38rem; overflow: auto; overscroll-behavior: contain; }
+.table-wrap th { position: sticky; top: 0; background: var(--panel, #171c25); z-index: 1; }
+.table-wrap td { max-width: 26rem; overflow-wrap: anywhere; white-space: normal; }
+select { max-width: 100%; text-overflow: ellipsis; }
+.stages { list-style: none; padding: 0; }
+.stage > div { min-width: 0; overflow-wrap: anywhere; }
+.pipeline-flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; list-style: none; padding: 0; }
+.pipeline-flow li { padding: 1rem; border: 1px solid var(--line, #566174); border-radius: 8px; }
+.pipeline-flow strong, .pipeline-flow span { display: block; }
+.pipeline-flow strong { color: var(--accent, #ff7885); margin-bottom: .5rem; }
+@media (max-width: 760px) { .pipeline-flow { grid-template-columns: 1fr; } }
+
 .topbar > span {
     min-width: 0;
     overflow-wrap: anywhere;

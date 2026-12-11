@@ -7,17 +7,24 @@ Pangasinan State University
 BSIT IV — First Semester, SY 2026–2027  
 Instructor: Carl Gustaf Patrik B. Ferrer  
 Case Study: CS-27 — Typing Speed and Accuracy Trainer  
-Live URL: Pending deployment (proposed: `https://typetrack-cs27.onrender.com`, not verified)  
+Reported Render URL: https://typetrack-cs27.onrender.com (runtime and deployed commit unverified)<br>
 Local URL: `http://127.0.0.1:8000`
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Flask](https://img.shields.io/badge/Framework-Flask-green)
-![Tests](https://img.shields.io/badge/Backend_tests-115_passed-brightgreen)
+![Tests](https://img.shields.io/badge/Batch_3_full_suite-395_passed-brightgreen)
 ![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 
 TypeTrack is a Python-based web application designed to help students improve typing speed and accuracy through practice exercises, timed tests, error analysis, progress tracking, and class leaderboards.
 
 **Development checkpoint: December 4, 2026.** The backend foundation is implemented and locally tested (commit `978fdcd`). The full application is not yet complete. Planned features below follow the CS-27 System Design Blueprint v1.0, subject to group approval.
+
+**Current finalization evidence (December 11):** Batch 3's full suite passed 395
+tests. Batch 4 adds formatting, architecture/pipeline visualization and Python
+frontend test-runner compliance, with 120 distinct focused tests passed. The full
+412-test inventory has not been rerun. See [Batch 4 verification](docs/batch4-verification.md)
+for scope, remaining browser checks and unverified production configuration.
+The December 4 notes below retain historical foundation context.
 
 ## 2. Problem Statement, Objectives, and Intended Users
 
@@ -88,46 +95,83 @@ All current development evidence is in [docs/screenshots/](docs/screenshots/). T
 | External API | Free Dictionary API | Planned integration |
 | Hosting | Render / Gunicorn and Neon PostgreSQL | Proposed; not deployed |
 
-The installed package versions are recorded in [requirements.txt](requirements.txt). Run `python -m pip list` to inspect the environment. The pinned packages were tested in the developer's environment; compatibility with every Python 3.11+ version and a fresh clone has not yet been independently verified. Production drivers and server packages are pending integration.
+The installed package versions are recorded in [requirements.txt](requirements.txt). Run `python -m pip list` to inspect the environment. `mini-racer==0.14.1` is the test-only embedded JavaScript runtime used by Python unittest in place of Node.js; backend processing remains Python. The pinned packages were tested in the developer's environment; compatibility with every Python 3.11+ version and a fresh clone has not yet been independently verified. Production drivers and server packages are pending integration.
 
 ## 5. System Architecture
 
-The current working foundation is Flask routes → services → SQLAlchemy models → SQLite. The interactive architecture page (`docs/architecture.html` and `/architecture`) is planned, not yet implemented.
+The live local route `/architecture` and standalone
+[docs/architecture.html](docs/architecture.html) use one canonical HTML document.
+It includes role/ownership boundaries, actual modules/tables, numbered workflows,
+status legend, light/dark modes and phone layout. Local evidence does not prove
+production operation. The reported Render URL is
+[typetrack-cs27.onrender.com](https://typetrack-cs27.onrender.com); runtime,
+production commit, sample counts and persistence remain unverified.
 
 ```mermaid
 flowchart TB
-    U["Users: Student & Instructor (Browser)"] -->|Local HTTP / future HTTPS| H["Delivery: Flask local / planned Render and Gunicorn"]
-    H --> FE["Frontend: planned templates, CSS, JS, Mermaid"]
-    FE -->|REST API /api/*| BE["Flask routes and services; planned typing pipeline"]
-    U -->|Current JSON API| BE
-    BE -->|SQL / ORM| DB[("SQLite / planned PostgreSQL")]
-    BE -.->|Planned HTTPS GET and cache| EXT["Free Dictionary API"]
+    U["Users: Student and Instructor"] -->|HTTP locally / HTTPS in production| H["Flask locally; reported Render deployment unverified"]
+    H --> FE["Jinja2 pages, HTML/CSS, browser ES modules"]
+    FE -->|Same-origin JSON / session / CSRF; PNG and CSV| BE["Flask routes and Python services"]
+    BE --> P["Six-stage Python PipelineRunner"]
+    BE -->|SQLAlchemy queries| DB[("SQLite locally; PostgreSQL required in production mode")]
+    P -->|Atomic result storage and logs| DB
+    BE -->|HTTPS request, timeout, cache| EXT["Free Dictionary API"]
 ```
 
-The diagram combines verified foundation layers and planned integration layers. Member 3 will complete the interactive diagram, deployment/process flows and responsive architecture page.
+`classes.instructor_id` owns a class; `class_memberships` enrolls students.
+`practice_texts.created_by` owns a passage. Active passages are a shared catalog,
+not classroom assignments. Attempts optionally attach an authorized class;
+class reports are owner-only and leaderboard access requires ownership or
+membership. No classroom-passage assignment table or LMS scheduling is added.
+Benchmarks are protected and ranked comparisons use immutable snapshots.
+
+Member 3 reports setting only SECRET_KEY and DEMO_PASSWORD on Render. If
+APP_ENV/DATABASE_URL are absent, `config.py` defaults to development and SQLite;
+that production configuration is plausible but unverified. No deployment setting
+was changed. Repository: [JesseZero2/typetrack-cs27](https://github.com/JesseZero2/typetrack-cs27).
 
 ## 6. Processing Pipeline
 
-**Planned execution contract; not yet implemented.** Member 2 will implement the ordered stages using the existing attempt, error and pipeline logging models. The same pipeline should handle authorized submissions and fictional CLI fixtures.
+Implemented by the existing six `PipelineStage` subclasses and
+`pipeline/run.py::PipelineRunner`. The same flowchart is in
+[docs/pipeline.md](docs/pipeline.md); `/pipeline`, labeled
+**Pipeline / Diagnostics**, displays the diagram and the latest authorized stored
+run with actual stage status, counts, errors, runtime and timestamps.
 
 ```mermaid
 flowchart LR
-    A[Acquire] --> B[Validate] --> C[Clean] --> D[Process]
-    B -->|invalid| X[Error log]
-    D --> E[(Store)] --> F[Serve and visualize]
-    F --> G[Dictionary lookup via cache / API]
+    A["1 Acquire: authorized submission"] --> B["2 Validate: types, sequence, timing"]
+    B -->|valid| C["3 Clean: replay events and backspaces"]
+    C --> D["4 Process: Python scores and eligibility"]
+    D --> E["5 Store: atomic result and character errors"]
+    E --> F["6 Serve: persisted JSON"]
+    F --> G["Results, progress, PNG charts and class reports"]
+    A -->|failure| X["Failed run and controlled error log"]
+    B -->|invalid| X
+    C -->|invalid stream| X
+    D -->|failure| X
+    E -->|failure and rollback| X
+    F -->|failure after possible Store commit| X
+    X --> Y["Stop; log later stages as skipped"]
+    Q["Separate dictionary lookup"] --> K["Dictionary cache"]
+    K -->|cache miss| API["Free Dictionary API over HTTPS"]
 ```
 
-| Stage / planned module | Input | Output |
+| Stage / module | Input | Output |
 |---|---|---|
-| Acquire — `pipeline/acquire.py` | HTTP envelope or fixture | Authorized attempt context and immutable target |
-| Validate — `pipeline/validate.py` | Attempt context | Validated sequence, timing and events, or error |
-| Clean — `pipeline/clean.py` | Validated events | Replayed buffer, counts and error dictionary; preserve scored spaces |
-| Process — `pipeline/process.py` | Replay and elapsed time | Score result and rank eligibility |
-| Store — `pipeline/store.py` | Score result | Atomic persisted result and errors |
-| Serve — `pipeline/serve.py` | Persisted result | Authorized JSON and report links |
+| Acquire - `pipeline/acquire.py` | Actor, request/fixture, attempt ID | Authorized context and immutable target |
+| Validate - `pipeline/validate.py` | Context and event payload | Validated sequence, timing and boundaries, or a controlled error |
+| Clean - `pipeline/clean.py` | Validated events | Replayed buffer, counts and grouped substitution errors; scored spaces preserved |
+| Process - `pipeline/process.py` | Replay and elapsed time | WPM, accuracy and ranked eligibility calculated in Python |
+| Store - `pipeline/store.py` | Scores and replay | Atomic completed result and grouped character errors |
+| Serve - `pipeline/serve.py` | Persisted result | Safe result JSON used by the UI |
 
-The runner (`pipeline/run.py`), stage logs, failure/skip behavior, CLI, `docs/pipeline.md` and live Pipeline page remain pending. Do not normalize away scored spaces or silently correct typing errors. Dictionary lookup is a separate branch, not a mandatory step in scoring.
+Failures stop the run; later stages are logged as skipped. Malformed streams are
+rejected in full, never truncated into a successful result. Store failures roll
+back results; a Serve failure can occur after Store committed, so the client
+checks stored results before an explicit retry. Processing error counts differ
+from incorrect typing keystrokes. Dictionary lookup is a separate cached API
+branch, not a required scoring stage. There is no ML Model stage.
 
 ## 7. Course Topics Map
 
@@ -332,7 +376,7 @@ python -m unittest discover -s tests -v
 python -m flask --app app run --port 8000
 ```
 
-Open http://127.0.0.1:8000 and http://127.0.0.1:8000/api/health. The current server returns JSON, not a completed UI. Stop it with Ctrl+C. The future `python -m pipeline.run` command is not yet available.
+Open http://127.0.0.1:8000 and http://127.0.0.1:8000/api/health. Flask serves the integrated UI and REST API. Stop it with Ctrl+C. Existing pipeline CLI usage and offline maintenance protections are documented in [docs/pipeline.md](docs/pipeline.md).
 
 ## 11. Environment Variables
 
@@ -429,7 +473,7 @@ See [test-results.txt](docs/test-results.txt) for the latest isolated regression
 
 ## 14. Deployment
 
-Proposed: Render free web service with durable Neon PostgreSQL storage, subject to account/provider checks. The proposed URL is not confirmed live.
+Reported deployment: [typetrack-cs27.onrender.com](https://typetrack-cs27.onrender.com). Render access, deployed commit, runtime environment, database and persistence are unverified. Member 3 reports configuring only SECRET_KEY and DEMO_PASSWORD; without APP_ENV/DATABASE_URL, config.py defaults to development mode and SQLite. PostgreSQL is required in production mode, but no PostgreSQL deployment/runtime is claimed. The following deployment steps remain proposals pending verification.
 
 - Planned build: install pinned dependencies, including the future production driver and Gunicorn.
 - Planned start: apply migrations, run controlled repeatable seed, and serve the Flask application factory (e.g. `gunicorn 'app:create_app()'`). Final command and dependencies require testing.

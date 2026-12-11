@@ -2,17 +2,13 @@
 # Developer: Codex, for Jesse
 # Activity: Isolated frontend contract and JavaScript regressions
 
-import shutil
-import subprocess
+import json
 import unittest
-from pathlib import Path
 
 from extensions import db
 from models import User, ClassMembership
 from tests.analytics_helpers import AnalyticsTestCase
-
-
-ROOT = Path(__file__).resolve().parents[1]
+from tests.frontend_runtime import FrontendRuntime, JS
 
 
 class TestFrontendContracts(AnalyticsTestCase):
@@ -59,55 +55,143 @@ class TestFrontendContracts(AnalyticsTestCase):
 
 
 class TestFrontendJavaScript(unittest.TestCase):
-    """Node checks actual modules with a small DOM double; these are not browser checks."""
+    """Python assertions over real frontend modules in embedded V8, not a browser."""
 
-    def run_check(self, name):
-        executable = shutil.which('node')
-        if not executable:
-            self.skipTest('Node.js unavailable; JavaScript functional checks require Node')
-        result = subprocess.run(
-            [executable, '--experimental-vm-modules', 'tests/frontend_checks.mjs', name],
-            cwd=ROOT, text=True, encoding='utf-8', capture_output=True
-        )
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    def setUp(self):
+        self.js = FrontendRuntime()
+
+    def tearDown(self):
+        self.js.close()
 
     def test_javascript_syntax(self):
-        executable = shutil.which('node')
-        if not executable:
-            self.skipTest('Node.js unavailable')
-        for path in sorted((ROOT / 'typetrack_ui/static/js').glob('*.js')):
+        for path in sorted(JS.glob('*.js')):
             with self.subTest(module=path.name):
-                result = subprocess.run([executable, '--input-type=module', '--check'],
-                                        input=path.read_text(encoding='utf-8'),
-                                        capture_output=True, text=True, encoding='utf-8')
-                self.assertEqual(result.returncode, 0, result.stderr)
+                source = self.js.source(path.name, dependencies=False)
+                self.js.eval('new Function(' + json.dumps(source) + ')')
 
     def test_complete_paginated_lists(self):
-        self.run_check('lists')
+        self.js.load('api.js')
+        result = self.js.run("""
+        const calls=[];fetchImpl=async url=>{calls.push(url);const p=new URL(url).searchParams;return response(p.get('page')==='1'?{items:[{id:1},{id:2}],page:1,per_page:2,total:3}:{items:[{id:2},{id:3}],page:2,per_page:2,total:3});};
+        const list=await __mods['api.js'].listAll('/api/classes');
+        fetchImpl=async()=>response({items:[],total:1,page:1,per_page:100});let error;
+        try{await __mods['api.js'].listAll('/api/classes');}catch(e){error=e.code;}
+        return JSON.stringify({ids:list.map(x=>x.id),calls,error});
+        """)
+        self.assertEqual(result['ids'], [1, 2, 3])
+        self.assertEqual(len(result['calls']), 2)
+        self.assertTrue(all('per_page=100' in call for call in result['calls']))
+        self.assertEqual(result['error'], 'incomplete_list')
 
     def test_csrf_and_session_errors_never_replay_writes(self):
-        self.run_check('security')
+        self.js.load('api.js')
+        result = self.js.run("""
+        let posts=0,tokens=0,expired=0;const credentials=[];window.addEventListener('tt:session-expired',()=>expired++);
+        fetchImpl=async(url,opt)=>{credentials.push(opt.credentials);if(url==='/api/auth/csrf'){tokens++;return response({csrf_token:'fixture'});}if(opt.method==='POST'){posts++;return posts===1?response({error:'Expired token',code:'csrf_invalid'},400):response({ok:true});}return response({error:'Login required',code:'authentication_required'},401);};
+        const api=__mods['api.js'];let error;try{await api.request('/api/write',{method:'POST',body:{title:'x'}});}catch(e){error=e.code;}const afterFailure=posts;
+        await api.request('/api/write',{method:'POST',body:{title:'x'}});
+        for(const call of [()=>api.request('/api/private'),()=>api.csvResponse('/api/report.csv')]){try{await call();}catch{}}
+        fetchImpl=async()=>{throw new TypeError('Failed to fetch');};let network;try{await api.request('/api/private');}catch(e){network=e.message;}
+        return JSON.stringify({posts,tokens,expired,error,afterFailure,credentials,network});
+        """)
+        self.assertEqual(result['afterFailure'], 1)
+        self.assertEqual((result['posts'], result['tokens'], result['expired']), (2, 2, 2))
+        self.assertEqual(result['error'], 'csrf_invalid')
+        self.assertEqual(set(result['credentials']), {'same-origin'})
+        self.assertIn('Check your connection', result['network'])
 
     def test_results_and_pipeline_contracts(self):
-        self.run_check('contracts')
+        self.js.eval("for(const id of ['result-metrics','result-state','result-errors','pipeline-metrics','pipeline-stages','pipeline-status','pipeline-times','pipeline-error','refresh-pipeline'])get('#'+id);")
+        self.js.load('main.js')
+        result = self.js.run("""
+        fetchImpl=async url=>response(url.includes('/attempts/')?{id:7,status:'completed',mode:'ranked',rank_eligible:true,wpm:40.1234,accuracy:90.1256,errors:[{expected_char:' ',actual_char:'x',error_count:7}]}:{id:9,origin:'web',status:'done',started_at:'2026-12-11T00:00:00Z',finished_at:'2026-12-11T00:00:01Z',stages:[{ordinal:1,stage:'acquire',status:'done',records_in:12,records_out:9,error_count:1,runtime_ms:4,message:'Actual stage detail'}]});
+        await __mods['main.js'].results();await __mods['main.js'].pipeline();
+        return JSON.stringify({errors:get('#result-errors').textContent,metrics:get('#result-metrics').textContent,pipeline:get('#pipeline-stages').textContent,times:get('#pipeline-times').textContent});
+        """)
+        self.assertIn('Space (U+0020)x7', result['errors'])
+        self.assertIn('40.1', result['metrics'])
+        self.assertIn('90.13', result['metrics'])
+        self.assertIn('Eligible', result['metrics'])
+        for value in ['Input: 12', 'Output: 9', 'Processing errors: 1', '4 ms', 'Actual stage detail']:
+            self.assertIn(value, result['pipeline'])
+        self.assertIn('PHT (UTC+08:00)', result['times'])
 
     def test_latest_progress_filter_wins(self):
-        self.run_check('stale')
+        self.js.eval("for(const id of ['progress-filter','progress-metrics','previous-page','next-page','history','page-number','chart-wpm','chart-accuracy','chart-errors','global-notice'])get('#'+id);get('#progress-filter').values={difficulty:'beginner'};")
+        self.js.load('main.js')
+        result = self.js.run("""
+        let oldResolve;fetchImpl=url=>new URL(url).searchParams.get('difficulty')==='beginner'?new Promise(resolve=>oldResolve=resolve):Promise.resolve(response({summary:{best_wpm:20,total_attempts:1},history:[],pagination:{has_next:false}}));
+        const pending=__mods['main.js'].progress();get('#progress-filter').values={difficulty:'advanced'};await get('#progress-filter').emit('submit');
+        oldResolve(response({summary:{best_wpm:999,total_attempts:1},history:[],pagination:{has_next:true}}));await pending;
+        return JSON.stringify({text:get('#progress-metrics').textContent,disabled:get('#next-page').disabled});
+        """)
+        self.assertIn('20.0', result['text'])
+        self.assertNotIn('999', result['text'])
+        self.assertTrue(result['disabled'])
 
     def test_paginated_class_roster_and_passage_consumers(self):
-        self.run_check('consumers')
+        self.js.eval("for(const id of ['owned-class','report-filter','report-prev','report-next','attempts-table','report-page','class-rank-table','class-rank-difficulty','class-code','copy-code','export-report','report-student','members-table','create-class','cancel-edit','passage-form','owned-passages','benchmarks','passage-heading'])get('#'+id);get('#class-rank-difficulty').value='beginner';")
+        self.js.load('main.js')
+        result = self.js.run("""
+        const calls=[];fetchImpl=async url=>{calls.push(url);const u=new URL(url),page=Number(u.searchParams.get('page')??1);let items;
+        if(u.pathname==='/api/classes')items=[{id:1,class_name:'One'},{id:2,class_name:'Two'},{id:3,class_name:'Three'}];
+        else if(u.pathname.endsWith('/members'))items=[{student_id:1,full_name:'Member One'},{student_id:2,full_name:'Member Two'},{student_id:3,full_name:'Member Three',is_demo:true}];
+        else if(u.pathname==='/api/practice-texts')items=u.searchParams.get('mode')==='ranked'?[{id:9,title:'Benchmark',benchmark_key:'cs27-beginner',benchmark_revision:2,is_benchmark:true}]:[{id:1,title:'Passage One'},{id:2,title:'Passage Two'},{id:3,title:'Passage Three'}];
+        else if(u.pathname.endsWith('/attempts'))return response({attempts:[],pagination:{has_next:false}});
+        else if(u.pathname.endsWith('/leaderboard'))return response({leaderboard:[]});else throw new Error(url);
+        return response({items:items.slice((page-1)*2,page*2),total:items.length,page,per_page:2});};
+        await __mods['main.js'].classManagement();await __mods['main.js'].passages();
+        return JSON.stringify({classes:get('#owned-class').options.length,students:get('#report-student').options.length,members:get('#members-table').textContent,passages:get('#owned-passages').textContent,benchmarks:get('#benchmarks').textContent,calls});
+        """)
+        self.assertEqual((result['classes'], result['students']), (4, 4))
+        self.assertIn('Member Three [Demo]', result['members'])
+        self.assertIn('Passage Three', result['passages'])
+        self.assertIn('cs27-beginner2Read-only', result['benchmarks'])
+        self.assertTrue(any('page=2' in call for call in result['calls']))
 
     def test_accessible_empty_and_expired_states(self):
-        self.run_check('states')
+        self.js.eval("for(const id of ['metrics','chart','error'])get('#'+id);")
+        self.js.load('dom.js')
+        result = self.js.run("""
+        const dom=__mods['dom.js'];dom.metrics('#metrics',[['Unavailable',null,'WPM'],['Measured zero',0,'WPM']]);dom.report('#error',{code:'authentication_required'});dom.chart('#chart','/api/me/charts/errors.png');const img=get('#chart').children[0],alt=img.alt;await img.emit('error');
+        return JSON.stringify({metrics:get('#metrics').textContent,error:get('#error').textContent,href:get('#error').children[0].href,alt,chart:get('#chart').textContent});
+        """)
+        self.assertIn('Unavailable—WPMMeasured zero0.0WPM', result['metrics'])
+        self.assertIn('Sign in to continue', result['error'])
+        self.assertEqual(result['href'], '/login')
+        self.assertIn('Incorrect keystrokes', result['alt'])
+        self.assertIn('Chart unavailable', result['chart'])
 
     def test_keyboard_loaded_before_module(self):
-        self.run_check('keyboard')
+        self.js.eval("const colors=[];const keyboard=get('#keyboard-model');keyboard.loaded=true;keyboard.model={materials:[{name:'escape',pbrMetallicRoughness:{setBaseColorFactor:v=>colors.push(v),setMetallicFactor(){},setRoughnessFactor(){}}}]};")
+        self.js.load('keyboard.js')
+        self.assertEqual(self.js.json('colors'), ['#ff4655'])
+        self.assertEqual(self.js.eval('keyboard.listeners.load.length'), 1)
+
+    def typing_setup(self):
+        self.js.eval("for(const id of ['typing-input','submit-attempt','cancel-attempt','typing-status','target','character-count','typing-progress','timer','test-difficulty'])get('#'+id);const now=Date.now();sessionStorage.setItem('tt.active.7',JSON.stringify({id:7,target_text:'abc',started_at:new Date(now-1000).toISOString(),deadline_at:new Date(now+60000).toISOString(),mode:'practice',difficulty:'beginner'}));")
+        self.js.load('typing.js')
 
     def test_target_limit_backspaces_and_sequence(self):
-        self.run_check('typing')
+        self.typing_setup()
+        result = self.js.run("""
+        __mods['typing.js'].initTyping();for(const key of ['a','x','Backspace','b','c','z','Backspace','c'])await get('#typing-input').emit('keydown',{key});await window.emit('pagehide');return JSON.stringify({events:JSON.parse(sessionStorage.getItem('tt.active.7.events')),value:get('#typing-input').value,disabled:get('#submit-attempt').disabled});
+        """)
+        self.assertEqual([e['seq'] for e in result['events']], list(range(1, 8)))
+        self.assertEqual(result['value'], 'abc')
+        self.assertFalse(result['disabled'])
+        self.assertFalse(any(e.get('char') == 'z' for e in result['events']))
+        self.assertEqual(sum(e['type'] == 'backspace' for e in result['events']), 2)
 
     def test_invalid_recovered_events_cannot_submit(self):
-        self.run_check('recovery')
+        self.typing_setup()
+        result = self.js.run("""
+        sessionStorage.setItem('tt.active.7.events',JSON.stringify(['a','b','c','x'].map((char,i)=>({seq:i+1,t_ms:i+1,type:'char',char}))));__mods['typing.js'].initTyping();const initial=get('#typing-status').textContent;let writes=0;fetchImpl=async url=>{if(url==='/api/auth/csrf')return response({csrf_token:'fixture'});writes++;return response({error:'Offline cancellation',code:'database_unavailable'},503);};await get('#cancel-attempt').emit('click');await get('#submit-attempt').emit('click');return JSON.stringify({initial,input:get('#typing-input').disabled,submit:get('#submit-attempt').disabled,writes});
+        """)
+        self.assertIn('Saved events are invalid', result['initial'])
+        self.assertTrue(result['input'])
+        self.assertTrue(result['submit'])
+        self.assertEqual(result['writes'], 1)
 
 
 if __name__ == '__main__':

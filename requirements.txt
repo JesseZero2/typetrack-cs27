@@ -36,3 +36,4 @@ pillow==13.0.0
 pyparsing==3.3.3
 python-dateutil==4.0.0
 tzdata==2026.6
+mini-racer==0.14.1 # Python unittest frontend verification; no Node.js runner

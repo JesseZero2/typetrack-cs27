@@ -3,6 +3,7 @@
 # Developer: John Nicole Adolfo
 # Member 2 - Pipeline Diagnostics Tests
 # Date: December 8, 2026
+# Batch 4: Codex, for Jesse - retain strict safe-field checks with run metadata
 
 import unittest
 
@@ -348,10 +349,12 @@ class TestPipelineDiagnostics(unittest.TestCase):
         # Verify the API exposes only contract fields.
         self.assertEqual(
             set(result),
-            {"id", "status", "origin", "stages"}
+            {"id", "status", "origin", "stages", "started_at", "finished_at",
+             "error_code", "error_message"}
         )
 
         expected_fields = {
+            "ordinal",
             "stage",
             "status",
             "records_in",

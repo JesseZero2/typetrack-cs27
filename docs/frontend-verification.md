@@ -1,5 +1,13 @@
 # Frontend integration verification — Batch 3
 
+> Batch 4 update: the Node runner described in this historical Batch 3 record
+> has been removed. All 13 frontend regression test methods are preserved with
+> Python unittest assertions and an embedded V8 runtime (`mini-racer==0.14.1`).
+> There is no Node.js test execution dependency. See
+> [Batch 4 verification](batch4-verification.md) for current formatting,
+> authorization, diagram and focused-test evidence. The Batch 3 full-suite log
+> and its 395-test result are preserved separately.
+
 Developer: Codex, for Jesse. December 11, 2026.
 
 Starting checkpoint: branch `fix/system-finalization`, HEAD `02d4155`, clean tree.

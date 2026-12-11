@@ -2,7 +2,7 @@
 """TypeTrack - Frontend Flask Blueprint."""
 
 from pathlib import Path
-from flask import Blueprint, render_template, current_app
+from flask import Blueprint, render_template, current_app, send_file
 
 # Absolute frontend directory
 BASE_DIR = Path(__file__).resolve().parent
@@ -100,6 +100,9 @@ def register_ui(app, *, replace_root=False):
 def _view(page, title, role):
 
     def view(attempt_id=""):
+        # Codex, for Jesse: one standalone source for live/repository architecture.
+        if page == "architecture":
+            return send_file(BASE_DIR.parent / "docs" / "architecture.html")
         return render_template(
             f"tt/{page}.html",
             page=page,

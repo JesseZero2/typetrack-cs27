@@ -26,7 +26,7 @@ class TestStudentCharts(AnalyticsTestCase):
         self.assertEqual(response.headers["Cache-Control"], "no-store")
         self.assertTrue(response.data.startswith(b"\x89PNG\r\n\x1a\n"))
         with Image.open(BytesIO(response.data)) as image:
-            self.assertEqual(image.size, (800, 400))
+            self.assertEqual(image.size, (1120, 630))
             image.verify()
 
     def test_anonymous_all_charts(self):
@@ -72,6 +72,35 @@ class TestStudentCharts(AnalyticsTestCase):
             "Speed (words per minute)", "Accuracy (%)",
             "Incorrect keystrokes (count)"
         ])
+
+    def test_dark_presentation_keeps_unrounded_data_and_pht_ticks(self):
+        from services.chart_service import DISPLAY_TIME_ZONE
+        self.assertEqual(DISPLAY_TIME_ZONE.key, 'Asia/Manila')
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        original = FigureCanvasAgg.print_png
+        observed = []
+
+        def inspect(canvas, *args, **kwargs):
+            axis = canvas.figure.axes[0]
+            observed.append({
+                "data": list(axis.lines[0].get_ydata()),
+                "ticks": [tick.get_text() for tick in axis.get_xticklabels()],
+                "background": canvas.figure.get_facecolor(),
+                "formatted": axis.yaxis.get_major_formatter()(12.3456789),
+                "legend": axis.get_legend() is not None
+            })
+            return original(canvas, *args, **kwargs)
+
+        values = [12.3456789, 34.9876543]
+        series = [("2026-12-11T16:30:00+00:00", values[0]),
+                  ("2026-12-12T00:30:00+00:00", values[1])]
+        with patch.object(FigureCanvasAgg, 'print_png', inspect):
+            for kind in ('wpm', 'accuracy', 'errors'):
+                self.assertTrue(render_chart(kind, series).startswith(b'\x89PNG'))
+        self.assertTrue(all(row['data'] == values and row['legend'] for row in observed))
+        self.assertEqual([row['formatted'] for row in observed], ['12.3', '12.35', '12'])
+        self.assertIn('12 Dec 2026\n00:30', observed[0]['ticks'])
+        self.assertEqual(observed[0]['background'][:3], (17 / 255, 21 / 255, 28 / 255))
 
     def test_chart_student_isolation_and_chronology(self):
         self.result(wpm="20")

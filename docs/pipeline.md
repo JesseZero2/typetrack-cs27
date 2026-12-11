@@ -37,17 +37,29 @@ are not trusted.
 
 ```mermaid
 flowchart LR
-    A[Acquire] --> B[Validate] --> C[Clean] --> D[Process]
-    B -->|invalid| X[Error log]
-    D --> E[(Store)] --> F[Serve and visualize]
-    F --> G[Dictionary lookup via cache / API]
+    A["1 Acquire: authorized submission"] --> B["2 Validate: types, sequence, timing"]
+    B -->|valid| C["3 Clean: replay events and backspaces"]
+    C --> D["4 Process: Python scores and eligibility"]
+    D --> E["5 Store: atomic result and character errors"]
+    E --> F["6 Serve: persisted JSON"]
+    F --> G["Results, progress, PNG charts and class reports"]
+    A -->|failure| X["Failed run and controlled error log"]
+    B -->|invalid| X
+    C -->|invalid stream| X
+    D -->|failure| X
+    E -->|failure and rollback| X
+    F -->|failure after possible Store commit| X
+    X --> Y["Stop; log later stages as skipped"]
+    Q["Separate dictionary lookup"] --> K["Dictionary cache"]
+    K -->|cache miss| API["Free Dictionary API over HTTPS"]
 ```
 
 The dictionary lookup is a separate API branch.
 It is not a seventh typing pipeline stage.
 
-The dictionary integration and live visualization are
-pending at this development checkpoint.
+The dictionary integration is implemented as a separate backend service.
+The live `/pipeline` page now shows this six-stage flow and stored last-run outcomes.
+Production execution remains unverified.
 
 ## 3. Pipeline Stage Responsibilities
 
@@ -481,3 +493,29 @@ Relevant pages:
 - Page 22: Repository structure and local setup.
 - Page 23: Automated acceptance tests.
 - Page 26: README, GitHub workflow and presentation.
+
+
+## Batch 4 visualization and timestamp contract
+
+Developer: Codex, for Jesse. The `/pipeline` route is preserved and navigation now
+reads **Pipeline / Diagnostics**. `typetrack_ui/static/js/pipeline.js` retrieves
+`GET /api/pipeline/runs/latest` with the existing same-origin authenticated request
+helper. Existing authorization is unchanged: students see their own runs;
+instructors see their own runs or completed attempts belonging to their classes.
+
+The safe serializer adds `started_at`, nullable `finished_at`, `error_code`,
+`error_message`, and stage `ordinal` from existing columns. All original response
+fields remain. UTC strings normalize naive SQLite UTC values using the existing
+`utc_string()` convention; the browser displays explicit PHT (UTC+08:00).
+No per-stage timestamps are invented: the model has measured `runtime_ms` only.
+Stages render in their stored ordinal order with status, `records_in`,
+`records_out`, `error_count`, runtime in milliseconds and controlled message.
+No missing stage is represented as successfully completed. Empty, rejected,
+failed and skipped states use actual stored data. Chart/report APIs query stored
+attempts after submission; they are consumers, not extra processing stages.
+
+The HTML/CSS diagram uses the same six stages and failure path as the Mermaid
+flowchart above and README. Invalid event streams fail as a whole rather than
+silently dropping bad records. Store failures roll back result transactions;
+Serve can fail after a successful Store commit. Existing recovery semantics are
+unchanged. Processing errors are not character-error frequency counts.

@@ -5,15 +5,29 @@
 <h1>DATA PIPELINE.</h1>
 <p>Live authorized execution logs from the typing engine.</p>
 </div>
+<section class="panel" aria-labelledby="pipeline-diagram-title">
+<h2 id="pipeline-diagram-title">From keystrokes to stored results</h2>
+<ol class="pipeline-flow" aria-label="Six-stage processing pipeline">
+<li><strong>1. Acquire</strong><span>Read the submission and authorized target snapshot.</span></li>
+<li><strong>2. Validate</strong><span>Check types, event order, timing and target limits.</span></li>
+<li><strong>3. Clean</strong><span>Replay characters and backspaces; group actual typing errors.</span></li>
+<li><strong>4. Process</strong><span>Calculate WPM, accuracy and ranked eligibility in Python.</span></li>
+<li><strong>5. Store</strong><span>Persist the completed attempt and character errors atomically.</span></li>
+<li><strong>6. Serve</strong><span>Return stored JSON for results, analytics, charts and reports.</span></li>
+</ol>
+<p class="notice">On a stage failure, the submission stops and later stages are logged as skipped. Invalid event streams are rejected in full, with a controlled reason; they are not silently cleaned into successful results. Processing errors below are different from incorrect typing keystrokes.</p>
+<p>Dictionary lookup uses its own cache and external API branch; it is not a scoring stage. This page shows your latest authorized run, which may be a fictional demo run. No run or stage outcome is inferred from the diagram.</p>
+</section>
 <div class="actions">
 <button type="button" class="btn" id="refresh-pipeline">Refresh ↻</button>
 <span id="pipeline-status" role="status">No run loaded.</span>
 </div>
 <div class="metrics three" id="pipeline-metrics">
 </div>
+<p id="pipeline-times" class="notice"></p>
+<p id="pipeline-error" role="status"></p>
 <section class="panel">
 <h2>Six-stage execution</h2>
-<div id="pipeline-stages" class="stages">
-</div>
+<ol id="pipeline-stages" class="stages" aria-label="Stored stage results"></ol>
 </section>
 {% endblock %}
