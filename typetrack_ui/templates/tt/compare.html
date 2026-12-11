@@ -1,25 +1,290 @@
+
 {% extends 'tt/base.html' %}
-{# Batch 5 - Codex, for Jesse: evidence disclosure in the existing panels. #}
+
 {% block public %}
-<section class="page-heading"><p class="eyebrow">SYSTEM // REVIEW EVIDENCE</p>
-<h1>AI COMPARISON.</h1><p>{{ comparison.status }} · Prepared {{ comparison.prepared_on }}</p></section>
-<section class="panel"><h2>Controlled comparison provenance</h2>
-<p>{{ comparison.provenance }}</p>
-<p>This is a newly prepared comparison, not TypeTrack's historical first version.
-No teammate contribution is labeled as an unreviewed AI baseline.</p>
-<p>The isolated <code>ai-slop/</code> protocol preserves one prompt and common
-scoring cases. Baseline code is not served or executed by this application.</p></section>
-<section class="panel"><h2>Ten-point comparison</h2>
-<div class="table-wrap"><table><caption>Evidence available now and work still pending</caption>
-<thead><tr><th scope="col">Criterion</th><th scope="col">Unreviewed baseline</th><th scope="col">Engineered TypeTrack</th></tr></thead>
-<tbody>{% for row in comparison.criteria %}<tr><th scope="row">{{ row.criterion }}</th><td>{{ row.baseline }}</td><td>{{ row.engineered }}</td></tr>{% endfor %}</tbody>
-</table></div></section>
-<div class="two-col">{% for shot in comparison.screenshots %}
-<section class="panel"><h2>{{ shot.label }}</h2><p>Matching viewport: {{ shot.viewport }}</p>
-<div class="evidence-slot">{{ shot.state }}</div></section>{% endfor %}</div>
-<section class="panel"><h2>Evidence still required</h2>
-<p>Generate and preserve the first output unchanged, record its provenance,
-run the same Python scoring cases in isolation, and capture all four matching
-screenshots. Performance and visual superiority have not been measured.</p>
-<p><a href="/architecture">View the system architecture</a></p></section>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('typetrack_ui.static', filename='css/compare.css') }}"
+/>
+
+<!-- ==========================================
+     PAGE HEADER
+========================================== -->
+
+<section class="page-heading">
+
+    <p class="eyebrow">
+        SYSTEM // REVIEW EVIDENCE
+    </p>
+
+    <h1>AI COMPARISON.</h1>
+
+    <p>
+        Original AI-generated baseline versus our team's
+        reviewed and improved implementation.
+    </p>
+
+</section>
+
+<!-- ==========================================
+     BEFORE AND AFTER COMPARISON
+========================================== -->
+
+<div class="comparison-grid">
+
+    <!-- AI SLOP -->
+
+    <section class="panel comparison-card">
+
+        <p class="eyebrow">
+            01 // BEFORE
+        </p>
+
+        <h2>AI SLOP / ORIGINAL BASELINE</h2>
+
+        <a
+            class="comparison-image"
+            href="{{ url_for('typetrack_ui.static', filename='UIcomparison/hero.png') }}"
+            target="_blank"
+            rel="noopener"
+        >
+
+            <img
+                src="{{ url_for('typetrack_ui.static', filename='UIcomparison/hero.png') }}"
+                alt="Original AI-generated TypeTrack interface"
+            />
+
+        </a>
+
+        <p class="comparison-hint">
+            Click screenshot to view full size.
+        </p>
+
+        <p>
+            The original AI-generated prototype established
+            the initial website structure, dark theme,
+            navigation, headline, and feature cards.
+            It used a flat keyboard illustration and a
+            basic letter T as its brand logo.
+        </p>
+
+        <h3>Original Features</h3>
+
+        <ul class="comparison-list">
+
+            <li>Basic letter T branding</li>
+
+            <li>Flat keyboard illustration</li>
+
+            <li>Original AI-generated hero layout</li>
+
+            <li>Initial Crimson-themed interface</li>
+
+            <li>Basic visual presentation</li>
+
+        </ul>
+
+    </section>
+
+    <!-- ENGINEERED IMPLEMENTATION -->
+
+    <section class="panel comparison-card">
+
+        <p class="eyebrow engineered-label">
+            02 // AFTER
+        </p>
+
+        <h2>ENGINEERED / OUR IMPLEMENTATION</h2>
+
+        <a
+            class="comparison-image"
+            href="{{ url_for('typetrack_ui.static', filename='UIcomparison/hero2.png') }}"
+            target="_blank"
+            rel="noopener"
+        >
+
+            <img
+                src="{{ url_for('typetrack_ui.static', filename='UIcomparison/hero') }}"
+                alt="Improved TypeTrack interface with customized branding and interactive 3D keyboard"
+            />
+
+        </a>
+
+        <p class="comparison-hint">
+            Click screenshot to view full size.
+        </p>
+
+        <p>
+            Our team retained the original visual concept
+            while improving the system's branding and
+            integrating a textured, interactive 3D
+            mechanical keyboard using Model Viewer
+            and glTF assets.
+        </p>
+
+        <h3>Implemented Improvements</h3>
+
+        <ul class="comparison-list engineered-list">
+
+            <li>Customized lightning-bolt logo</li>
+
+            <li>Interactive 3D mechanical keyboard</li>
+
+            <li>Customized keycap textures</li>
+
+            <li>Keyboard rotation controls</li>
+
+            <li>Refined visual identity</li>
+
+        </ul>
+
+    </section>
+
+</div>
+
+<!-- ==========================================
+     DETAILED COMPARISON TABLE
+========================================== -->
+
+<section class="panel comparison-summary">
+
+    <p class="eyebrow">
+        03 // REVIEW SUMMARY
+    </p>
+
+    <h2>WHAT CHANGED?</h2>
+
+    <div class="table-wrap">
+
+        <table class="comparison-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Criteria</th>
+
+                    <th>AI Slop</th>
+
+                    <th>Engineered Implementation</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>Brand identity</td>
+
+                    <td>Basic letter T logo</td>
+
+                    <td>Customized lightning-bolt logo</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Keyboard visualization</td>
+
+                    <td>Flat keyboard illustration</td>
+
+                    <td>Interactive 3D mechanical keyboard</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Keyboard appearance</td>
+
+                    <td>Basic illustrated keycaps</td>
+
+                    <td>Customized UV keycap textures</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>User interaction</td>
+
+                    <td>Flat keyboard presentation</td>
+
+                    <td>3D keyboard rotation controls</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Hero section</td>
+
+                    <td>Original AI-generated layout</td>
+
+                    <td>Customized 3D model integration</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Visual identity</td>
+
+                    <td>Initial Crimson theme</td>
+
+                    <td>Retained and refined Crimson theme</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Development approach</td>
+
+                    <td>Original AI-generated prototype</td>
+
+                    <td>Team-reviewed and customized implementation</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     ENGINEERING REFLECTION
+========================================== -->
+
+<section class="panel comparison-summary">
+
+    <p class="eyebrow">
+        04 // ENGINEERING REFLECTION
+    </p>
+
+    <h2>BEYOND AI-GENERATED CODE.</h2>
+
+    <p>
+        Artificial intelligence provided the initial
+        foundation of the interface. However, the team
+        reviewed, customized, and improved the generated
+        output to better satisfy the project's requirements.
+    </p>
+
+    <p>
+        The integration of interactive 3D assets,
+        customized branding, and improved visual
+        presentation demonstrates the importance of
+        human review and software engineering.
+    </p>
+
+    <p class="comparison-hint">
+        The screenshots above document visual improvements.
+        Backend validation, security, performance, and
+        automated testing require separate technical evidence.
+    </p>
+
+</section>
+
 {% endblock %}
