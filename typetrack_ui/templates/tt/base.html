@@ -89,7 +89,7 @@
 
                 <nav aria-label="Dashboard navigation" id="role-nav">
                     <!-- Student Navigation -->
-                    <div data-nav="student" {% if role="" ="instructor" %}hidden{% endif %}>
+                    <div data-nav="student" {% if role == 'instructor' %}hidden{% endif %}>
                         <a href="/student/dashboard" data-match="student">
                             ◈ <span>Overview</span>
                         </a>
