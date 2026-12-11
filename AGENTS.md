@@ -1,9 +1,3 @@
-cd C:\typetrack-cs27
-
-if (Test-Path AGENTS.md) {
-    Write-Host "AGENTS.md already exists. Review it first."
-} else {
-@'
 # AGENTS.md — TypeTrack CS-27
 
 ## Project overview
@@ -191,5 +185,3 @@ After each implementation task, report:
 
 Do not repeat comprehensive repository audits unless needed.
 Prioritize the user's current approved implementation scope.
-'@ | Set-Content -Path AGENTS.md -Encoding utf8
-}
