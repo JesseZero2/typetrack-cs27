@@ -3,6 +3,7 @@
 # Developer: John Nicole Adolfo
 # Member 2 - External Dictionary API Tests
 # Date: December 8, 2026
+# Developer: Codex; activity: live Dictionary diagnostic regression coverage.
 
 import unittest
 import requests
@@ -20,7 +21,9 @@ from services.dictionary_service import (
     utc_datetime,
     SUCCESS_TTL,
     NOT_FOUND_TTL,
-    PROVIDER_URL
+    PROVIDER_URL,
+    fetch_provider,
+    DictionaryServiceError
 )
 
 from exceptions import ApiError
@@ -265,7 +268,7 @@ class TestExternalDictionaryAPI(unittest.TestCase):
 
         self.mock_get.assert_called_once_with(
             PROVIDER_URL + "/hello",
-            timeout=(2, 3),
+            timeout=(5, 10),
             allow_redirects=False
         )
 
@@ -731,6 +734,57 @@ class TestExternalDictionaryAPI(unittest.TestCase):
         self.assertEqual(
             self.cache_count(), 0
         )
+
+    def test_provider_diagnostics_are_sanitized(self):
+        sensitive = "private-body https://user:password@example.com secret-token"
+        cases = [
+            ("timeout", None, requests.Timeout(sensitive)),
+            ("connection_failure", None, requests.ConnectionError(sensitive)),
+            ("request_failure", None, requests.RequestException(sensitive)),
+            ("http_403", 403, None),
+            ("rate_limited", 429, None),
+            ("upstream_server_error", 503, None),
+            ("http_error", 400, None),
+            ("unexpected_status", 302, None),
+            ("invalid_json", 200, None),
+            ("normalization_failure", 200, None),
+        ]
+        with self.app.app_context():
+            for reason, status, error in cases:
+                with self.subTest(reason=reason):
+                    response = self.mock_provider(status=status or 200)
+                    if error is not None:
+                        self.mock_get.side_effect = error
+                    elif reason == "invalid_json":
+                        response.json.side_effect = ValueError(sensitive)
+                    elif reason == "normalization_failure":
+                        response.json.return_value = {"unexpected": sensitive}
+                    elif status in (400, 403):
+                        response.raise_for_status.side_effect = requests.HTTPError(sensitive)
+                    with self.assertLogs(self.app.logger, level="WARNING") as logs:
+                        with self.assertRaises(DictionaryServiceError) as caught:
+                            fetch_provider("hello")
+                    self.assertEqual(caught.exception.allow_stale,
+                                     reason in {"timeout", "connection_failure", "request_failure",
+                                                "rate_limited", "upstream_server_error"})
+                    output = " ".join(logs.output)
+                    self.assertIn("reason=" + reason, output)
+                    self.assertIn("elapsed_ms=", output)
+                    self.assertNotIn(sensitive, output)
+                    self.assertNotIn("hello", output)
+
+    def test_invalid_configuration_is_controlled_and_sanitized(self):
+        with self.app.app_context():
+            for value in (None, 123, "", "https://user:secret@example.com"):
+                with self.subTest(value=value):
+                    self.app.config["DICTIONARY_API_BASE_URL"] = value
+                    with self.assertLogs(self.app.logger, level="WARNING") as logs:
+                        with self.assertRaises(DictionaryServiceError) as caught:
+                            fetch_provider("hello")
+                    self.assertFalse(caught.exception.allow_stale)
+                    self.assertIn("reason=configuration_mismatch", " ".join(logs.output))
+                    self.assertNotIn("secret", " ".join(logs.output))
+        self.mock_get.assert_not_called()
 
     def test_untrusted_provider_url_rejected(self):
 

@@ -2,9 +2,12 @@ import json
 import re
 import requests
 
+# Developer: Codex; activity: live Dictionary timeout and sanitized diagnostics.
+
 # Batch 5 - Codex, for Jesse: bounded recursion over the provider's real schema.
 
 from datetime import datetime, timedelta, timezone
+from time import monotonic
 from urllib.parse import quote, urlsplit
 
 from flask import current_app
@@ -33,7 +36,8 @@ NOT_FOUND_TTL = timedelta(hours=1)
 MAX_DEFINITIONS = 3
 MAX_DEFINITION_LENGTH = 1000
 
-REQUEST_TIMEOUT = (2, 3)
+# Allow external DNS/TLS and response latency without retries or unbounded waits.
+REQUEST_TIMEOUT = (5, 10)
 
 
 class DictionaryServiceError(ApiError):
@@ -259,12 +263,26 @@ def normalize_provider_payload(word, raw):
 def fetch_provider(word):
     """Fetch a validated word from the fixed external API."""
 
+    started_at = monotonic()
+
+    def log_failure(reason, status=None, error=None):
+        # Never log words, URLs, response bodies, credentials or exception text.
+        current_app.logger.warning(
+            "Dictionary provider failure reason=%s status=%s elapsed_ms=%d exception=%s",
+            reason, status, int((monotonic() - started_at) * 1000),
+            type(error).__name__ if error is not None else "none"
+        )
+
     configured_url = current_app.config.get(
         "DICTIONARY_API_BASE_URL",
         PROVIDER_URL
-    ).rstrip("/")
+    )
 
-    if configured_url != PROVIDER_URL:
+    if (
+        not isinstance(configured_url, str)
+        or configured_url.rstrip("/") != PROVIDER_URL
+    ):
+        log_failure("configuration_mismatch")
         raise DictionaryServiceError()
 
     encoded_word = quote(word, safe="")
@@ -280,6 +298,12 @@ def fetch_provider(word):
 
     except requests.RequestException as error:
 
+        reason = (
+            "timeout" if isinstance(error, requests.Timeout)
+            else "connection_failure" if isinstance(error, requests.ConnectionError)
+            else "request_failure"
+        )
+        log_failure(reason, error=error)
         raise DictionaryServiceError(
             allow_stale=True
         ) from error
@@ -291,6 +315,7 @@ def fetch_provider(word):
 
     if status == 429 or 500 <= status <= 599:
 
+        log_failure("rate_limited" if status == 429 else "upstream_server_error", status)
         raise DictionaryServiceError(
             allow_stale=True
         )
@@ -300,9 +325,11 @@ def fetch_provider(word):
 
     except requests.RequestException as error:
 
+        log_failure("http_403" if status == 403 else "http_error", status, error)
         raise DictionaryServiceError() from error
 
     if status != 200:
+        log_failure("http_403" if status == 403 else "unexpected_status", status)
         raise DictionaryServiceError()
 
     try:
@@ -310,12 +337,14 @@ def fetch_provider(word):
 
     except ValueError as error:
 
+        log_failure("invalid_json", status, error)
         raise DictionaryServiceError() from error
 
-    return normalize_provider_payload(
-        word,
-        raw
-    )
+    try:
+        return normalize_provider_payload(word, raw)
+    except DictionaryServiceError as error:
+        log_failure("normalization_failure", status, error)
+        raise
 
 
 def save_cache(word, status, payload, now):
