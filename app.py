@@ -16,10 +16,15 @@ from routes.auth import register_auth
 from routes.classroom import classroom_api
 from routes.practice_text import practice_text_api
 from routes.attempts import attempt_api
+from routes.progress import progress_api
+from routes.class_analytics import class_analytics_api
 
 # Member 2 - Pipeline diagnostics integration
 from routes.pipeline import pipeline_api
 from routes.dictionary import dictionary_api
+
+# Member 3 - Frontend integration
+from typetrack_ui import register_ui
 
 # Register database models for SQLAlchemy and migrations
 import models  # noqa: F401
@@ -59,20 +64,12 @@ def create_app(test_config=None):
     app.register_blueprint(classroom_api)
     app.register_blueprint(practice_text_api)
     app.register_blueprint(attempt_api)
+    app.register_blueprint(progress_api)
+    app.register_blueprint(class_analytics_api)
 
     # Register pipeline diagnostics API
     app.register_blueprint(pipeline_api)
     app.register_blueprint(dictionary_api)
-
-    # Basic application route
-    @app.get("/")
-    def home():
-        return jsonify({
-            "system": "TypeTrack",
-            "case_study": "CS-27",
-            "description": "Typing Speed and Accuracy Trainer",
-            "status": "running"
-        })
 
     # Application and database health check
     @app.get("/api/health")
@@ -93,6 +90,9 @@ def create_app(test_config=None):
             return jsonify({
                 "error": "Database unavailable"
             }), 503
+
+    # Member 3 - Register frontend pages
+    register_ui(app)
 
     return app
 

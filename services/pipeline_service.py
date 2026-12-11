@@ -3,6 +3,7 @@
 # Developer: John Nicole Adolfo
 # Member 2 - Pipeline Diagnostics Service
 # Date: December 8, 2026
+# Batch 4 activity: Codex, for Jesse - safe run timestamps/errors and stage order
 
 from sqlalchemy import or_
 
@@ -16,6 +17,7 @@ from models import (
 )
 
 from services.authorization import require_role
+from services.attempt_service import utc_string
 
 
 def serialize_pipeline_run(run):
@@ -25,9 +27,14 @@ def serialize_pipeline_run(run):
         "id": run.id,
         "status": run.status,
         "origin": run.origin,
+        "started_at": utc_string(run.started_at),
+        "finished_at": utc_string(run.finished_at) if run.finished_at else None,
+        "error_code": run.error_code,
+        "error_message": run.error_message,
         "stages": [
             {
                 "stage": log.stage,
+                "ordinal": log.ordinal,
                 "status": log.status,
                 "records_in": log.records_in,
                 "records_out": log.records_out,

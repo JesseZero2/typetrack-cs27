@@ -1,0 +1,79 @@
+{
+  "status": "Generation and screenshot evidence pending",
+  "prepared_on": "2026-12-12",
+  "provenance": "No verified historical unreviewed baseline. A controlled new experiment is prepared; no generated output or baseline test results exist yet.",
+  "criteria": [
+    {
+      "criterion": "Code structure",
+      "baseline": "Pending generated source inspection.",
+      "engineered": "Routes, services, models and six pipeline stages are separate modules; routes/attempts.py and pipeline/run.py."
+    },
+    {
+      "criterion": "Readability",
+      "baseline": "Pending source inspection.",
+      "engineered": "Named scoring inputs and shared presentation helpers; services/scoring.py and typetrack_ui/static/js/format.js. Human review remains necessary."
+    },
+    {
+      "criterion": "Validation",
+      "baseline": "Pending common scoring cases.",
+      "engineered": "calculate_scores rejects non-integers, booleans, inconsistent counts and nonpositive time; pipeline validates event sequence and timing."
+    },
+    {
+      "criterion": "Error handling",
+      "baseline": "Pending normal and malformed inputs.",
+      "engineered": "ApiError JSON codes, explicit empty states and failed/skipped pipeline logs; exceptions.py and pipeline/run.py."
+    },
+    {
+      "criterion": "Security",
+      "baseline": "Pending isolated source review; never connected to real data.",
+      "engineered": "Flask-Login, CSRF and ownership checks; services/authorization.py and routes/auth.py. Production configuration remains unverified."
+    },
+    {
+      "criterion": "Accessibility",
+      "baseline": "Pending generated UI and manual checks.",
+      "engineered": "Labels, table headings and textual chart descriptions exist. Keyboard, contrast and assistive-technology review remains pending."
+    },
+    {
+      "criterion": "Responsiveness",
+      "baseline": "Pending matched desktop/phone screenshots.",
+      "engineered": "Responsive styles exist; Jake’s specified design is integrated locally; matching screenshots and actual browser review remain pending."
+    },
+    {
+      "criterion": "Performance",
+      "baseline": "Unmeasured; no claim of inferiority.",
+      "engineered": "Bounded chart rendering and dictionary caching exist. No comparative timing or load benchmark has been performed."
+    },
+    {
+      "criterion": "Tests",
+      "baseline": "Not run: genuine baseline generation pending.",
+      "engineered": "Python unittest covers scoring and workflows. Shared cases are in ai-slop/scoring-cases.json; actual focused results are recorded separately."
+    },
+    {
+      "criterion": "Documentation",
+      "baseline": "Pending original output inspection.",
+      "engineered": "17-section README, API contracts, architecture document and pipeline guide; production and screenshot gaps are explicitly recorded."
+    }
+  ],
+  "screenshots": [
+    {
+      "label": "Baseline desktop",
+      "viewport": "1440 × 900",
+      "state": "Pending generation and manual capture"
+    },
+    {
+      "label": "Engineered desktop",
+      "viewport": "1440 × 900",
+      "state": "Pending manual capture after UI integration"
+    },
+    {
+      "label": "Baseline phone",
+      "viewport": "390 × 844",
+      "state": "Pending generation and manual capture"
+    },
+    {
+      "label": "Engineered phone",
+      "viewport": "390 × 844",
+      "state": "Pending manual capture after UI integration"
+    }
+  ]
+}

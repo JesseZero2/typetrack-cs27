@@ -1,6 +1,7 @@
 # TypeTrack - CS-27
 # Classroom business logic
 # ELEC4 Python Case Study Project
+# Integration activity: Codex, for Jesse - safe roster demo labeling
 
 import re
 
@@ -243,7 +244,8 @@ def list_class_members(user, class_id, page=1, per_page=20):
         "items": [
             {
                 "student_id": student.id,
-                "full_name": student.full_name
+                "full_name": student.full_name,
+                "is_demo": student.is_demo
             }
             for student in result.items
         ],

@@ -1,6 +1,8 @@
 # TypeTrack - CS-27
 # Practice text business logic
 # ELEC4 Python Case Study Project
+# Integration activity: Codex, for Jesse - safe benchmark display metadata
+# Batch 4: existing UTC timestamp metadata and deterministic newest-first catalog
 
 from sqlalchemy.exc import IntegrityError
 
@@ -8,6 +10,7 @@ from exceptions import ApiError
 from extensions import db
 from models import PracticeText, TypingAttempt
 from services.authorization import require_role
+from services.attempt_service import utc_string
 
 
 DIFFICULTIES = {
@@ -25,8 +28,14 @@ def text_data(passage, include_content=False):
         "title": passage.title,
         "difficulty": passage.difficulty,
         "is_active": passage.is_active,
-        "is_benchmark": passage.is_benchmark
+        "is_benchmark": passage.is_benchmark,
+        "created_at": utc_string(passage.created_at),
+        "updated_at": utc_string(passage.updated_at)
     }
+
+    if passage.is_benchmark:
+        data["benchmark_key"] = passage.benchmark_key
+        data["benchmark_revision"] = passage.benchmark_revision
 
     if include_content:
         data["content"] = passage.content
@@ -202,7 +211,9 @@ def list_texts(
             PracticeText.benchmark_key.is_not(None)
         )
 
-    statement = statement.order_by(PracticeText.id)
+    statement = statement.order_by(
+        PracticeText.created_at.desc(), PracticeText.id.desc()
+    ) if mode == "practice" else statement.order_by(PracticeText.id)
 
     result = db.paginate(
         statement,

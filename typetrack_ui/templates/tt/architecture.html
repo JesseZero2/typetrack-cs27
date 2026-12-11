@@ -1,0 +1,84 @@
+{% extends 'tt/base.html' %}
+{% block public %}
+<!-- Page Heading -->
+<section class="page-heading">
+<p class="eyebrow">SYSTEM // BLUEPRINT</p>
+<h1>ARCHITECTURE.</h1>
+<p>
+        Documented design from the team handoff;
+        deployment status must be verified.
+    </p>
+</section>
+<div class="two-col">
+<!-- Application Layers -->
+<section class="panel">
+<h2>Application layers</h2>
+<div class="architecture-flow">
+<div>
+                01 // Browser · role-based HTML/CSS/JS
+            </div>
+<b>↓</b>
+<div>
+                02 // Flask REST API · session & CSRF
+            </div>
+<b>↓</b>
+<div>
+                03 // Six-stage typing pipeline
+            </div>
+<b>↓</b>
+<div>
+                04 // SQLite (local) /
+                PostgreSQL (planned hosting verification)
+            </div>
+</div>
+</section>
+<!-- System Sequences -->
+<section class="panel">
+<h2>Submission sequence</h2>
+<ol>
+<li>
+                Server issues target and deadline.
+            </li>
+<li>
+                Browser records ordered keyboard events.
+            </li>
+<li>
+                Acquire → Validate → Clean →
+                Process → Store → Serve.
+            </li>
+<li>
+                Browser retrieves persisted result
+                and renders metrics.
+            </li>
+</ol>
+<h2>Dictionary sequence</h2>
+<ol>
+<li>
+                Authorized word lookup.
+            </li>
+<li>
+                Backend checks dictionary cache.
+            </li>
+<li>
+                Provider request if required.
+            </li>
+<li>
+                Return definitions, attribution
+                and cache/stale status.
+            </li>
+</ol>
+</section>
+</div>
+<!-- Deployment Status -->
+<section class="panel">
+<h2>Deployment status</h2>
+<p>
+        Local backend evidence is documented in the handoff.
+        Merged main, hosted PostgreSQL, and final deployment
+        are not verified by this frontend package.
+
+        Update this page and docs/architecture.html
+        with actual deployment facts after verification.
+    </p>
+</section>
+{% endblock %}

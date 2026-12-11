@@ -1,0 +1,39 @@
+{% extends 'tt/base.html' %}
+{% block dashboard %}
+<div class="page-heading">
+<p class="eyebrow">INSTRUCTOR // TRAINING LIBRARY</p>
+<h1>MANAGE PASSAGES.</h1>
+</div>
+<section class="panel">
+<h2 id="passage-heading">Create custom passage</h2>
+<form id="passage-form">
+<label>Title<input name="title" required>
+</label>
+<label>Difficulty<select name="difficulty">
+<option>beginner</option>
+<option>intermediate</option>
+<option>advanced</option>
+</select>
+</label>
+<label>Passage content<textarea name="content" rows="6" required>
+</textarea>
+</label>
+<div class="actions">
+<button type="submit" class="btn">Save passage</button>
+<button class="outline" type="button" id="cancel-edit">Reset</button>
+</div>
+</form>
+<p id="passage-message" role="status">
+</p>
+</section>
+<section class="panel">
+<h2>Your custom passages</h2>
+<div id="owned-passages" class="table-wrap">
+</div>
+</section>
+<section class="panel">
+<h2>Ranked benchmarks · read-only</h2>
+<div id="benchmarks" class="table-wrap">
+</div>
+</section>
+{% endblock %}

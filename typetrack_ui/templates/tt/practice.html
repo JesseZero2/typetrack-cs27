@@ -1,0 +1,53 @@
+{% extends 'tt/base.html' %}
+{% block dashboard %}
+<div class="page-heading">
+<p class="eyebrow">TRAINING // CONFIGURATION</p>
+<h1>SELECT YOUR MODE.</h1>
+<p>Prepare a new typing attempt.</p>
+</div>
+<section class="panel narrow">
+<form id="practice-form">
+<fieldset>
+<legend>Test mode</legend>
+<div class="mode-grid">
+<label class="mode-option">
+<input type="radio" name="mode" value="practice" checked>
+<strong>PRACTICE</strong>
+<span>Train at your own pace.</span>
+</label>
+<label class="mode-option">
+<input type="radio" name="mode" value="ranked">
+<strong>RANKED</strong>
+<span>60-second class benchmark.</span>
+</label>
+</div>
+</fieldset>
+<label>Difficulty<select name="difficulty">
+<option value="beginner">Beginner</option>
+<option value="intermediate">Intermediate</option>
+<option value="advanced">Advanced</option>
+</select>
+</label>
+<label>Class <span id="class-hint">(optional in practice)</span>
+<select name="class_id" id="practice-class">
+<option value="">Select class</option>
+</select>
+</label>
+<label id="passage-field">Passage<select name="text_id" id="practice-text">
+<option value="">Select passage</option>
+</select>
+</label>
+<label>Duration<select name="duration_seconds" id="duration">
+<option value="30">30 seconds</option>
+<option value="60" selected>60 seconds</option>
+<option value="120">120 seconds</option>
+</select>
+</label>
+<p id="mode-notice" class="notice">
+</p>
+<button type="submit" class="btn full">Start typing test ↗</button>
+</form>
+<p id="form-message" role="status">
+</p>
+</section>
+{% endblock %}

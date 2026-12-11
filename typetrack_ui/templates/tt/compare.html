@@ -1,0 +1,25 @@
+{% extends 'tt/base.html' %}
+{# Batch 5 - Codex, for Jesse: evidence disclosure in the existing panels. #}
+{% block public %}
+<section class="page-heading"><p class="eyebrow">SYSTEM // REVIEW EVIDENCE</p>
+<h1>AI COMPARISON.</h1><p>{{ comparison.status }} · Prepared {{ comparison.prepared_on }}</p></section>
+<section class="panel"><h2>Controlled comparison provenance</h2>
+<p>{{ comparison.provenance }}</p>
+<p>This is a newly prepared comparison, not TypeTrack's historical first version.
+No teammate contribution is labeled as an unreviewed AI baseline.</p>
+<p>The isolated <code>ai-slop/</code> protocol preserves one prompt and common
+scoring cases. Baseline code is not served or executed by this application.</p></section>
+<section class="panel"><h2>Ten-point comparison</h2>
+<div class="table-wrap"><table><caption>Evidence available now and work still pending</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Unreviewed baseline</th><th scope="col">Engineered TypeTrack</th></tr></thead>
+<tbody>{% for row in comparison.criteria %}<tr><th scope="row">{{ row.criterion }}</th><td>{{ row.baseline }}</td><td>{{ row.engineered }}</td></tr>{% endfor %}</tbody>
+</table></div></section>
+<div class="two-col">{% for shot in comparison.screenshots %}
+<section class="panel"><h2>{{ shot.label }}</h2><p>Matching viewport: {{ shot.viewport }}</p>
+<div class="evidence-slot">{{ shot.state }}</div></section>{% endfor %}</div>
+<section class="panel"><h2>Evidence still required</h2>
+<p>Generate and preserve the first output unchanged, record its provenance,
+run the same Python scoring cases in isolation, and capture all four matching
+screenshots. Performance and visual superiority have not been measured.</p>
+<p><a href="/architecture">View the system architecture</a></p></section>
+{% endblock %}

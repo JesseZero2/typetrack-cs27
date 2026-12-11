@@ -22,12 +22,16 @@ class TestApplication(unittest.TestCase):
         self.client = self.app.test_client()
 
     def test_home_route(self):
-        """Check if the main application route works."""
+        """Verify that the TypeTrack HTML homepage loads."""
 
         response = self.client.get("/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.get_json()["system"], "TypeTrack")
+        self.assertEqual(response.mimetype, "text/html")
+        self.assertIn(
+            "typetrack",
+            response.get_data(as_text=True).lower()
+        )
 
     def test_health_endpoint(self):
         """Check if the database connection works."""

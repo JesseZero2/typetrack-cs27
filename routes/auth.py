@@ -223,16 +223,22 @@ def register_auth(app):
             "code": "csrf_invalid"
         }), 400
 
+    
     @app.errorhandler(SQLAlchemyError)
     def handle_database_error(error):
-        db.session.rollback()
 
-        app.logger.error("Database operation failed.")
+        app.logger.error(
+            "Database operation failed.",
+            exc_info=(type(error), error, error.__traceback__)
+        )
+
+        db.session.rollback()
 
         return jsonify({
             "error": "Database operation unavailable.",
             "code": "database_unavailable"
         }), 503
+
 
     @app.errorhandler(HTTPException)
     def handle_http_error(error):
