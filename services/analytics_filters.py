@@ -55,29 +55,13 @@ def get_progress_parameters(args):
         "mode", "difficulty", "from", "to", "page", "per_page"
     }
 
-    if set(args) - allowed:
-        raise ApiError(
-            "Unknown query parameter.",
-            "invalid_query"
-        )
-
-    for key in args:
-        if len(args.getlist(key)) != 1:
-            raise ApiError(
-                "Duplicate query parameter.",
-                "invalid_query"
-            )
+    validate_parameters(args, allowed)
 
     mode = args.get("mode")
-    difficulty = args.get("difficulty")
+    difficulty = parse_difficulty(args.get("difficulty"))
 
     if mode is not None and mode not in ("practice", "ranked"):
         raise ApiError("Invalid mode.", "invalid_mode")
-
-    if difficulty is not None and difficulty not in (
-        "beginner", "intermediate", "advanced"
-    ):
-        raise ApiError("Invalid difficulty.", "invalid_difficulty")
 
     start_date = (
         parse_calendar_date(args["from"]) if "from" in args else None
@@ -108,3 +92,83 @@ def get_progress_parameters(args):
         "page": parse_pagination_value(args.get("page", "1"), 1000000),
         "per_page": parse_pagination_value(args.get("per_page", "20"), 100)
     }
+
+
+def validate_parameters(args, allowed):
+    """Reject unknown and repeated query keys before parsing values."""
+
+    if set(args) - allowed:
+        raise ApiError(
+            "Unknown query parameter.",
+            "invalid_query"
+        )
+
+    for key in args:
+        if len(args.getlist(key)) != 1:
+            raise ApiError(
+                "Duplicate query parameter.",
+                "invalid_query"
+            )
+
+
+def parse_difficulty(value):
+    """Validate a snapshot difficulty shared by analytics endpoints."""
+
+    if value is not None and value not in (
+        "beginner", "intermediate", "advanced"
+    ):
+        raise ApiError("Invalid difficulty.", "invalid_difficulty")
+    return value
+
+
+def get_chart_parameters(args):
+    """Reuse progress dates and enums, without accepting pagination."""
+
+    validate_parameters(args, {"mode", "difficulty", "from", "to"})
+    parameters = get_progress_parameters(args)
+    del parameters["page"]
+    del parameters["per_page"]
+    return parameters
+
+
+def parse_record_id(value):
+    """Bound path and filter IDs before database parameter binding."""
+
+    if not re.fullmatch(r"[1-9][0-9]{0,9}", value):
+        raise ApiError("Invalid record ID.", "invalid_id")
+    number = int(value)
+    if number > 2147483647:
+        raise ApiError("Invalid record ID.", "invalid_id")
+    return number
+
+
+def get_class_parameters(args, *, report=False, leaderboard=False,
+                         statistics=False):
+    """Parse each class resource's deliberately limited query contract."""
+
+    allowed = {"difficulty"}
+    if not leaderboard and not statistics:
+        allowed.add("student_id")
+        if not report:
+            allowed.update({"page", "per_page"})
+    validate_parameters(args, allowed)
+
+    parameters = {
+        "difficulty": parse_difficulty(
+            args.get("difficulty", "beginner" if leaderboard else None)
+        )
+    }
+    if leaderboard or statistics:
+        return parameters
+
+    parameters["student_id"] = (
+        parse_record_id(args["student_id"]) if "student_id" in args else None
+    )
+    if report:
+        return parameters
+
+    parameters.update({
+        "page": parse_pagination_value(args.get("page", "1"), 1000000),
+        "per_page": parse_pagination_value(args.get("per_page", "20"), 100)
+    })
+    return parameters

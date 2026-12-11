@@ -17,6 +17,7 @@ from routes.classroom import classroom_api
 from routes.practice_text import practice_text_api
 from routes.attempts import attempt_api
 from routes.progress import progress_api
+from routes.class_analytics import class_analytics_api
 
 # Member 2 - Pipeline diagnostics integration
 from routes.pipeline import pipeline_api
@@ -64,6 +65,7 @@ def create_app(test_config=None):
     app.register_blueprint(practice_text_api)
     app.register_blueprint(attempt_api)
     app.register_blueprint(progress_api)
+    app.register_blueprint(class_analytics_api)
 
     # Register pipeline diagnostics API
     app.register_blueprint(pipeline_api)

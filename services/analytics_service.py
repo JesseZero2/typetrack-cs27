@@ -10,16 +10,9 @@ from services.authorization import require_role
 from services.attempt_service import utc_string
 
 
-def get_student_progress(
-    user,
-    mode=None,
-    difficulty=None,
-    from_at=None,
-    to_at=None,
-    page=1,
-    per_page=20
-):
-    """Read completed results for the active student, without side effects."""
+def student_attempt_conditions(user, mode=None, difficulty=None,
+                               from_at=None, to_at=None):
+    """Share student ownership and completed-result filters with charts."""
 
     require_role(user, "student")
 
@@ -41,6 +34,24 @@ def get_student_progress(
 
     if to_at is not None:
         conditions.append(TypingAttempt.completed_at <= to_at)
+
+    return conditions
+
+
+def get_student_progress(
+    user,
+    mode=None,
+    difficulty=None,
+    from_at=None,
+    to_at=None,
+    page=1,
+    per_page=20
+):
+    """Read completed results for the active student, without side effects."""
+
+    conditions = student_attempt_conditions(
+        user, mode, difficulty, from_at, to_at
+    )
 
     # Aggregate the full filtered set independently of the history page.
     total, best_wpm, average_accuracy = db.session.execute(

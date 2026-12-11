@@ -170,7 +170,7 @@ Current API base: `/api`. The table describes implemented endpoints; request/res
 - Pagination returns `items`, `page`, `per_page`, `total`; defaults are 1 and 20, maximum page size 100.
 - Practice text filters: `difficulty=beginner|intermediate|advanced`, `mode=practice|ranked`, `scope=all|owned` (owned for instructors; not combined with ranked). The ranked list contains active benchmarks.
 - Expected errors include 400 invalid input/CSRF, 401 unauthenticated, 403 forbidden, 404 missing/inaccessible, 409 conflict, 413 oversized request, 415 incorrect content type, 429 throttled, and 503 database unavailable.
-- Student progress is documented below; the remaining analytics/report endpoints are pending. Completed attempts must not be exposed to arbitrary user deletion.
+- Student progress, charts and class analytics/report contracts are documented below. Completed attempts must not be exposed to arbitrary user deletion.
 
 ### Student progress API (integrated endpoint)
 
@@ -219,8 +219,83 @@ Out-of-range pages return empty history with the full summary and total preserve
 `has_prev` means `page > 1`, and `has_next` means `page < total_pages`.
 
 This read-only endpoint supplies the existing student dashboard and progress
-history. PNG charts and class analytics/report endpoints remain pending. No schema,
+history. PNG charts and class analytics/report endpoints are described below. No schema,
 scoring, ranking eligibility or pipeline rules are changed by progress queries.
+
+### Analytics and reporting API (consolidated Batch 2)
+
+The application now registers **29 REST operations under `/api`**, counting each
+method/path pair and excluding automatic HEAD/OPTIONS, UI pages and static assets.
+All seven resources below are GET requests with no request body. Every response
+uses `Cache-Control: no-store`; JSON errors retain `error` and `code` fields.
+Missing/inactive sessions receive 401, wrong roles 403, inaccessible classes 404,
+invalid queries 400, and database failures before streaming begins 503.
+
+| Method | Path | Description / query | Successful response | Required role |
+|---|---|---|---|---|
+| GET | `/api/me/charts/wpm.png` | Chronological WPM; progress filters without pagination | 200 `image/png` | Active student, own data |
+| GET | `/api/me/charts/accuracy.png` | Chronological accuracy; same filters | 200 `image/png` | Active student, own data |
+| GET | `/api/me/charts/errors.png` | Incorrect keystrokes per attempt; same filters | 200 `image/png` | Active student, own data |
+| GET | `/api/classes/{id}/leaderboard` | `difficulty`, default `beginner` | 200 `{"benchmark":{...},"leaderboard":[]}` | Class owner or enrolled student |
+| GET | `/api/classes/{id}/statistics` | Optional `difficulty` | 200 `{"summary":{...},"students":[]}` | Class owner |
+| GET | `/api/classes/{id}/attempts` | Optional `student_id`, `difficulty`, `page`, `per_page` | 200 `{"attempts":[],"pagination":{...}}` | Class owner |
+| GET | `/api/classes/{id}/report.csv` | Optional `student_id`, `difficulty`; all matching rows | 200 `text/csv`, attachment | Class owner |
+
+Charts reuse progress `mode`, `difficulty`, `from`, and `to` semantics. They show
+the latest **1000** matching completed attempts in chronological timestamp/ID
+order, with labeled UTC completion times and metric units. Errors use the stored
+`incorrect_chars` count, including corrected mistakes, **not grouped-error row
+counts**. An empty matching dataset produces a valid labeled PNG. Rendering uses
+800×400 in-memory Agg figures, a process-local rendering lock, and no pyplot or
+public chart files. Chart pagination and student IDs are rejected.
+
+Leaderboard results match exactly one active benchmark for the requested
+difficulty. Missing benchmarks return 404 `benchmark_not_found`; multiple active
+benchmarks return 409 `benchmark_ambiguous`. Candidates must be completed,
+rank-eligible ranked attempts with the same benchmark key/revision, difficulty
+snapshot and current pipeline scoring version, with a full 60-second duration.
+One best attempt per student is selected by WPM descending, accuracy descending,
+completion time ascending, then ID ascending. The same ordering assigns unique
+sequential ranks. Rows contain `rank`, `student_id`, `full_name`, numeric `wpm`
+and `accuracy`, and boolean `is_demo`. Benchmark metadata contains `benchmark_key`,
+`benchmark_revision`, `difficulty`, `scoring_version`, and `duration_seconds`.
+Stored eligible historical results remain candidates after membership changes;
+only the owner or a currently enrolled student may retrieve the leaderboard.
+
+Statistics summary fields are `student_count`, `attempt_count`, `mean_wpm`,
+`mean_accuracy`, `wpm_variance`, and `accuracy_variance`. Means weight actual
+completed attempts equally across both modes. Population variance is
+`sum((value - mean)^2) / count`, accumulated with Decimal Welford updates in
+Python rather than a database-specific variance function. No observations gives
+null means/variances; one observation gives zero variance. Each student row has
+`student_id`, `full_name`, `attempt_count`, `mean_wpm`, `mean_accuracy`, `is_demo`.
+`student_count` counts current student memberships, including students without
+results. Per-student rows include that roster plus historical contributors;
+membership removal or account deactivation does not erase class-associated
+history. Inactive historical accounts are included in statistics and reports.
+Difficulty filtering does not remove zero-attempt students from the roster.
+
+Attempt history uses the progress pagination contract/defaults/limits and sorts
+by completion time descending, then ID descending. Both history and CSV apply
+the same authorized class boundary, completed status, student and difficulty
+filters. Student filtering never includes that student's other classes or
+unassociated practice attempts. IDs must be positive ASCII decimal integers up
+to 2147483647. Unknown/duplicate keys, empty filters, and unsafe integers are
+rejected; CSV rejects pagination instead of silently exporting a partial page.
+
+History rows and CSV columns are `id`, `student_id`, `full_name`, `completed_at`,
+`mode`, `difficulty`, `wpm`, `accuracy`, `rank_eligible`, `is_demo`, `benchmark_key`,
+`benchmark_revision`, `scoring_version`. Times are UTC ISO; JSON scores are
+numbers and flags are booleans. Demo markers include either account or attempt
+demo status. CSV exports all filtered rows as UTF-8, uses standard CSV quoting,
+and prefixes spreadsheet formula/control-leading text with an apostrophe.
+It streams database rows in batches of 500 and releases the cursor on completion
+or early close. No emails, passwords, event streams or typed text are exported.
+
+SQLite behavior is covered by focused unittest tests; PostgreSQL runtime and
+hosted/browser integration remain unverified. Existing schemas and processing
+semantics are preserved. Matplotlib and its required dependencies are pinned in
+`requirements.txt` to the versions installed in the existing Python 3.13 environment.
 
 ## 9. External APIs
 
