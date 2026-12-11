@@ -3,6 +3,7 @@
 
 from pathlib import Path
 from flask import Blueprint, render_template, current_app, send_file
+from services.comparison_service import get_comparison_evidence
 
 # Absolute frontend directory
 BASE_DIR = Path(__file__).resolve().parent
@@ -109,6 +110,7 @@ def _view(page, title, role):
             title=title,
             role=role,
             attempt_id=attempt_id,
+            comparison=get_comparison_evidence() if page == "compare" else None,
             preview=current_app.config.get(
                 "TYPETRACK_UI_PREVIEW", False
             )

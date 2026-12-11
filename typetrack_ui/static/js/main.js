@@ -82,7 +82,7 @@ async function instructor(u){
   message('#statistics-table',data.class_id?'Loading statistics…':'Select a class.');
   if(!data.class_id)return;
   try{
-   const d=unwrap(await request(q(classPath(data.class_id,'statistics'),{difficulty:data.difficulty})));
+   const d=unwrap(await request(q(classPath(data.class_id,'statistics'),{difficulty:data.difficulty}),{notifyAuth:()=>token===version}));
    if(token!==version)return;
    metrics('#statistics-metrics',stat(object(d,'summary','statistics')));
    table('#statistics-table',[['Student',demoName],['Attempts',r=>count(pick(r,'attempt_count','count','total_attempts'))],['Mean WPM',r=>wpm(pick(r,'mean_wpm','avg_wpm'))],['Mean accuracy',r=>percent(pick(r,'mean_accuracy','avg_accuracy'))]],rows(d,'students','per_student','student_statistics'));
@@ -102,7 +102,7 @@ async function classManagement(){
   message('#attempts-table',c?'Loading attempts…':'No class selected.');
   if(!c)return;
   try{
-   const d=unwrap(await request(q(classPath(c.id,'attempts'),{...filters,page})));
+   const d=unwrap(await request(q(classPath(c.id,'attempts'),{...filters,page}),{notifyAuth:()=>token===reportVersion&&selected()?.id===c.id}));
    if(token!==reportVersion||selected()?.id!==c.id)return;
    table('#attempts-table',[['Student',demoName],...attemptColumns],rows(d,'attempts','history'));
    $('#report-page').textContent=`Page ${page}`;$('#report-prev').disabled=page<=1;$('#report-next').disabled=!d.pagination?.has_next;
@@ -110,7 +110,7 @@ async function classManagement(){
  }
  async function rank(){
   const token=++rankVersion,c=selected();message('#class-rank-table',c?'Loading rankings…':'No class selected.');if(!c)return;
-  try{const d=await request(q(classPath(c.id,'leaderboard'),{difficulty:$('#class-rank-difficulty').value}));if(token===rankVersion&&selected()?.id===c.id)table('#class-rank-table',rankColumns,rows(d,'leaderboard','rankings','entries'));}
+  try{const d=await request(q(classPath(c.id,'leaderboard'),{difficulty:$('#class-rank-difficulty').value}),{notifyAuth:()=>token===rankVersion&&selected()?.id===c.id});if(token===rankVersion&&selected()?.id===c.id)table('#class-rank-table',rankColumns,rows(d,'leaderboard','rankings','entries'),'No eligible ranked attempts for this class and difficulty.');}
   catch(e){if(token===rankVersion&&selected()?.id===c.id)report('#class-rank-table',e);}
  }
  async function change(){
@@ -121,7 +121,7 @@ async function classManagement(){
   options('#report-student',[],studentName,x=>x.id,'All');
   for(const target of ['#members-table','#attempts-table','#class-rank-table'])message(target,c?'Loading…':'No class selected.');
   if(!c)return;
-  try{const roster=await listAll(classPath(c.id,'members'));if(token!==classVersion)return;table('#members-table',[['Student',demoName]],roster);options('#report-student',roster,demoName,x=>x.student_id??x.id,'All');}
+  try{const roster=await listAll(classPath(c.id,'members'),{},{notifyAuth:()=>token===classVersion});if(token!==classVersion)return;table('#members-table',[['Student',demoName]],roster);options('#report-student',roster,demoName,x=>x.student_id??x.id,'All');}
   catch(e){if(token!==classVersion)return;report('#members-table',e);}
   if(token===classVersion)await Promise.all([attempts(),rank()]);
  }
@@ -133,9 +133,9 @@ async function classManagement(){
  $('#report-prev').onclick=()=>{if(reportPage>1){reportPage--;void attempts();}};
  $('#report-next').onclick=()=>{reportPage++;void attempts();};
  $('#export-report').onclick=async()=>{
-  const c=selected();if(!c)return;$('#export-report').disabled=true;
-  try{const response=await csvResponse(q(classPath(c.id,'report.csv'),formValues(f)));const url=URL.createObjectURL(await response.blob()),a=el('a');a.href=url;a.download=`class-${c.id}-report.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  catch(e){report('#class-message',e);}finally{$('#export-report').disabled=!selected();}
+  const c=selected(),token=classVersion;if(!c)return;$('#export-report').disabled=true;
+  try{const response=await csvResponse(q(classPath(c.id,'report.csv'),formValues(f)),{notifyAuth:()=>token===classVersion&&selected()?.id===c.id});const url=URL.createObjectURL(await response.blob()),a=el('a');a.href=url;a.download=`class-${c.id}-report.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  catch(e){if(token===classVersion)report('#class-message',e);}finally{$('#export-report').disabled=!selected();}
  };
  await loadClasses();
 }

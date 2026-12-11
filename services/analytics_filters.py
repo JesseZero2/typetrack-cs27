@@ -8,6 +8,9 @@ from datetime import date, datetime, time, timezone
 
 from exceptions import ApiError
 
+# SQL INTEGER's signed 32-bit upper bound; use one explicit portable ID limit.
+MAX_RECORD_ID = 2 ** 31 - 1
+
 
 def parse_calendar_date(value):
     """Accept an ISO calendar date without time or offset fields."""
@@ -137,7 +140,7 @@ def parse_record_id(value):
     if not re.fullmatch(r"[1-9][0-9]{0,9}", value):
         raise ApiError("Invalid record ID.", "invalid_id")
     number = int(value)
-    if number > 2147483647:
+    if number > MAX_RECORD_ID:
         raise ApiError("Invalid record ID.", "invalid_id")
     return number
 

@@ -2,6 +2,8 @@ import json
 import re
 import requests
 
+# Batch 5 - Codex, for Jesse: bounded recursion over the provider's real schema.
+
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urlsplit
 
@@ -155,6 +157,33 @@ def build_source(entries):
     return " | ".join(parts)[:1000]
 
 
+def iter_definition_records(node, path=("meanings", "definitions"), part_of_speech=""):
+    """Walk the provider's two-level tree, never arbitrary untrusted JSON depth.
+
+    Each recursive call consumes one schema key. The leaf emits a normalized
+    definition; malformed branches emit nothing, matching the existing policy.
+    Only these suffixes are valid: at most two recursive calls (three frames).
+    """
+    if path not in (("meanings", "definitions"), ("definitions",), ()):
+        raise ValueError("Unsupported dictionary traversal depth or path.")
+    if not isinstance(node, dict):
+        return
+    if not path:
+        definition = clean_text(node.get("definition"), MAX_DEFINITION_LENGTH)
+        if definition and part_of_speech:
+            yield {"part_of_speech": part_of_speech, "definition": definition}
+        return
+    if path == ("definitions",):
+        part_of_speech = clean_text(node.get("partOfSpeech"), 40)
+        if not part_of_speech:
+            return
+    children = node.get(path[0], [])
+    if not isinstance(children, list):
+        return
+    for child in children:
+        yield from iter_definition_records(child, path[1:], part_of_speech)
+
+
 def normalize_provider_payload(word, raw):
     """Extract only the supported dictionary fields."""
 
@@ -207,55 +236,14 @@ def normalize_provider_payload(word, raw):
                     if phonetic:
                         break
 
-        meanings = entry.get("meanings", [])
-
-        if not isinstance(meanings, list):
+        if len(definitions) >= MAX_DEFINITIONS:
             continue
 
-        for meaning in meanings:
-
+        for normalized in iter_definition_records(entry):
+            if normalized not in definitions:
+                definitions.append(normalized)
             if len(definitions) >= MAX_DEFINITIONS:
                 break
-
-            if not isinstance(meaning, dict):
-                continue
-
-            part_of_speech = clean_text(
-                meaning.get("partOfSpeech"),
-                40
-            )
-
-            items = meaning.get("definitions", [])
-
-            if not part_of_speech:
-                continue
-
-            if not isinstance(items, list):
-                continue
-
-            for item in items:
-
-                if len(definitions) >= MAX_DEFINITIONS:
-                    break
-
-                if not isinstance(item, dict):
-                    continue
-
-                definition = clean_text(
-                    item.get("definition"),
-                    MAX_DEFINITION_LENGTH
-                )
-
-                if not definition:
-                    continue
-
-                normalized = {
-                    "part_of_speech": part_of_speech,
-                    "definition": definition
-                }
-
-                if normalized not in definitions:
-                    definitions.append(normalized)
 
     if not definitions:
         raise DictionaryServiceError()

@@ -202,3 +202,40 @@ against the development database.
 
 Record actual observations and any failing browser step before defense. These
 steps remain pending until a permitted browser session executes them.
+
+
+## Batch 5 — leaderboard request race and evidence page (December 12)
+
+The original hosted instructor failure remains unreproduced. A separate confirmed
+frontend defect was reproduced with actual modules: a superseded class ranking
+request could dispatch a global authentication event after the new class loaded.
+Current-request guards now suppress only stale global notifications; current
+401 authentication_required still notifies, and other errors retain their codes.
+Python MiniRacer/Flask integration verifies same-session statistics, CSV and
+populated eligible rankings plus switching to an empty owned classroom. This uses
+a DOM double, not a browser. No new screenshots or production access occurred.
+See batch5-verification.md and batch5-test-results.txt for exact evidence.
+
+Remaining changed-function browser checks, after Jake's design integration:
+
+1. Start `.\.venv\Scripts\python.exe -B -m tests.browser_fixture` and open
+   http://127.0.0.1:8765/ in a private window. This fixture provisions only an
+   in-memory DB. Use the fictional instructor identifier and fixture-only password
+   documented in tests/browser_fixture.py, never production credentials.
+2. Select Typing Class 01 and beginner difficulty. Inspect the same-origin GET
+   `/api/classes/<selected-id>/leaderboard?difficulty=beginner`, its 200 JSON,
+   matching benchmark metadata and eligible demo rows. Compare statistics and
+   CSV in the same session. Try other difficulties and a valid empty Browser
+   Class; confirm a specific empty state, correct selected class and difficulty.
+3. Throttle requests in DevTools, rapidly switch class/difficulty, and confirm
+   late responses do not replace newer rankings or trigger stale global sign-in
+   messages. Controlled 400/403/404/409/503 responses must retain their own error
+   meaning; only current 401 authentication_required should request sign-in.
+   Deleting this disposable site's cookie should cause that genuine 401 behavior.
+4. Visit `/compare`: inspect the ten evidence rows and four pending slots at
+   desktop/phone sizes, keyboard navigation and safe readable text. Do not claim
+   screenshot completion or capture it during Batch 5. Baseline source must not
+   be reachable under /ai-slop/ or public assets. Stop the fixture with Ctrl+C.
+
+No Python-driven real browser package was available; these manual steps remain
+pending. Preserve the prior Batch 3/4/browser observations above as dated evidence.
