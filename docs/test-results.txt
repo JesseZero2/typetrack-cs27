@@ -15,14 +15,14 @@ test_maximum_event_count_allowed (test_api_acceptance.TestAPIAcceptance.test_max
 test_oversized_request_returns_413 (test_api_acceptance.TestAPIAcceptance.test_oversized_request_returns_413)
 Reject a request larger than one MiB. ... ok
 test_serve_failure_preserves_stored_result (test_api_acceptance.TestAPIAcceptance.test_serve_failure_preserves_stored_result)
-A failure after Store must not erase results. ... [2026-12-08 19:05:51,808] ERROR in run: Pipeline failed: RuntimeError
+A failure after Store must not erase results. ... [2026-12-11 19:10:08,904] ERROR in run: Pipeline failed: RuntimeError
 ok
 test_wrong_content_type_returns_415 (test_api_acceptance.TestAPIAcceptance.test_wrong_content_type_returns_415)
 Reject non-JSON attempt submissions. ... ok
 test_health_endpoint (test_app.TestApplication.test_health_endpoint)
 Check if the database connection works. ... ok
 test_home_route (test_app.TestApplication.test_home_route)
-Check if the main application route works. ... ok
+Verify that the TypeTrack HTML homepage loads. ... ok
 test_missing_secret_key (test_app.TestApplication.test_missing_secret_key)
 Reject application configuration without a secret. ... ok
 test_unknown_route (test_app.TestApplication.test_unknown_route)
@@ -58,6 +58,138 @@ test_instructor_role_injection (test_auth.TestAuthentication.test_instructor_rol
 test_invalid_content_type (test_auth.TestAuthentication.test_invalid_content_type) ... ok
 test_invalid_json (test_auth.TestAuthentication.test_invalid_json) ... ok
 test_invalid_registration (test_auth.TestAuthentication.test_invalid_registration) ... ok
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
 test_login_and_logout (test_auth.TestAuthentication.test_login_and_logout) ... ok
 test_missing_csrf_token (test_auth.TestAuthentication.test_missing_csrf_token) ... ok
 test_registration (test_auth.TestAuthentication.test_registration) ... ok
@@ -121,6 +253,139 @@ test_total_fixture_count (test_historical_fixtures.TestHistoricalFixtures.test_t
 test_unique_and_stable_identifiers (test_historical_fixtures.TestHistoricalFixtures.test_unique_and_stable_identifiers) ... ok
 test_apply_requires_offline_confirmation (test_historical_seed.TestHistoricalSeed.test_apply_requires_offline_confirmation) ... ok
 test_complete_history_and_idempotency (test_historical_seed.TestHistoricalSeed.test_complete_history_and_idempotency)
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+Historical seeding requires offline maintenance.
+Stop all application workers and seed processes.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 Seed 120 actual executions and rerun safely. ... ok
 test_incomplete_fixture_is_preserved (test_historical_seed.TestHistoricalSeed.test_incomplete_fixture_is_preserved) ... ok
 test_missing_membership_stops_seeding (test_historical_seed.TestHistoricalSeed.test_missing_membership_stops_seeding) ... ok
@@ -166,6 +431,139 @@ test_not_found_cache (test_operation_models.TestOperationModels.test_not_found_c
 test_pipeline_log_cascade (test_operation_models.TestOperationModels.test_pipeline_log_cascade) ... ok
 test_instructor_other_class_denied (test_pipeline.TestPipelineDiagnostics.test_instructor_other_class_denied) ... ok
 test_instructor_own_class_completed_run (test_pipeline.TestPipelineDiagnostics.test_instructor_own_class_completed_run) ... ok
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
 test_instructor_own_run (test_pipeline.TestPipelineDiagnostics.test_instructor_own_run) ... ok
 test_instructor_unfinished_attempt_run_denied (test_pipeline.TestPipelineDiagnostics.test_instructor_unfinished_attempt_run_denied) ... ok
 test_latest_failed_run (test_pipeline.TestPipelineDiagnostics.test_latest_failed_run) ... ok
@@ -220,6 +618,144 @@ test_missing_csrf (test_practice_text.TestPracticeTextAPI.test_missing_csrf) ...
 test_other_instructor_cannot_modify (test_practice_text.TestPracticeTextAPI.test_other_instructor_cannot_modify) ... ok
 test_owner_can_read_archived_passage (test_practice_text.TestPracticeTextAPI.test_owner_can_read_archived_passage) ... ok
 test_preserve_content_spaces (test_practice_text.TestPracticeTextAPI.test_preserve_content_spaces) ... ok
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+
+Available fictional fixtures:
+1. first.json
+2. second.json
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+
+Available fictional fixtures:
+1. first.json
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+Recovery requires offline maintenance.
+Stop the server and all pipeline executions first.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
 test_ranked_filter (test_practice_text.TestPracticeTextAPI.test_ranked_filter) ... ok
 test_student_cannot_modify_passages (test_practice_text.TestPracticeTextAPI.test_student_cannot_modify_passages) ... ok
 test_student_cannot_read_archived_passage (test_practice_text.TestPracticeTextAPI.test_student_cannot_read_archived_passage) ... ok
@@ -277,6 +813,139 @@ test_invalid_duration (test_time_format.TestTimeFormat.test_invalid_duration) ..
 test_remaining_seconds (test_time_format.TestTimeFormat.test_remaining_seconds) ... ok
 test_supported_typing_durations (test_time_format.TestTimeFormat.test_supported_typing_durations) ... ok
 test_zero_duration (test_time_format.TestTimeFormat.test_zero_duration) ... ok
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
 test_archive_practice_text (test_typing_models.TestTypingModels.test_archive_practice_text) ... ok
 test_completed_attempt (test_typing_models.TestTypingModels.test_completed_attempt) ... ok
 test_create_character_error (test_typing_models.TestTypingModels.test_create_character_error) ... ok
@@ -302,17 +971,47 @@ test_practice_incomplete_target (test_validate.TestTimingValidation.test_practic
 test_ranked_early_submission (test_validate.TestTimingValidation.test_ranked_early_submission) ... ok
 
 ----------------------------------------------------------------------
-Ran 282 tests in 273.732s
+Ran 282 tests in 293.512s
 
 OK
-Historical seeding requires offline maintenance.
-Stop all application workers and seed processes.
-
-Available fictional fixtures:
-1. first.json
-2. second.json
-
-Available fictional fixtures:
-1. first.json
-Recovery requires offline maintenance.
-Stop the server and all pipeline executions first.
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
