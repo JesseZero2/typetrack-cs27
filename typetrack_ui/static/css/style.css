@@ -2335,3 +2335,109 @@ footer {
         }
     }
 }
+
+/* ==========================================
+   TYPING ARENA - SCROLLING TEXT
+========================================== */
+
+.typing-panel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 24px;
+}
+
+/* Show only three lines at a time */
+
+.typing-panel .target {
+    width: 100%;
+    min-width: 0;
+
+    font-family: var(--mono);
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1.65;
+
+    height: calc(4.95em + 34px);
+
+    padding: 16px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-anchor: none;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    background: #0b0e14;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    color: #778194;
+
+    scroll-behavior: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #323846 transparent;
+}
+
+/* Correct characters */
+
+.typing-panel .target .correct {
+    color: #00e6a0;
+}
+
+/* Incorrect characters */
+
+.typing-panel .target .wrong {
+    color: #ff4655;
+    background: rgba(255, 70, 85, 0.15);
+    text-decoration: underline;
+}
+
+/* Current typing position */
+
+.typing-panel .target .current {
+    color: #ffffff;
+    background: rgba(255, 70, 85, 0.25);
+    border-bottom: 2px solid #ff4655;
+}
+
+/* Compact typing input */
+
+#typing-input {
+    height: 80px;
+    min-height: 80px;
+    max-height: 80px;
+
+    font-family: var(--mono);
+    font-size: 20px;
+    line-height: 1.5;
+
+    padding: 14px;
+
+    resize: none;
+    overflow-y: auto;
+
+    background: #10131a;
+    border: 1px solid #414957;
+}
+
+#typing-input:focus {
+    border-color: #ff4655;
+    box-shadow: 0 0 15px rgba(255, 70, 85, 0.12);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 760px) {
+    .typing-panel {
+        padding: 14px;
+    }
+
+    .typing-panel .target {
+        font-size: 18px;
+    }
+
+    #typing-input {
+        font-size: 16px;
+    }
+}
