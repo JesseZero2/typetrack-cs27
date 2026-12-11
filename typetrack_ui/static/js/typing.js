@@ -11,7 +11,7 @@ export function saveAttempt(data, config) {
     const a = object(data, 'attempt');
 
     if (a.id == null || typeof a.target_text !== 'string' || !a.started_at || !a.deadline_at) {
-        throw new Error('Start response is missing id, target_text, started_at or deadline_at.');
+        throw new Error('Start response is missing required attempt information.');
     }
 
     const active = {
@@ -47,6 +47,9 @@ export function initTyping() {
 
     let active;
 
+    input.disabled = true;
+    submit.disabled = true;
+
     try {
         active = JSON.parse(sessionStorage.getItem(key));
     } catch {}
@@ -64,7 +67,6 @@ export function initTyping() {
         link.textContent = ' View stored result';
 
         status.append(link);
-
         return;
     }
 
@@ -106,8 +108,15 @@ export function initTyping() {
     }
 
     // ==========================================
-    // SESSION STATE
+    // SESSION CONFIGURATION
     // ==========================================
+
+    const ALLOW_BACKSPACE = false;
+
+    const maxEvents = 10000;
+    const MAX_BYTES = 1048576;
+
+    const encoder = new TextEncoder();
 
     let events = [];
     let typed = '';
@@ -122,13 +131,8 @@ export function initTyping() {
     let storageWarned = false;
     let lastTime = 0;
 
-    const maxEvents = 10000;
-    const MAX_BYTES = 1048576;
-
-    const encoder = new TextEncoder();
-
     // ==========================================
-    // RESTORE PREVIOUS TYPING EVENTS
+    // RESTORE PREVIOUS EVENTS
     // ==========================================
 
     try {
@@ -161,12 +165,10 @@ export function initTyping() {
         }
     } catch {}
 
-    // Incremental payload size tracking.
-
     let payloadBytes = encoder.encode(JSON.stringify({ events })).length;
 
     // ==========================================
-    // OPTIMIZED WINDOWED RENDERING
+    // OPTIMIZED PASSAGE RENDERING
     // ==========================================
 
     const WINDOW_SIZE = 240;
@@ -187,14 +189,15 @@ export function initTyping() {
     // SUBMISSION AVAILABILITY
     // ==========================================
 
+    function canSubmitEarly() {
+        return active.mode === 'practice' && typed.length >= target.length;
+    }
+
     function updateSubmitState() {
         const time = now();
 
         submit.disabled =
-            busy ||
-            finished ||
-            time > deadline + 5000 ||
-            !(time >= deadline || (active.mode === 'practice' && typed.length >= target.length));
+            busy || finished || time > deadline + 5000 || !(time >= deadline || canSubmitEarly());
     }
 
     // ==========================================
@@ -204,6 +207,7 @@ export function initTyping() {
     function update() {
         const cursor = typed.length;
 
+        // Restore authoritative input buffer.
         if (input.value !== typed) {
             input.value = typed;
         }
@@ -214,17 +218,13 @@ export function initTyping() {
 
         input.scrollTop = input.scrollHeight;
 
-        // Only render when typed characters change.
-
+        // Avoid unnecessary rendering.
         if (typed !== lastRenderedText) {
             const total = Math.max(target.length, typed.length);
-
-            // Calculate the visible character window.
 
             let nextStart = Math.max(0, Math.floor(cursor / STEP_SIZE) * STEP_SIZE - LOOK_BEHIND);
 
             // Avoid starting in the middle of a word.
-
             const floor = Math.max(0, nextStart - 24);
 
             while (nextStart > floor && characterAt(nextStart - 1) !== ' ') {
@@ -233,8 +233,7 @@ export function initTyping() {
 
             const nextEnd = Math.min(total, nextStart + WINDOW_SIZE);
 
-            // Rebuild only when the window moves.
-
+            // Rebuild only when visible window changes.
             if (nextStart !== viewStart || nextEnd !== viewEnd) {
                 viewStart = nextStart;
                 viewEnd = nextEnd;
@@ -247,29 +246,25 @@ export function initTyping() {
                     const span = document.createElement('span');
 
                     spans.push(span);
-
                     fragment.appendChild(span);
                 }
 
                 targetBox.replaceChildren(fragment);
             }
 
-            // Update only visible character elements.
-
+            // Apply character feedback.
             for (let j = 0; j < spans.length; j++) {
                 const i = viewStart + j;
-
                 const span = spans[j];
                 const char = characterAt(i);
 
-                const cls =
-                    i < cursor
-                        ? typed[i] === target[i]
-                            ? 'correct'
-                            : 'wrong'
-                        : i === cursor
-                          ? 'current'
-                          : '';
+                let cls = '';
+
+                if (i < cursor) {
+                    cls = typed[i] === target[i] ? 'correct' : 'wrong';
+                } else if (i === cursor) {
+                    cls = 'current';
+                }
 
                 if (span.textContent !== char) {
                     span.textContent = char;
@@ -283,7 +278,7 @@ export function initTyping() {
             lastRenderedText = typed;
 
             // ==========================================
-            // AUTOMATIC CHARACTER SCROLLING
+            // AUTOMATIC PASSAGE SCROLLING
             // ==========================================
 
             const current = spans[Math.min(cursor - viewStart, spans.length - 1)];
@@ -302,8 +297,7 @@ export function initTyping() {
                 }
             }
 
-            // Update character count and progress.
-
+            // Update progress indicators.
             countBox.textContent = `${cursor} / ${target.length}`;
 
             progressBox.value = Math.min(100, (cursor / target.length) * 100);
@@ -319,7 +313,6 @@ export function initTyping() {
     function flushEvents() {
         if (saveHandle !== null) {
             clearTimeout(saveHandle);
-
             saveHandle = null;
         }
 
@@ -377,7 +370,6 @@ export function initTyping() {
         document.removeEventListener('visibilitychange', onVisibilityChange);
 
         sessionStorage.removeItem(key);
-
         sessionStorage.removeItem(eventKey);
     }
 
@@ -406,12 +398,12 @@ export function initTyping() {
 
         cancel.disabled = true;
         input.disabled = true;
+        submit.disabled = true;
 
         try {
             await request(`/api/attempts/${pathId(id)}`, { method: 'DELETE' });
 
             clean();
-
             stop();
 
             location.assign('/practice');
@@ -421,7 +413,6 @@ export function initTyping() {
             busy = false;
 
             cancel.disabled = false;
-
             input.disabled = now() >= deadline;
 
             updateSubmitState();
@@ -437,7 +428,7 @@ export function initTyping() {
             return;
         }
 
-        if (now() < deadline && !(active.mode === 'practice' && typed.length >= target.length)) {
+        if (now() < deadline && !canSubmitEarly()) {
             return;
         }
 
@@ -454,18 +445,21 @@ export function initTyping() {
         message(status, 'Submitting recorded events…');
 
         try {
+            // Only raw events are submitted.
+            // Official scoring happens on the backend.
+
             await request(`/api/attempts/${pathId(id)}`, {
                 method: 'PUT',
                 body: { events },
             });
 
             clean();
-
             stop();
 
             location.assign(`/results/${pathId(id)}`);
         } catch (e) {
-            // Check whether the server already saved results.
+            // Recover results if storage succeeded
+            // but the response failed.
 
             try {
                 const stored = object(
@@ -480,7 +474,6 @@ export function initTyping() {
                     (stored.submitted_at && stored.wpm != null)
                 ) {
                     clean();
-
                     stop();
 
                     location.assign(`/results/${pathId(id)}`);
@@ -494,14 +487,11 @@ export function initTyping() {
             busy = false;
 
             cancel.disabled = false;
-
             input.disabled = now() >= deadline;
 
             updateSubmitState();
 
             message(status, `${e.message}. Check stored result before retrying.`, 'error');
-
-            // Resume timer if early submission failed.
 
             if (now() < deadline) {
                 tickHandle = setInterval(tick, 100);
@@ -510,7 +500,7 @@ export function initTyping() {
     }
 
     // ==========================================
-    // LIGHTWEIGHT COUNTDOWN TIMER
+    // SERVER-CONTROLLED COUNTDOWN TIMER
     // ==========================================
 
     let lastDisplayedSecond = -1;
@@ -520,8 +510,7 @@ export function initTyping() {
 
         const left = Math.max(0, Math.ceil((deadline - time) / 1000));
 
-        // Update timer text only when seconds change.
-
+        // Update only when displayed seconds change.
         if (left !== lastDisplayedSecond) {
             const minutes = String(Math.floor(left / 60)).padStart(2, '0');
 
@@ -532,8 +521,7 @@ export function initTyping() {
             lastDisplayedSecond = left;
         }
 
-        // No passage rendering inside the timer.
-
+        // Automatic submission at server deadline.
         if (time >= deadline && !busy && !finished) {
             input.disabled = true;
 
@@ -564,6 +552,24 @@ export function initTyping() {
             return;
         }
 
+        // ==========================================
+        // BLOCK BACKSPACE AND CHARACTER CORRECTION
+        // ==========================================
+
+        if (type === 'backspace' && !ALLOW_BACKSPACE) {
+            return;
+        }
+
+        // Accept only supported event types.
+        if (type !== 'char' && type !== 'backspace') {
+            return;
+        }
+
+        // Validate printable ASCII characters.
+        if (type === 'char' && (typeof char !== 'string' || !/^[\x20-\x7E]$/.test(char))) {
+            return;
+        }
+
         const t = Math.min(deadline - start, Math.max(lastTime, 0, time - start));
 
         const e = {
@@ -573,8 +579,7 @@ export function initTyping() {
             ...(type === 'char' ? { char } : {}),
         };
 
-        // Calculate only the new event's payload size.
-
+        // Track payload size incrementally.
         const addedBytes = encoder.encode(JSON.stringify(e)).length + (events.length ? 1 : 0);
 
         if (payloadBytes + addedBytes > MAX_BYTES) {
@@ -586,15 +591,11 @@ export function initTyping() {
         events.push(e);
 
         payloadBytes += addedBytes;
-
         lastTime = t;
 
         typed = type === 'backspace' ? typed.slice(0, -1) : typed + char;
 
-        // Batch storage instead of saving every keystroke.
-
         scheduleSave();
-
         update();
     }
 
@@ -603,32 +604,41 @@ export function initTyping() {
     // ==========================================
 
     input.addEventListener('keydown', (e) => {
+        // Preserve keyboard accessibility.
         if (e.key === 'Tab' || e.key === 'Escape') {
             return;
         }
 
         e.preventDefault();
 
+        // Prevent shortcuts and arbitrary edits.
         if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) {
             return;
         }
 
+        // Backspace is blocked by capture().
         if (e.key === 'Backspace') {
             capture('backspace');
-        } else if (/^[\x20-\x7E]$/.test(e.key)) {
+            return;
+        }
+
+        // Accept valid typing characters only.
+        if (/^[\x20-\x7E]$/.test(e.key)) {
             capture('char', e.key);
         }
     });
 
     // ==========================================
-    // PREVENT PASTE AND UNAUTHORIZED INPUT
+    // PREVENT PASTE, DROP AND CUT
     // ==========================================
 
     for (const name of ['paste', 'drop', 'cut']) {
         input.addEventListener(name, (e) => e.preventDefault());
     }
 
-    // Support compatible browser input events.
+    // ==========================================
+    // MOBILE KEYBOARD INPUT
+    // ==========================================
 
     input.addEventListener('beforeinput', (e) => {
         e.preventDefault();
@@ -637,13 +647,18 @@ export function initTyping() {
 
         if (e.inputType === 'deleteContentBackward') {
             capture('backspace');
-        } else if (e.inputType === 'insertText' && /^[\x20-\x7E]$/.test(e.data ?? '')) {
+            return;
+        }
+
+        if (e.inputType === 'insertText' && /^[\x20-\x7E]$/.test(e.data ?? '')) {
             capture('char', e.data);
         }
     });
 
+    // Restore input if a browser changes it directly.
     input.addEventListener('input', update);
 
+    // Keep the cursor at the end.
     input.addEventListener('click', () => {
         input.setSelectionRange(typed.length, typed.length);
     });
@@ -654,21 +669,34 @@ export function initTyping() {
 
     $('#test-difficulty').textContent = active.difficulty ?? '—';
 
+    // Disable browser spelling correction.
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('autocorrect', 'off');
+    input.setAttribute('autocapitalize', 'off');
+
+    input.spellcheck = false;
+
     submit.addEventListener('click', submitAttempt);
 
     cancel.addEventListener('click', cancelAttempt);
 
-    input.disabled = false;
-
+    input.disabled = now() >= deadline;
     cancel.disabled = false;
 
-    message(status, 'Type the target in order. The server deadline controls submission.');
+    message(
+        status,
+        ALLOW_BACKSPACE
+            ? 'Type the target in order. The server deadline controls submission.'
+            : 'Type carefully. Backspace, paste, and character correction are disabled.',
+    );
 
     update();
 
-    input.focus({
-        preventScroll: true,
-    });
+    if (!input.disabled) {
+        input.focus({
+            preventScroll: true,
+        });
+    }
 
     tickHandle = setInterval(tick, 100);
 
