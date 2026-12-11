@@ -36,7 +36,7 @@
     {
       "criterion": "Responsiveness",
       "baseline": "Pending matched desktop/phone screenshots.",
-      "engineered": "Responsive styles exist; matched screenshots and Jake’s forthcoming design integration remain pending."
+      "engineered": "Responsive styles exist; Jake’s specified design is integrated locally; matching screenshots and actual browser review remain pending."
     },
     {
       "criterion": "Performance",

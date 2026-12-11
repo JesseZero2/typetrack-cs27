@@ -22,7 +22,13 @@ if (keyboard) {
                 pbr.setRoughnessFactor(0.35);
             }
 
-            // Dark mechanical keycaps
+            // Jake's keycap texture uses a white multiplier; do not tint it away.
+            else if (name === 'keycaps') {
+                pbr.setBaseColorFactor('#ffffff');
+                pbr.setMetallicFactor(0.0);
+                pbr.setRoughnessFactor(0.7);
+            }
+            // Other dark mechanical parts retain the existing presentation.
             else {
                 pbr.setBaseColorFactor('#292c36');
                 pbr.setMetallicFactor(0.1);

@@ -62,7 +62,10 @@ class TestComparisonPage(unittest.TestCase):
         self.assertIn('390 × 844', page)
         self.assertIn('no generated output', page)
         self.assertNotIn('<iframe', page)
-        self.assertNotIn('<img', page)
+        # Header branding is legitimate; pending comparison evidence must not
+        # emit invented screenshots inside the actual page content.
+        content = page.split('<main id="content"', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('<img', content)
 
     def test_untrusted_evidence_is_autoescaped(self):
         evidence = get_comparison_evidence()

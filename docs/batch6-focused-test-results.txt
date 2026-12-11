@@ -1,0 +1,163 @@
+Batch 6 focused verification
+Command: .\.venv\Scripts\python.exe -B -m unittest tests.test_batch6 tests.test_security tests.test_frontend_integration tests.test_batch5_frontend tests.test_process tests.test_validate -v
+test_generated_assets_preserve_jakes_git_content (tests.test_batch6.TestMergedAssets.test_generated_assets_preserve_jakes_git_content) ... ok
+test_jinja_pages_and_required_navigation_render (tests.test_batch6.TestMergedAssets.test_jinja_pages_and_required_navigation_render) ... ok
+test_logo_model_texture_and_relative_buffers_are_served (tests.test_batch6.TestMergedAssets.test_logo_model_texture_and_relative_buffers_are_served) ... ok
+test_confirmation_cancel_creates_no_attempt_and_accept_starts_once (tests.test_batch6.TestMergedTyping.test_confirmation_cancel_creates_no_attempt_and_accept_starts_once) ... ok
+test_deadline_auto_submission_is_once_and_contains_only_events (tests.test_batch6.TestMergedTyping.test_deadline_auto_submission_is_once_and_contains_only_events) ... ok
+test_expired_session_cannot_capture_keys (tests.test_batch6.TestMergedTyping.test_expired_session_cannot_capture_keys) ... ok
+test_failed_response_recovers_stored_result_without_replaying_write (tests.test_batch6.TestMergedTyping.test_failed_response_recovers_stored_result_without_replaying_write) ... ok
+test_missing_session_stays_disabled_and_offers_stored_result (tests.test_batch6.TestMergedTyping.test_missing_session_stays_disabled_and_offers_stored_result) ... ok
+test_new_keycap_texture_is_not_darkened_by_existing_keyboard_script (tests.test_batch6.TestMergedTyping.test_new_keycap_texture_is_not_darkened_by_existing_keyboard_script) ... ok
+test_paste_mobile_shortcuts_and_automatic_correction (tests.test_batch6.TestMergedTyping.test_paste_mobile_shortcuts_and_automatic_correction) ... ok
+test_ranked_corrections_remain_recorded_without_early_submission (tests.test_batch6.TestMergedTyping.test_ranked_corrections_remain_recorded_without_early_submission) ... ok
+test_aliases_select_installed_driver_without_connecting (tests.test_batch6.TestPostgresConfiguration.test_aliases_select_installed_driver_without_connecting) ... ok
+test_invalid_production_configuration_fails_without_url_disclosure (tests.test_batch6.TestPostgresConfiguration.test_invalid_production_configuration_fails_without_url_disclosure) ... ok
+test_migrations_compile_for_postgres_offline_only (tests.test_batch6.TestPostgresConfiguration.test_migrations_compile_for_postgres_offline_only) ... ok
+test_postgres_runtime_runner_requires_separate_explicit_disposable_target (tests.test_batch6.TestPostgresConfiguration.test_postgres_runtime_runner_requires_separate_explicit_disposable_target) ... ok
+test_secure_cookies_and_development_default_preserved (tests.test_batch6.TestPostgresConfiguration.test_secure_cookies_and_development_default_preserved) ... ok
+test_development_configuration (tests.test_security.TestSecurity.test_development_configuration) ... ok
+test_login_rate_limit (tests.test_security.TestSecurity.test_login_rate_limit) ... ok
+test_production_rejects_sqlite (tests.test_security.TestSecurity.test_production_rejects_sqlite) ... ok
+test_production_requires_database_url (tests.test_security.TestSecurity.test_production_requires_database_url) ... ok
+test_production_secure_cookies (tests.test_security.TestSecurity.test_production_secure_cookies) ... ok
+test_rate_limit_window_resets (tests.test_security.TestSecurity.test_rate_limit_window_resets) ... ok
+test_registration_rate_limit (tests.test_security.TestSecurity.test_registration_rate_limit) ... ok
+test_benchmark_metadata_and_protection (tests.test_frontend_integration.TestFrontendContracts.test_benchmark_metadata_and_protection) ... ok
+test_homepage_uses_real_keyboard_module (tests.test_frontend_integration.TestFrontendContracts.test_homepage_uses_real_keyboard_module) ... ok
+test_roster_demo_metadata_and_second_page (tests.test_frontend_integration.TestFrontendContracts.test_roster_demo_metadata_and_second_page) ... ok
+test_accessible_empty_and_expired_states (tests.test_frontend_integration.TestFrontendJavaScript.test_accessible_empty_and_expired_states) ... ok
+test_complete_paginated_lists (tests.test_frontend_integration.TestFrontendJavaScript.test_complete_paginated_lists) ... ok
+test_csrf_and_session_errors_never_replay_writes (tests.test_frontend_integration.TestFrontendJavaScript.test_csrf_and_session_errors_never_replay_writes) ... ok
+test_invalid_recovered_events_cannot_submit (tests.test_frontend_integration.TestFrontendJavaScript.test_invalid_recovered_events_cannot_submit) ... ok
+test_javascript_syntax (tests.test_frontend_integration.TestFrontendJavaScript.test_javascript_syntax) ... ok
+test_keyboard_loaded_before_module (tests.test_frontend_integration.TestFrontendJavaScript.test_keyboard_loaded_before_module) ... ok
+test_latest_progress_filter_wins (tests.test_frontend_integration.TestFrontendJavaScript.test_latest_progress_filter_wins) ... ok
+test_paginated_class_roster_and_passage_consumers (tests.test_frontend_integration.TestFrontendJavaScript.test_paginated_class_roster_and_passage_consumers) ... ok
+test_results_and_pipeline_contracts (tests.test_frontend_integration.TestFrontendJavaScript.test_results_and_pipeline_contracts) ... ok
+test_target_limit_backspaces_and_sequence (tests.test_frontend_integration.TestFrontendJavaScript.test_target_limit_backspaces_and_sequence) ... ok
+test_owner_statistics_csv_rankings_and_switch_with_actual_eligible_data (tests.test_batch5_frontend.TestFrontendFlaskSessionBridge.test_owner_statistics_csv_rankings_and_switch_with_actual_eligible_data) ... ok
+test_csv_superseded_authentication_and_non_401_never_notify (tests.test_batch5_frontend.TestLeaderboardFrontend.test_csv_superseded_authentication_and_non_401_never_notify) ... ok
+test_current_authentication_required_still_notifies (tests.test_batch5_frontend.TestLeaderboardFrontend.test_current_authentication_required_still_notifies) ... ok
+test_non_auth_errors_never_dispatch_signin (tests.test_batch5_frontend.TestLeaderboardFrontend.test_non_auth_errors_never_dispatch_signin) ... ok
+test_stale_class_unauthorized_response_does_not_change_new_selection (tests.test_batch5_frontend.TestLeaderboardFrontend.test_stale_class_unauthorized_response_does_not_change_new_selection) ... ok
+test_all_correct (tests.test_process.TestScoring.test_all_correct) ... ok
+test_all_incorrect (tests.test_process.TestScoring.test_all_incorrect) ... ok
+test_backspace_scoring (tests.test_process.TestScoring.test_backspace_scoring) ... ok
+test_invalid_counts (tests.test_process.TestScoring.test_invalid_counts) ... ok
+test_invalid_elapsed_time (tests.test_process.TestScoring.test_invalid_elapsed_time) ... ok
+test_invalid_types (tests.test_process.TestScoring.test_invalid_types) ... ok
+test_round_half_up (tests.test_process.TestScoring.test_round_half_up) ... ok
+test_standard_score (tests.test_process.TestScoring.test_standard_score) ... ok
+test_zero_input (tests.test_process.TestScoring.test_zero_input) ... ok
+test_exact_deadline (tests.test_validate.TestTimingValidation.test_exact_deadline) ... ok
+test_exact_grace_boundary (tests.test_validate.TestTimingValidation.test_exact_grace_boundary) ... ok
+test_expired_submission (tests.test_validate.TestTimingValidation.test_expired_submission) ... ok
+test_grace_period (tests.test_validate.TestTimingValidation.test_grace_period) ... ok
+test_invalid_elapsed (tests.test_validate.TestTimingValidation.test_invalid_elapsed) ... ok
+test_practice_completed_target (tests.test_validate.TestTimingValidation.test_practice_completed_target) ... ok
+test_practice_early_elapsed (tests.test_validate.TestTimingValidation.test_practice_early_elapsed) ... ok
+test_practice_incomplete_target (tests.test_validate.TestTimingValidation.test_practice_incomplete_target) ... ok
+test_ranked_early_submission (tests.test_validate.TestTimingValidation.test_ranked_early_submission) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 9.220s
+
+OK
+
+Application stdout:
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+
+Exit code: 0
+
+Affected recheck after branding assertion correction
+Command: .\.venv\Scripts\python.exe -B -m unittest tests.test_comparison tests.test_batch6.TestMergedAssets tests.test_academic_docs -v
+test_baseline_sources_are_outside_public_routes (tests.test_comparison.TestComparisonPage.test_baseline_sources_are_outside_public_routes) ... ok
+test_provenance_does_not_invent_generation (tests.test_comparison.TestComparisonPage.test_provenance_does_not_invent_generation) ... ok
+test_public_page_has_ten_criteria_and_four_honest_pending_slots (tests.test_comparison.TestComparisonPage.test_public_page_has_ten_criteria_and_four_honest_pending_slots) ... ok
+test_untrusted_evidence_is_autoescaped (tests.test_comparison.TestComparisonPage.test_untrusted_evidence_is_autoescaped) ... ok
+test_baseline_comparison_requires_genuine_output (tests.test_comparison.TestEngineeredScoringContract.test_baseline_comparison_requires_genuine_output) ... skipped 'Genuine baseline output and isolated adapter pending; no baseline result claimed.'
+test_common_invalid_cases (tests.test_comparison.TestEngineeredScoringContract.test_common_invalid_cases) ... ok
+test_common_valid_cases (tests.test_comparison.TestEngineeredScoringContract.test_common_valid_cases) ... ok
+test_generated_assets_preserve_jakes_git_content (tests.test_batch6.TestMergedAssets.test_generated_assets_preserve_jakes_git_content) ... ok
+test_jinja_pages_and_required_navigation_render (tests.test_batch6.TestMergedAssets.test_jinja_pages_and_required_navigation_render) ... ok
+test_logo_model_texture_and_relative_buffers_are_served (tests.test_batch6.TestMergedAssets.test_logo_model_texture_and_relative_buffers_are_served) ... ok
+test_all_syllabus_concepts_and_confirmed_contributor_are_mapped (tests.test_academic_docs.TestAcademicDocumentation.test_all_syllabus_concepts_and_confirmed_contributor_are_mapped) ... ok
+test_all_twenty_nine_registered_operations_documented (tests.test_academic_docs.TestAcademicDocumentation.test_all_twenty_nine_registered_operations_documented) ... ok
+test_environment_example_and_module_list_stay_consistent (tests.test_academic_docs.TestAcademicDocumentation.test_environment_example_and_module_list_stay_consistent) ... ok
+test_local_markdown_links_point_to_existing_files (tests.test_academic_docs.TestAcademicDocumentation.test_local_markdown_links_point_to_existing_files) ... ok
+test_pipeline_diagram_identical_to_guide (tests.test_academic_docs.TestAcademicDocumentation.test_pipeline_diagram_identical_to_guide) ... ok
+test_seventeen_sections_in_required_order (tests.test_academic_docs.TestAcademicDocumentation.test_seventeen_sections_in_required_order) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.889s
+
+OK (skipped=1)
+
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+
+Exit code: 0

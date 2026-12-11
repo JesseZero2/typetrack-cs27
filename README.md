@@ -18,9 +18,9 @@ Local: `http://127.0.0.1:8000`.
 charts, instructor reporting, architecture and live pipeline diagnostics are
 implemented locally. Batch 3's full regression passed 395 tests; Batch 4 passed
 120 distinct focused tests and collected 412 tests. Batch 5 focused evidence is
-in [docs/batch5-verification.md](docs/batch5-verification.md). The expanded full
-regression is deferred to Batch 6 after Jake's latest UI improvements are
-integrated. No production functionality or complete academic readiness is implied.
+in [docs/batch5-verification.md](docs/batch5-verification.md). Jake’s specified frontend commit `c606583` is now locally integrated with the
+verified functional corrections; Batch 6 full results are recorded below. The
+merge is pending Jesse’s review/commit; nothing has been deployed here. No production functionality or complete academic readiness is implied.
 AI baseline generation, matched screenshots and production verification remain pending.
 
 ## 2. Problem Statement, Objectives, and Intended Users
@@ -52,8 +52,9 @@ Implemented locally:
 - `/architecture`, `/pipeline` and `/compare` evidence pages.
 
 Local automated evidence does not establish every visual/browser workflow.
-Jake's additional independent UI changes will be integrated in Batch 6; current
-visual identity and existing contributions are preserved.
+Jake’s logo, keycap texture/model and start confirmation are integrated locally;
+current visual identity and existing contributions are preserved. Actual browser
+and production verification remain pending.
 
 ### Preserved development evidence
 
@@ -303,8 +304,9 @@ live-production evidence. Scores are JSON numbers; private results use no-store.
 | GET | `/api/classes/{id}/attempts` | Completed class history | student_id, difficulty, page, per_page | `200 {"attempts":[],"pagination":{"page":1,"per_page":20,"total":0,"total_pages":0,"has_next":false,"has_prev":false}}` | Class owner |
 | GET | `/api/classes/{id}/report.csv` | Complete filtered export | student_id, difficulty; no pagination | `200 text/csv attachment; header plus filtered rows` | Class owner |
 | GET | `/api/dictionary/{word}` | Definition lookup/cache | Path: 1–64 ASCII letters; no API key | `200 {"word":"hello","phonetic":null,"definitions":[{"part_of_speech":"noun","definition":"A greeting."}],"cached":false,"stale":false,"source":"Free Dictionary API"}` | Active student/instructor |
-| GET | `/api/pipeline/runs/latest` | Latest authorized run | None | `200 {"id":1,"status":"completed","origin":"web","started_at":"2026-12-12T00:00:00+00:00","finished_at":"2026-12-12T00:00:01+00:00","error_code":null,"error_message":null,"stages":[]}` | Student own actor logs; instructor own or owned-class completed attempt logs |
+| GET | `/api/pipeline/runs/latest` | Latest authorized run | None | `200 {"id":1,"status":"done","origin":"web","started_at":"2026-12-12T00:00:00+00:00","finished_at":"2026-12-12T00:00:01+00:00","error_code":null,"error_message":null,"stages":[]}` | Student own actor logs; instructor own or owned-class completed attempt logs |
 
+- Pipeline run statuses are `running|done|failed`; stage statuses are `done|failed|skipped`. The table gives response excerpts; the live diagnostics page uses all six actual stored stage records.
 - Use `Content-Type: application/json` for POST/PUT and `X-CSRFToken` on state-changing requests. Obtain a fresh CSRF token after login and keep the session cookie.
 - Pagination returns `items`, `page`, `per_page`, `total`; defaults are 1 and 20, maximum page size 100.
 - Practice text filters: `difficulty=beginner|intermediate|advanced`, `mode=practice|ranked`, `scope=all|owned` (owned for instructors; not combined with ranked). The ranked list contains active benchmarks.
@@ -503,7 +505,7 @@ See [.env.example](.env.example). Store actual values privately.
 |---|---|
 | `APP_ENV` | `development`; use `production` only with appropriate hosting |
 | `SECRET_KEY` | Required private random Flask session signing secret |
-| `DATABASE_URL` | Empty for local SQLite (`sqlite:///typing_trainer.db`, in Flask instance directory); production requires PostgreSQL |
+| `DATABASE_URL` | Empty for local SQLite (`sqlite:///typing_trainer.db`, in Flask instance directory); production requires PostgreSQL; postgres/postgresql aliases normalize to installed psycopg 3 |
 | `DEMO_PASSWORD` | Private seed-account password; blank prompts interactively in local development |
 | `DICTIONARY_API_BASE_URL` | `https://api.dictionaryapi.dev/api/v2/entries/en` |
 
@@ -562,9 +564,10 @@ Counts were obtained with a read-only SQLite connection, not fabricated inserts.
 Previously verified historical breakdown: 60 practice / 60 ranked, 56 eligible /
 4 ineligible ranked attempts and 40 attempts per difficulty. Production counts
 are unknown. The instructor requires **20 sample users per role and 20 records
-per main table in the live database**. Local core counts satisfy the numeric
-minimum, but the empty dictionary cache and all live-data requirements remain
-explicit verification gaps; confirm the instructor's main-table classification.
+per main table in the live database**. Local domain counts satisfy the numeric minimum. Dictionary cache is supporting,
+expiring provider state, not a table to fill with meaningless duplicates; confirm
+this main-table classification with the instructor. All live-data counts remain
+unverified.
 Do not manufacture cached responses to make a count pass.
 
 ### Sample setup on a new database only
@@ -616,8 +619,9 @@ adapter exist; it must not be counted as a passed baseline case.
 
 | Evidence | Actual recorded scope |
 |---|---|
-| [Batch 3 full output](docs/test-results.txt) | 395 passed, no failures/errors; retained unchanged |
+| [Batch 3 full output](docs/test-results-batch3.txt) | 395 passed, no failures/errors; retained unchanged |
 | [Batch 4 focused output](docs/batch4-test-results.txt) | 120 distinct focused tests passed; 412 collected inventory |
+| [Batch 6 full output](docs/test-results.txt) | 454 executed: 453 passed, one pending-baseline skip, zero failures/errors; 389.414s; exit 0; [verification](docs/batch6-verification.md) |
 | [Batch 5 focused output](docs/batch5-test-results.txt) | New/affected tests only; exact totals/exit codes in report |
 | [Frontend verification](docs/frontend-verification.md) | Earlier workflow/browser evidence and current limitations |
 
@@ -644,8 +648,10 @@ commands must be checked before deployment. Database migrations/seeding are
 separate controlled operations with backups and approval, never unconditional
 verification steps against populated data. No Render settings were changed here.
 
-Batch 6 must integrate Jake's UI while preserving functional corrections, run the
-expanded full suite once, verify Linux/Gunicorn and PostgreSQL runtime, inspect
+Batch 6 locally integrates Jake’s UI and runs the expanded full suite. The
+[deployment handoff](docs/deployment.md) records exact Render settings and a
+guarded, separate PostgreSQL runtime procedure. Still verify Linux/Gunicorn and
+PostgreSQL runtime, inspect
 production settings privately, verify HTTPS/session/CSRF and persistence, and
 confirm live sample counts. Do not publish database URLs or account credentials.
 Authentication throttling remains process-local; inspect worker/proxy behavior
@@ -673,7 +679,7 @@ The same table can support defense slides after actual evidence is supplied.
 | Error handling | Pending normal and malformed inputs. | ApiError JSON codes, explicit empty states and failed/skipped pipeline logs; exceptions.py and pipeline/run.py. |
 | Security | Pending isolated source review; never connected to real data. | Flask-Login, CSRF and ownership checks; services/authorization.py and routes/auth.py. Production configuration remains unverified. |
 | Accessibility | Pending generated UI and manual checks. | Labels, table headings and textual chart descriptions exist. Keyboard, contrast and assistive-technology review remains pending. |
-| Responsiveness | Pending matched desktop/phone screenshots. | Responsive styles exist; matched screenshots and Jake’s forthcoming design integration remain pending. |
+| Responsiveness | Pending matched desktop/phone screenshots. | Responsive styles exist; Jake’s specified design is integrated locally; matching screenshots and actual browser review remain pending. |
 | Performance | Unmeasured; no claim of inferiority. | Bounded chart rendering and dictionary caching exist. No comparative timing or load benchmark has been performed. |
 | Tests | Not run: genuine baseline generation pending. | Python unittest covers scoring and workflows. Shared cases are in ai-slop/scoring-cases.json; actual focused results are recorded separately. |
 | Documentation | Pending original output inspection. | 17-section README, API contracts, architecture document and pipeline guide; production and screenshot gaps are explicitly recorded. |
@@ -712,7 +718,7 @@ accessibility or visual superiority claim is made without inspection/measurement
 |---|---|---|
 | Jesse | [@JesseZero2](https://github.com/JesseZero2) | Member 1 — backend foundation, database/auth/classroom/passage services and integration |
 | John Nicole Adolfo | [@adolfojohn29-blip](https://github.com/adolfojohn29-blip) | Member 2 — typing engine, scoring, six-stage pipeline, dictionary integration, historical fixtures and tests |
-| Jake Bernal | [@JakeBernal](https://github.com/JakeBernal) | Member 3 — frontend design/UI and initial deployment configuration; additional UI integration deferred to Batch 6 |
+| Jake Bernal | [@JakeBernal](https://github.com/JakeBernal) | Member 3 — frontend design/UI and initial deployment configuration; latest specified UI integrated locally in Batch 6 |
 
 John's handle was confirmed by Jesse on December 12. Jake's handle is retained
 from existing team documentation; local author alias `jek` alone does not prove

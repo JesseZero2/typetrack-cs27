@@ -41,13 +41,13 @@ class FrontendRuntime:
         source = re.sub(r"export\s*\{([^}]+)\}\s*from\s*'\./([^']+)';", reexports, source)
         source = re.sub(r'\bexport\s+(?=(?:async\s+)?(?:function|class|const|let)\b)', '', source)
         if name == 'main.js':
-            exports.extend(('results', 'pipeline', 'progress', 'classManagement', 'passages', 'instructor'))
+            exports.extend(('results', 'pipeline', 'progress', 'classManagement', 'passages', 'instructor', 'practice'))
         return source + '\nreturn {' + ','.join(dict.fromkeys(exports)) + '};'
 
     def load(self, name):
         if name not in self.loaded:
             source = self.source(name)
-            self.context.eval(f'__mods[{json.dumps(name)}]=(function(setTimeout,clearTimeout,setInterval,clearInterval){{\n{source}\n}})(()=>1,()=>{{}},()=>1,()=>{{}});')
+            self.context.eval(f'__mods[{json.dumps(name)}]=(function(setTimeout,clearTimeout,setInterval,clearInterval){{\n{source}\n}})(()=>1,()=>{{}},globalThis.__testSetInterval??(()=>1),()=>{{}});')
             self.loaded.add(name)
 
     def eval(self, source):

@@ -4,6 +4,35 @@
 
 import os
 
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError
+
+
+def normalize_database_url(value, *, production=False):
+    """Select the installed psycopg 3 driver without logging private URL values.
+
+    Render-style postgres/postgresql aliases refer to the same PostgreSQL
+    dialect. Explicit unsupported drivers and invalid production URLs fail
+    closed; SQLite remains a development-only default.
+    """
+    if not value:
+        if production:
+            raise RuntimeError("DATABASE_URL is required in production.")
+        return "sqlite:///typing_trainer.db"
+    try:
+        url = make_url(value)
+        if url.drivername in ("postgres", "postgresql", "postgresql+psycopg"):
+            if (not url.host or not url.database
+                    or (url.port is not None and not 1 <= url.port <= 65535)):
+                raise ValueError()
+            return url.set(drivername="postgresql+psycopg").render_as_string(hide_password=False)
+        if production:
+            raise ValueError()
+        return value
+    except (ArgumentError, ValueError):
+        raise RuntimeError("Production requires valid PostgreSQL configuration with the psycopg driver."
+                           if production else "Invalid database configuration.") from None
+
 
 class Config:
     """Default application configuration."""
@@ -30,19 +59,10 @@ class Config:
 
         production = environment == "production"
 
-        database_url = os.getenv("DATABASE_URL")
-
-        if production and not database_url:
-            raise RuntimeError(
-                "DATABASE_URL is required in production."
-            )
-
-        if production and not database_url.startswith(
-            ("postgresql://", "postgresql+psycopg://")
-        ):
-            raise RuntimeError(
-                "Production requires PostgreSQL."
-            )
+        # Batch 6 - Codex, for Jesse: plain PostgreSQL URLs must use psycopg 3.
+        database_url = normalize_database_url(
+            os.getenv("DATABASE_URL"), production=production
+        )
 
         return {
             "APP_ENV": environment,
@@ -53,7 +73,6 @@ class Config:
 
             "SQLALCHEMY_DATABASE_URI": (
                 database_url
-                or "sqlite:///typing_trainer.db"
             ),
 
             "DICTIONARY_API_BASE_URL": os.getenv(

@@ -1,8 +1,15 @@
-TypeTrack Batch 3 - isolated full regression
-UTC start: 2026-12-11T12:29:11.371004+00:00
-Command: .venv\Scripts\python.exe -B -m unittest discover -s tests -v
-Process configuration: dotenv disabled; APP_ENV=development; DATABASE_URL=sqlite:///:memory:; test-only SECRET_KEY
+Batch 6 final full regression — December 12, 2026
+Command: .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+Process-scoped dotenv-disabled development configuration; in-memory-only SQLAlchemy guard; unmocked external HTTP blocked.
+Rerun follows a corrected comparison-content assertion; initial output retained in docs/test-results-batch6-initial.txt.
+Prior 395-test output retained unchanged in docs/test-results-batch3.txt.
 
+test_all_syllabus_concepts_and_confirmed_contributor_are_mapped (test_academic_docs.TestAcademicDocumentation.test_all_syllabus_concepts_and_confirmed_contributor_are_mapped) ... ok
+test_all_twenty_nine_registered_operations_documented (test_academic_docs.TestAcademicDocumentation.test_all_twenty_nine_registered_operations_documented) ... ok
+test_environment_example_and_module_list_stay_consistent (test_academic_docs.TestAcademicDocumentation.test_environment_example_and_module_list_stay_consistent) ... ok
+test_local_markdown_links_point_to_existing_files (test_academic_docs.TestAcademicDocumentation.test_local_markdown_links_point_to_existing_files) ... ok
+test_pipeline_diagram_identical_to_guide (test_academic_docs.TestAcademicDocumentation.test_pipeline_diagram_identical_to_guide) ... ok
+test_seventeen_sections_in_required_order (test_academic_docs.TestAcademicDocumentation.test_seventeen_sections_in_required_order) ... ok
 test_authorized_envelope (test_acquire.TestAcquireStage.test_authorized_envelope) ... ok
 test_empty_events_acquired (test_acquire.TestAcquireStage.test_empty_events_acquired) ... ok
 test_instructor_denied (test_acquire.TestAcquireStage.test_instructor_denied) ... ok
@@ -20,7 +27,7 @@ test_maximum_event_count_allowed (test_api_acceptance.TestAPIAcceptance.test_max
 test_oversized_request_returns_413 (test_api_acceptance.TestAPIAcceptance.test_oversized_request_returns_413)
 Reject a request larger than one MiB. ... ok
 test_serve_failure_preserves_stored_result (test_api_acceptance.TestAPIAcceptance.test_serve_failure_preserves_stored_result)
-A failure after Store must not erase results. ... [2026-12-11 20:29:22,847] ERROR in run: Pipeline failed: RuntimeError
+A failure after Store must not erase results. ... [2026-12-12 04:06:59,658] ERROR in run: Pipeline failed: RuntimeError
 ok
 test_wrong_content_type_returns_415 (test_api_acceptance.TestAPIAcceptance.test_wrong_content_type_returns_415)
 Reject non-JSON attempt submissions. ... ok
@@ -63,148 +70,62 @@ test_instructor_role_injection (test_auth.TestAuthentication.test_instructor_rol
 test_invalid_content_type (test_auth.TestAuthentication.test_invalid_content_type) ... ok
 test_invalid_json (test_auth.TestAuthentication.test_invalid_json) ... ok
 test_invalid_registration (test_auth.TestAuthentication.test_invalid_registration) ... ok
-test_login_and_logout (test_auth.TestAuthentication.test_login_and_logout) ... [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templatesok
+test_login_and_logout (test_auth.TestAuthentication.test_login_and_logout) ... ok
 test_missing_csrf_token (test_auth.TestAuthentication.test_missing_csrf_token) ... ok
 test_registration (test_auth.TestAuthentication.test_registration) ... ok
 test_unauthenticated_profile (test_auth.TestAuthentication.test_unauthenticated_profile) ... ok
 test_wrong_password (test_auth.TestAuthentication.test_wrong_password) ... ok
+test_architecture_one_source_and_mandatory_components (test_batch4.TestBatch4Contracts.test_architecture_one_source_and_mandatory_components) ... ok
+test_custom_sort_across_pages_with_tie_and_utc_metadata (test_batch4.TestBatch4Contracts.test_custom_sort_across_pages_with_tie_and_utc_metadata) ... ok
+test_documentation_pipeline_flowcharts_match (test_batch4.TestBatch4Contracts.test_documentation_pipeline_flowcharts_match) ... ok
+test_leaderboard_anonymous_cross_owner_and_real_empty (test_batch4.TestBatch4Contracts.test_leaderboard_anonymous_cross_owner_and_real_empty) ... ok
+test_owner_same_session_statistics_csv_and_populated_leaderboard (test_batch4.TestBatch4Contracts.test_owner_same_session_statistics_csv_and_populated_leaderboard) ... ok
+test_pipeline_diagram_and_stored_run_order_metadata (test_batch4.TestBatch4Contracts.test_pipeline_diagram_and_stored_run_order_metadata) ... ok
+test_shared_catalog_is_not_class_assignment_and_class_access_stays_enforced (test_batch4.TestBatch4Contracts.test_shared_catalog_is_not_class_assignment_and_class_access_stays_enforced) ... ok
+test_ambiguous_invalid_missing_dates_are_not_reinterpreted (test_batch4.TestPresentation.test_ambiguous_invalid_missing_dates_are_not_reinterpreted) ... ok
+test_characters_distinguish_whitespace_and_unavailable (test_batch4.TestPresentation.test_characters_distinguish_whitespace_and_unavailable) ... ok
+test_eligibility_and_available_reason (test_batch4.TestPresentation.test_eligibility_and_available_reason) ... ok
+test_error_types_do_not_all_mean_session_expired (test_batch4.TestPresentation.test_error_types_do_not_all_mean_session_expired) ... ok
+test_explicit_timezone_and_midnight_boundary (test_batch4.TestPresentation.test_explicit_timezone_and_midnight_boundary) ... ok
+test_missing_nonfinite_and_non_numeric_are_unavailable (test_batch4.TestPresentation.test_missing_nonfinite_and_non_numeric_are_unavailable) ... ok
+test_pipeline_empty_failure_and_error_states (test_batch4.TestPresentation.test_pipeline_empty_failure_and_error_states) ... ok
+test_precision_counts_signs_and_negative_zero (test_batch4.TestPresentation.test_precision_counts_signs_and_negative_zero) ... ok
+test_untrusted_character_text_uses_text_nodes (test_batch4.TestPresentation.test_untrusted_character_text_uses_text_nodes) ... ok
+test_empty_and_invalid_branches (test_batch5_dictionary.TestDictionaryRecursion.test_empty_and_invalid_branches) ... ok
+test_leaf_base_case (test_batch5_dictionary.TestDictionaryRecursion.test_leaf_base_case) ... ok
+test_malformed_deep_definition_is_not_harvested (test_batch5_dictionary.TestDictionaryRecursion.test_malformed_deep_definition_is_not_harvested) ... ok
+test_normalizer_keeps_limit_deduplication_and_length (test_batch5_dictionary.TestDictionaryRecursion.test_normalizer_keeps_limit_deduplication_and_length) ... ok
+test_portable_id_limit_is_same_boundary (test_batch5_dictionary.TestDictionaryRecursion.test_portable_id_limit_is_same_boundary) ... ok
+test_real_recursive_tree_preserves_order (test_batch5_dictionary.TestDictionaryRecursion.test_real_recursive_tree_preserves_order) ... ok
+test_schema_depth_protection (test_batch5_dictionary.TestDictionaryRecursion.test_schema_depth_protection) ... ok
+test_api_provider_normalization_cache_and_scoping (test_batch5_dictionary.TestRecursiveDictionaryIntegration.test_api_provider_normalization_cache_and_scoping) ... ok
+test_owner_statistics_csv_rankings_and_switch_with_actual_eligible_data (test_batch5_frontend.TestFrontendFlaskSessionBridge.test_owner_statistics_csv_rankings_and_switch_with_actual_eligible_data) ... ok
+test_csv_superseded_authentication_and_non_401_never_notify (test_batch5_frontend.TestLeaderboardFrontend.test_csv_superseded_authentication_and_non_401_never_notify) ... ok
+test_current_authentication_required_still_notifies (test_batch5_frontend.TestLeaderboardFrontend.test_current_authentication_required_still_notifies) ... ok
+test_non_auth_errors_never_dispatch_signin (test_batch5_frontend.TestLeaderboardFrontend.test_non_auth_errors_never_dispatch_signin) ... ok
+test_stale_class_unauthorized_response_does_not_change_new_selection (test_batch5_frontend.TestLeaderboardFrontend.test_stale_class_unauthorized_response_does_not_change_new_selection) ... ok
+test_generated_assets_preserve_jakes_git_content (test_batch6.TestMergedAssets.test_generated_assets_preserve_jakes_git_content) ... ok
+test_jinja_pages_and_required_navigation_render (test_batch6.TestMergedAssets.test_jinja_pages_and_required_navigation_render) ... ok
+test_logo_model_texture_and_relative_buffers_are_served (test_batch6.TestMergedAssets.test_logo_model_texture_and_relative_buffers_are_served) ... ok
+test_confirmation_cancel_creates_no_attempt_and_accept_starts_once (test_batch6.TestMergedTyping.test_confirmation_cancel_creates_no_attempt_and_accept_starts_once) ... ok
+test_deadline_auto_submission_is_once_and_contains_only_events (test_batch6.TestMergedTyping.test_deadline_auto_submission_is_once_and_contains_only_events) ... ok
+test_expired_session_cannot_capture_keys (test_batch6.TestMergedTyping.test_expired_session_cannot_capture_keys) ... ok
+test_failed_response_recovers_stored_result_without_replaying_write (test_batch6.TestMergedTyping.test_failed_response_recovers_stored_result_without_replaying_write) ... ok
+test_missing_session_stays_disabled_and_offers_stored_result (test_batch6.TestMergedTyping.test_missing_session_stays_disabled_and_offers_stored_result) ... ok
+test_new_keycap_texture_is_not_darkened_by_existing_keyboard_script (test_batch6.TestMergedTyping.test_new_keycap_texture_is_not_darkened_by_existing_keyboard_script) ... ok
+test_paste_mobile_shortcuts_and_automatic_correction (test_batch6.TestMergedTyping.test_paste_mobile_shortcuts_and_automatic_correction) ... ok
+test_ranked_corrections_remain_recorded_without_early_submission (test_batch6.TestMergedTyping.test_ranked_corrections_remain_recorded_without_early_submission) ... ok
+test_aliases_select_installed_driver_without_connecting (test_batch6.TestPostgresConfiguration.test_aliases_select_installed_driver_without_connecting) ... ok
+test_invalid_production_configuration_fails_without_url_disclosure (test_batch6.TestPostgresConfiguration.test_invalid_production_configuration_fails_without_url_disclosure) ... ok
+test_migrations_compile_for_postgres_offline_only (test_batch6.TestPostgresConfiguration.test_migrations_compile_for_postgres_offline_only) ... ok
+test_postgres_runtime_runner_requires_separate_explicit_disposable_target (test_batch6.TestPostgresConfiguration.test_postgres_runtime_runner_requires_separate_explicit_disposable_target) ... ok
+test_secure_cookies_and_development_default_preserved (test_batch6.TestPostgresConfiguration.test_secure_cookies_and_development_default_preserved) ... ok
 test_anonymous_all_charts (test_charts.TestStudentCharts.test_anonymous_all_charts) ... ok
 test_chart_student_isolation_and_chronology (test_charts.TestStudentCharts.test_chart_student_isolation_and_chronology) ... ok
 test_charts_are_read_only (test_charts.TestStudentCharts.test_charts_are_read_only) ... ok
 test_combined_filters_match_progress (test_charts.TestStudentCharts.test_combined_filters_match_progress) ... ok
 test_concurrent_figures_do_not_share_data (test_charts.TestStudentCharts.test_concurrent_figures_do_not_share_data) ... ok
+test_dark_presentation_keeps_unrounded_data_and_pht_ticks (test_charts.TestStudentCharts.test_dark_presentation_keeps_unrounded_data_and_pht_ticks) ... ok
 test_duplicate_and_invalid_filters (test_charts.TestStudentCharts.test_duplicate_and_invalid_filters) ... ok
 test_empty_charts_are_valid_png (test_charts.TestStudentCharts.test_empty_charts_are_valid_png) ... ok
 test_errors_count_keystrokes_not_grouped_rows (test_charts.TestStudentCharts.test_errors_count_keystrokes_not_grouped_rows) ... ok
@@ -239,140 +160,7 @@ test_owner_and_enrolled_student_can_view (test_class_analytics.TestClassLeaderbo
 test_both_modes_and_inactive_historical_users (test_class_analytics.TestClassStatistics.test_both_modes_and_inactive_historical_users) ... ok
 test_current_membership_and_historical_contributors (test_class_analytics.TestClassStatistics.test_current_membership_and_historical_contributors) ... ok
 test_difficulty_and_class_scoping (test_class_analytics.TestClassStatistics.test_difficulty_and_class_scoping) ... ok
-test_empty_class_retains_enrolled_students (test_class_analytics.TestClassStatistics.test_empty_class_retains_enrolled_students) ...
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\staticok
+test_empty_class_retains_enrolled_students (test_class_analytics.TestClassStatistics.test_empty_class_retains_enrolled_students) ... ok
 test_population_variance_stable_for_close_large_values (test_class_analytics.TestClassStatistics.test_population_variance_stable_for_close_large_values) ... ok
 test_single_observation_zero_variance (test_class_analytics.TestClassStatistics.test_single_observation_zero_variance) ... ok
 test_weighted_means_and_population_variance (test_class_analytics.TestClassStatistics.test_weighted_means_and_population_variance) ... ok
@@ -419,6 +207,13 @@ test_invalid_timestamp (test_clean.TestEventReplay.test_invalid_timestamp) ... o
 test_preserve_spaces (test_clean.TestEventReplay.test_preserve_spaces) ... ok
 test_sequence_gap (test_clean.TestEventReplay.test_sequence_gap) ... ok
 test_target_overflow (test_clean.TestEventReplay.test_target_overflow) ... ok
+test_baseline_sources_are_outside_public_routes (test_comparison.TestComparisonPage.test_baseline_sources_are_outside_public_routes) ... ok
+test_provenance_does_not_invent_generation (test_comparison.TestComparisonPage.test_provenance_does_not_invent_generation) ... ok
+test_public_page_has_ten_criteria_and_four_honest_pending_slots (test_comparison.TestComparisonPage.test_public_page_has_ten_criteria_and_four_honest_pending_slots) ... ok
+test_untrusted_evidence_is_autoescaped (test_comparison.TestComparisonPage.test_untrusted_evidence_is_autoescaped) ... ok
+test_baseline_comparison_requires_genuine_output (test_comparison.TestEngineeredScoringContract.test_baseline_comparison_requires_genuine_output) ... skipped 'Genuine baseline output and isolated adapter pending; no baseline result claimed.'
+test_common_invalid_cases (test_comparison.TestEngineeredScoringContract.test_common_invalid_cases) ... ok
+test_common_valid_cases (test_comparison.TestEngineeredScoringContract.test_common_valid_cases) ... ok
 test_account_rate_limit (test_external_api.TestExternalDictionaryAPI.test_account_rate_limit) ... ok
 test_cache_hit_normalizes_word (test_external_api.TestExternalDictionaryAPI.test_cache_hit_normalizes_word) ... ok
 test_expired_not_found_cache_refreshed (test_external_api.TestExternalDictionaryAPI.test_expired_not_found_cache_refreshed) ... ok
@@ -426,140 +221,7 @@ test_expired_success_cache_refreshed (test_external_api.TestExternalDictionaryAP
 test_instructor_lookup (test_external_api.TestExternalDictionaryAPI.test_instructor_lookup) ... ok
 test_invalid_provider_payload (test_external_api.TestExternalDictionaryAPI.test_invalid_provider_payload) ... ok
 test_invalid_word_rejected (test_external_api.TestExternalDictionaryAPI.test_invalid_word_rejected) ... ok
-test_ip_rate_limit (test_external_api.TestExternalDictionaryAPI.test_ip_rate_limit) ...
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.ok
+test_ip_rate_limit (test_external_api.TestExternalDictionaryAPI.test_ip_rate_limit) ... ok
 test_malformed_json (test_external_api.TestExternalDictionaryAPI.test_malformed_json) ... ok
 test_negative_cache_not_used_as_stale_success (test_external_api.TestExternalDictionaryAPI.test_negative_cache_not_used_as_stale_success) ... ok
 test_provider_429_and_500_stale_fallback (test_external_api.TestExternalDictionaryAPI.test_provider_429_and_500_stale_fallback) ... ok
@@ -586,59 +248,6 @@ test_latest_progress_filter_wins (test_frontend_integration.TestFrontendJavaScri
 test_paginated_class_roster_and_passage_consumers (test_frontend_integration.TestFrontendJavaScript.test_paginated_class_roster_and_passage_consumers) ... ok
 test_results_and_pipeline_contracts (test_frontend_integration.TestFrontendJavaScript.test_results_and_pipeline_contracts) ... ok
 test_target_limit_backspaces_and_sequence (test_frontend_integration.TestFrontendJavaScript.test_target_limit_backspaces_and_sequence) ... ok
-
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.
-Disposable class join code: FB2D807BEE9C
 test_instructor_statistics_roster_history_and_csv (test_frontend_workflows.TestFrontendWorkflows.test_instructor_statistics_roster_history_and_csv) ... ok
 test_passage_create_edit_delete_and_archive (test_frontend_workflows.TestFrontendWorkflows.test_passage_create_edit_delete_and_archive) ... ok
 test_practice_and_ranked_submission_results (test_frontend_workflows.TestFrontendWorkflows.test_practice_and_ranked_submission_results) ... ok
@@ -697,7 +306,691 @@ test_invalid_pipeline_actor (test_operation_models.TestOperationModels.test_inva
 test_invalid_pipeline_state (test_operation_models.TestOperationModels.test_invalid_pipeline_state) ... ok
 test_invalid_stage_values (test_operation_models.TestOperationModels.test_invalid_stage_values) ... ok
 test_not_found_cache (test_operation_models.TestOperationModels.test_not_found_cache) ... ok
-test_pipeline_log_cascade (test_operation_models.TestOperationModels.test_pipeline_log_cascade) ... [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+test_pipeline_log_cascade (test_operation_models.TestOperationModels.test_pipeline_log_cascade) ... ok
+test_instructor_other_class_denied (test_pipeline.TestPipelineDiagnostics.test_instructor_other_class_denied) ... ok
+test_instructor_own_class_completed_run (test_pipeline.TestPipelineDiagnostics.test_instructor_own_class_completed_run) ... ok
+test_instructor_own_run (test_pipeline.TestPipelineDiagnostics.test_instructor_own_run) ... ok
+test_instructor_unfinished_attempt_run_denied (test_pipeline.TestPipelineDiagnostics.test_instructor_unfinished_attempt_run_denied) ... ok
+test_latest_failed_run (test_pipeline.TestPipelineDiagnostics.test_latest_failed_run) ... ok
+test_latest_run_timestamp_tie (test_pipeline.TestPipelineDiagnostics.test_latest_run_timestamp_tie) ... ok
+test_latest_successful_run (test_pipeline.TestPipelineDiagnostics.test_latest_successful_run) ... ok
+test_no_pipeline_runs (test_pipeline.TestPipelineDiagnostics.test_no_pipeline_runs) ... ok
+test_running_pipeline_state (test_pipeline.TestPipelineDiagnostics.test_running_pipeline_state) ... ok
+test_student_latest_own_run (test_pipeline.TestPipelineDiagnostics.test_student_latest_own_run) ... ok
+test_student_other_runs_denied (test_pipeline.TestPipelineDiagnostics.test_student_other_runs_denied) ... ok
+test_unauthenticated_pipeline_access (test_pipeline.TestPipelineDiagnostics.test_unauthenticated_pipeline_access) ... ok
+test_cli_requires_persistent_database (test_pipeline_cli.TestPipelineCLI.test_cli_requires_persistent_database)
+The CLI demo must not use a temporary database. ... ok
+test_execute_and_export_result (test_pipeline_cli.TestPipelineCLI.test_execute_and_export_result)
+Execute all six stages and export real results. ... ok
+test_interactive_selection (test_pipeline_cli.TestPipelineCLI.test_interactive_selection)
+Select a fixture using simulated user input. ... ok
+test_invalid_events_preserve_failure_logs (test_pipeline_cli.TestPipelineCLI.test_invalid_events_preserve_failure_logs)
+Invalid input must not create a completed result. ... ok
+test_invalid_fixture_fields (test_pipeline_cli.TestPipelineCLI.test_invalid_fixture_fields)
+Reject missing or unsupported fields. ... ok
+test_invalid_interactive_selection (test_pipeline_cli.TestPipelineCLI.test_invalid_interactive_selection)
+Reject an invalid fixture number. ... ok
+test_malformed_json (test_pipeline_cli.TestPipelineCLI.test_malformed_json)
+Reject invalid JSON syntax. ... ok
+test_read_raw_fixture (test_pipeline_cli.TestPipelineCLI.test_read_raw_fixture)
+Read the committed fictional JSON file. ... ok
+test_completed_attempt_preserved (test_pipeline_recovery.TestPipelineRecovery.test_completed_attempt_preserved)
+Recovery must never remove committed scores. ... ok
+test_exact_stale_boundary (test_pipeline_recovery.TestPipelineRecovery.test_exact_stale_boundary) ... ok
+test_existing_stage_logs_preserved (test_pipeline_recovery.TestPipelineRecovery.test_existing_stage_logs_preserved) ... ok
+test_maintenance_requires_offline_flag (test_pipeline_recovery.TestPipelineRecovery.test_maintenance_requires_offline_flag)
+Reject recovery without operator confirmation. ... ok
+test_pipeline_inheritance_and_polymorphism (test_pipeline_recovery.TestPipelineRecovery.test_pipeline_inheritance_and_polymorphism)
+Verify the shared stage interface. ... ok
+test_recent_running_run_preserved (test_pipeline_recovery.TestPipelineRecovery.test_recent_running_run_preserved) ... ok
+test_recovery_is_idempotent (test_pipeline_recovery.TestPipelineRecovery.test_recovery_is_idempotent) ... ok
+test_stale_run_recovered (test_pipeline_recovery.TestPipelineRecovery.test_stale_run_recovered) ... ok
+test_terminal_runs_preserved (test_pipeline_recovery.TestPipelineRecovery.test_terminal_runs_preserved) ... ok
+test_archive_referenced_passage (test_practice_text.TestPracticeTextAPI.test_archive_referenced_passage) ... ok
+test_benchmark_protection (test_practice_text.TestPracticeTextAPI.test_benchmark_protection) ... ok
+test_content_boundaries (test_practice_text.TestPracticeTextAPI.test_content_boundaries) ... ok
+test_create_passage (test_practice_text.TestPracticeTextAPI.test_create_passage) ... ok
+test_delete_rejects_body (test_practice_text.TestPracticeTextAPI.test_delete_rejects_body) ... ok
+test_delete_unused_passage (test_practice_text.TestPracticeTextAPI.test_delete_unused_passage) ... ok
+test_difficulty_filter (test_practice_text.TestPracticeTextAPI.test_difficulty_filter) ... ok
+test_get_passage (test_practice_text.TestPracticeTextAPI.test_get_passage) ... ok
+test_invalid_content_type (test_practice_text.TestPracticeTextAPI.test_invalid_content_type) ... ok
+test_invalid_filters_and_pagination (test_practice_text.TestPracticeTextAPI.test_invalid_filters_and_pagination) ... ok
+test_invalid_passage (test_practice_text.TestPracticeTextAPI.test_invalid_passage) ... ok
+test_list_passages (test_practice_text.TestPracticeTextAPI.test_list_passages) ... ok
+test_missing_csrf (test_practice_text.TestPracticeTextAPI.test_missing_csrf) ... ok
+test_other_instructor_cannot_modify (test_practice_text.TestPracticeTextAPI.test_other_instructor_cannot_modify) ... ok
+test_owner_can_read_archived_passage (test_practice_text.TestPracticeTextAPI.test_owner_can_read_archived_passage) ... ok
+test_preserve_content_spaces (test_practice_text.TestPracticeTextAPI.test_preserve_content_spaces) ... ok
+test_ranked_filter (test_practice_text.TestPracticeTextAPI.test_ranked_filter) ... ok
+test_student_cannot_modify_passages (test_practice_text.TestPracticeTextAPI.test_student_cannot_modify_passages) ... ok
+test_student_cannot_read_archived_passage (test_practice_text.TestPracticeTextAPI.test_student_cannot_read_archived_passage) ... ok
+test_student_cannot_use_owned_scope (test_practice_text.TestPracticeTextAPI.test_student_cannot_use_owned_scope) ... ok
+test_unauthenticated_access (test_practice_text.TestPracticeTextAPI.test_unauthenticated_access) ... ok
+test_unknown_passage (test_practice_text.TestPracticeTextAPI.test_unknown_passage) ... ok
+test_update_owned_passage (test_practice_text.TestPracticeTextAPI.test_update_owned_passage) ... ok
+test_update_preserves_snapshot (test_practice_text.TestPracticeTextAPI.test_update_preserves_snapshot) ... ok
+test_valid_pagination (test_practice_text.TestPracticeTextAPI.test_valid_pagination) ... ok
+test_all_correct (test_process.TestScoring.test_all_correct) ... ok
+test_all_incorrect (test_process.TestScoring.test_all_incorrect) ... ok
+test_backspace_scoring (test_process.TestScoring.test_backspace_scoring) ... ok
+test_invalid_counts (test_process.TestScoring.test_invalid_counts) ... ok
+test_invalid_elapsed_time (test_process.TestScoring.test_invalid_elapsed_time) ... ok
+test_invalid_types (test_process.TestScoring.test_invalid_types) ... ok
+test_round_half_up (test_process.TestScoring.test_round_half_up) ... ok
+test_standard_score (test_process.TestScoring.test_standard_score) ... ok
+test_zero_input (test_process.TestScoring.test_zero_input) ... ok
+test_anonymous_access (test_progress.TestStudentProgress.test_anonymous_access) ... ok
+test_cache_control_and_json_content_type (test_progress.TestStudentProgress.test_cache_control_and_json_content_type) ... ok
+test_calendar_extremes_do_not_overflow (test_progress.TestStudentProgress.test_calendar_extremes_do_not_overflow) ... ok
+test_combined_filters (test_progress.TestStudentProgress.test_combined_filters) ... ok
+test_completed_only_and_no_expiration (test_progress.TestStudentProgress.test_completed_only_and_no_expiration) ... ok
+test_database_error_uses_existing_api_convention (test_progress.TestStudentProgress.test_database_error_uses_existing_api_convention) ... ok
+test_date_filter_uses_completion_not_start (test_progress.TestStudentProgress.test_date_filter_uses_completion_not_start) ... ok
+test_default_page_size_and_maximum_page_size (test_progress.TestStudentProgress.test_default_page_size_and_maximum_page_size) ... ok
+test_deterministic_timestamp_and_id_sorting (test_progress.TestStudentProgress.test_deterministic_timestamp_and_id_sorting) ... ok
+test_difficulty_filter_uses_snapshot (test_progress.TestStudentProgress.test_difficulty_filter_uses_snapshot) ... ok
+test_duplicate_parameters (test_progress.TestStudentProgress.test_duplicate_parameters) ... ok
+test_empty_history (test_progress.TestStudentProgress.test_empty_history) ... ok
+test_endpoint_is_read_only (test_progress.TestStudentProgress.test_endpoint_is_read_only) ... ok
+test_from_date_includes_midnight (test_progress.TestStudentProgress.test_from_date_includes_midnight) ... ok
+test_inactive_account (test_progress.TestStudentProgress.test_inactive_account) ... ok
+test_instructor_access_denied (test_progress.TestStudentProgress.test_instructor_access_denied) ... ok
+test_invalid_calendar_dates (test_progress.TestStudentProgress.test_invalid_calendar_dates) ... ok
+test_invalid_difficulties (test_progress.TestStudentProgress.test_invalid_difficulties) ... ok
+test_invalid_modes (test_progress.TestStudentProgress.test_invalid_modes) ... ok
+test_invalid_pagination_and_integer_overflow (test_progress.TestStudentProgress.test_invalid_pagination_and_integer_overflow) ... ok
+test_known_multiple_attempt_scores (test_progress.TestStudentProgress.test_known_multiple_attempt_scores) ... ok
+test_mode_filter (test_progress.TestStudentProgress.test_mode_filter) ... ok
+test_negative_wpm_change (test_progress.TestStudentProgress.test_negative_wpm_change) ... ok
+test_numeric_timestamp_and_public_field_serialization (test_progress.TestStudentProgress.test_numeric_timestamp_and_public_field_serialization) ... ok
+test_out_of_range_page_preserves_summary (test_progress.TestStudentProgress.test_out_of_range_page_preserves_summary) ... ok
+test_pagination (test_progress.TestStudentProgress.test_pagination) ... ok
+test_reversed_date_range (test_progress.TestStudentProgress.test_reversed_date_range) ... ok
+test_service_enforces_active_student (test_progress.TestStudentProgress.test_service_enforces_active_student) ... ok
+test_single_attempt (test_progress.TestStudentProgress.test_single_attempt) ... ok
+test_student_data_isolation (test_progress.TestStudentProgress.test_student_data_isolation) ... ok
+test_student_id_injection (test_progress.TestStudentProgress.test_student_id_injection) ... ok
+test_summary_independent_of_pagination (test_progress.TestStudentProgress.test_summary_independent_of_pagination) ... ok
+test_to_date_includes_final_microsecond (test_progress.TestStudentProgress.test_to_date_includes_final_microsecond) ... ok
+test_unknown_parameters (test_progress.TestStudentProgress.test_unknown_parameters) ... ok
+test_zero_scores_are_available_metrics (test_progress.TestStudentProgress.test_zero_scores_are_available_metrics) ... ok
+test_duplicate_instructor (test_provision_instructor.TestInstructorProvisioning.test_duplicate_instructor) ... ok
+test_existing_student_not_promoted (test_provision_instructor.TestInstructorProvisioning.test_existing_student_not_promoted) ... ok
+test_invalid_email (test_provision_instructor.TestInstructorProvisioning.test_invalid_email) ... ok
+test_invalid_name (test_provision_instructor.TestInstructorProvisioning.test_invalid_name) ... ok
+test_invalid_password (test_provision_instructor.TestInstructorProvisioning.test_invalid_password) ... ok
+test_password_confirmation_mismatch (test_provision_instructor.TestInstructorProvisioning.test_password_confirmation_mismatch) ... ok
+test_provisioned_instructor_can_login (test_provision_instructor.TestInstructorProvisioning.test_provisioned_instructor_can_login) ... ok
+test_valid_instructor (test_provision_instructor.TestInstructorProvisioning.test_valid_instructor) ... ok
+test_development_configuration (test_security.TestSecurity.test_development_configuration) ... ok
+test_login_rate_limit (test_security.TestSecurity.test_login_rate_limit) ... ok
+test_production_rejects_sqlite (test_security.TestSecurity.test_production_rejects_sqlite) ... ok
+test_production_requires_database_url (test_security.TestSecurity.test_production_requires_database_url) ... ok
+test_production_secure_cookies (test_security.TestSecurity.test_production_secure_cookies) ... ok
+test_rate_limit_window_resets (test_security.TestSecurity.test_rate_limit_window_resets) ... ok
+test_registration_rate_limit (test_security.TestSecurity.test_registration_rate_limit) ... ok
+test_benchmark_conflict_preserves_data (test_seed.TestSampleData.test_benchmark_conflict_preserves_data) ... ok
+test_invalid_seed_password (test_seed.TestSampleData.test_invalid_seed_password) ... ok
+test_seed_benchmarks (test_seed.TestSampleData.test_seed_benchmarks) ... ok
+test_seed_is_idempotent (test_seed.TestSampleData.test_seed_is_idempotent) ... ok
+test_seed_record_counts (test_seed.TestSampleData.test_seed_record_counts) ... ok
+test_instructor_classless_attempt_denied (test_serve.TestResultRetrieval.test_instructor_classless_attempt_denied) ... ok
+test_instructor_other_class_denied (test_serve.TestResultRetrieval.test_instructor_other_class_denied) ... ok
+test_instructor_own_class_result (test_serve.TestResultRetrieval.test_instructor_own_class_result) ... ok
+test_instructor_unfinished_attempt_denied (test_serve.TestResultRetrieval.test_instructor_unfinished_attempt_denied) ... ok
+test_missing_attempt (test_serve.TestResultRetrieval.test_missing_attempt) ... ok
+test_student_other_attempt_denied (test_serve.TestResultRetrieval.test_student_other_attempt_denied) ... ok
+test_student_own_completed_result (test_serve.TestResultRetrieval.test_student_own_completed_result) ... ok
+test_student_own_started_attempt (test_serve.TestResultRetrieval.test_student_own_started_attempt) ... ok
+test_student_terminal_attempt_statuses (test_serve.TestResultRetrieval.test_student_terminal_attempt_statuses) ... ok
+test_unauthenticated_retrieval (test_serve.TestResultRetrieval.test_unauthenticated_retrieval) ... ok
+test_atomic_save_and_safe_json (test_store.TestResultStorage.test_atomic_save_and_safe_json) ... ok
+test_duplicate_submission (test_store.TestResultStorage.test_duplicate_submission) ... ok
+test_inactive_benchmark_not_eligible (test_store.TestResultStorage.test_inactive_benchmark_not_eligible) ... ok
+test_ranked_eligible (test_store.TestResultStorage.test_ranked_eligible) ... ok
+test_storage_failure_rolls_back (test_store.TestResultStorage.test_storage_failure_rolls_back) ... ok
+test_invalid_duration (test_time_format.TestTimeFormat.test_invalid_duration) ... ok
+test_remaining_seconds (test_time_format.TestTimeFormat.test_remaining_seconds) ... ok
+test_supported_typing_durations (test_time_format.TestTimeFormat.test_supported_typing_durations) ... ok
+test_zero_duration (test_time_format.TestTimeFormat.test_zero_duration) ... ok
+test_archive_practice_text (test_typing_models.TestTypingModels.test_archive_practice_text) ... ok
+test_completed_attempt (test_typing_models.TestTypingModels.test_completed_attempt) ... ok
+test_create_character_error (test_typing_models.TestTypingModels.test_create_character_error) ... ok
+test_create_practice_text (test_typing_models.TestTypingModels.test_create_practice_text) ... ok
+test_create_started_attempt (test_typing_models.TestTypingModels.test_create_started_attempt) ... ok
+test_duplicate_character_error (test_typing_models.TestTypingModels.test_duplicate_character_error) ... ok
+test_incomplete_benchmark_pair (test_typing_models.TestTypingModels.test_incomplete_benchmark_pair) ... ok
+test_invalid_accuracy (test_typing_models.TestTypingModels.test_invalid_accuracy) ... ok
+test_invalid_character_error_count (test_typing_models.TestTypingModels.test_invalid_character_error_count) ... ok
+test_invalid_difficulty (test_typing_models.TestTypingModels.test_invalid_difficulty) ... ok
+test_invalid_duration (test_typing_models.TestTypingModels.test_invalid_duration) ... ok
+test_missing_completed_scores (test_typing_models.TestTypingModels.test_missing_completed_scores) ... ok
+test_ranked_attempt_requires_class_and_benchmark (test_typing_models.TestTypingModels.test_ranked_attempt_requires_class_and_benchmark) ... ok
+test_snapshot_preserves_original_text (test_typing_models.TestTypingModels.test_snapshot_preserves_original_text) ... ok
+test_exact_deadline (test_validate.TestTimingValidation.test_exact_deadline) ... ok
+test_exact_grace_boundary (test_validate.TestTimingValidation.test_exact_grace_boundary) ... ok
+test_expired_submission (test_validate.TestTimingValidation.test_expired_submission) ... ok
+test_grace_period (test_validate.TestTimingValidation.test_grace_period) ... ok
+test_invalid_elapsed (test_validate.TestTimingValidation.test_invalid_elapsed) ... ok
+test_practice_completed_target (test_validate.TestTimingValidation.test_practice_completed_target) ... ok
+test_practice_early_elapsed (test_validate.TestTimingValidation.test_practice_early_elapsed) ... ok
+test_practice_incomplete_target (test_validate.TestTimingValidation.test_practice_incomplete_target) ... ok
+test_ranked_early_submission (test_validate.TestTimingValidation.test_ranked_early_submission) ... ok
+
+----------------------------------------------------------------------
+Ran 454 tests in 389.414s
+
+OK (skipped=1)
+
+Application stdout (disposable fixtures only):
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
+[TypeTrack UI] Frontend registered successfully.
+Disposable class join code: 78DDB2B17D95
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
 Historical seeding requires offline maintenance.
@@ -829,61 +1122,7 @@ Stop all application workers and seed processes.
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
 [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\staticok
-test_instructor_other_class_denied (test_pipeline.TestPipelineDiagnostics.test_instructor_other_class_denied) ... ok
-test_instructor_own_class_completed_run (test_pipeline.TestPipelineDiagnostics.test_instructor_own_class_completed_run) ... ok
-test_instructor_own_run (test_pipeline.TestPipelineDiagnostics.test_instructor_own_run) ... ok
-test_instructor_unfinished_attempt_run_denied (test_pipeline.TestPipelineDiagnostics.test_instructor_unfinished_attempt_run_denied) ... ok
-test_latest_failed_run (test_pipeline.TestPipelineDiagnostics.test_latest_failed_run) ... ok
-test_latest_run_timestamp_tie (test_pipeline.TestPipelineDiagnostics.test_latest_run_timestamp_tie) ... ok
-test_latest_successful_run (test_pipeline.TestPipelineDiagnostics.test_latest_successful_run) ... ok
-test_no_pipeline_runs (test_pipeline.TestPipelineDiagnostics.test_no_pipeline_runs) ... ok
-test_running_pipeline_state (test_pipeline.TestPipelineDiagnostics.test_running_pipeline_state) ... ok
-test_student_latest_own_run (test_pipeline.TestPipelineDiagnostics.test_student_latest_own_run) ... ok
-test_student_other_runs_denied (test_pipeline.TestPipelineDiagnostics.test_student_other_runs_denied) ... ok
-test_unauthenticated_pipeline_access (test_pipeline.TestPipelineDiagnostics.test_unauthenticated_pipeline_access) ... ok
-test_cli_requires_persistent_database (test_pipeline_cli.TestPipelineCLI.test_cli_requires_persistent_database)
-The CLI demo must not use a temporary database. ... ok
-test_execute_and_export_result (test_pipeline_cli.TestPipelineCLI.test_execute_and_export_result)
-Execute all six stages and export real results. ... ok
-test_interactive_selection (test_pipeline_cli.TestPipelineCLI.test_interactive_selection)
-Select a fixture using simulated user input. ... ok
-test_invalid_events_preserve_failure_logs (test_pipeline_cli.TestPipelineCLI.test_invalid_events_preserve_failure_logs)
-Invalid input must not create a completed result. ... ok
-test_invalid_fixture_fields (test_pipeline_cli.TestPipelineCLI.test_invalid_fixture_fields)
-Reject missing or unsupported fields. ... ok
-test_invalid_interactive_selection (test_pipeline_cli.TestPipelineCLI.test_invalid_interactive_selection)
-Reject an invalid fixture number. ... ok
-test_malformed_json (test_pipeline_cli.TestPipelineCLI.test_malformed_json)
-Reject invalid JSON syntax. ... ok
-test_read_raw_fixture (test_pipeline_cli.TestPipelineCLI.test_read_raw_fixture)
-Read the committed fictional JSON file. ... ok
-test_completed_attempt_preserved (test_pipeline_recovery.TestPipelineRecovery.test_completed_attempt_preserved)
-Recovery must never remove committed scores. ... ok
-test_exact_stale_boundary (test_pipeline_recovery.TestPipelineRecovery.test_exact_stale_boundary) ... ok
-test_existing_stage_logs_preserved (test_pipeline_recovery.TestPipelineRecovery.test_existing_stage_logs_preserved) ... ok
-test_maintenance_requires_offline_flag (test_pipeline_recovery.TestPipelineRecovery.test_maintenance_requires_offline_flag)
-Reject recovery without operator confirmation. ... ok
-test_pipeline_inheritance_and_polymorphism (test_pipeline_recovery.TestPipelineRecovery.test_pipeline_inheritance_and_polymorphism)
-Verify the shared stage interface. ... ok
-test_recent_running_run_preserved (test_pipeline_recovery.TestPipelineRecovery.test_recent_running_run_preserved) ... ok
-test_recovery_is_idempotent (test_pipeline_recovery.TestPipelineRecovery.test_recovery_is_idempotent) ... ok
-test_stale_run_recovered (test_pipeline_recovery.TestPipelineRecovery.test_stale_run_recovered) ... ok
-test_terminal_runs_preserved (test_pipeline_recovery.TestPipelineRecovery.test_terminal_runs_preserved) ... ok
-test_archive_referenced_passage (test_practice_text.TestPracticeTextAPI.test_archive_referenced_passage) ... ok
-test_benchmark_protection (test_practice_text.TestPracticeTextAPI.test_benchmark_protection) ... ok
-test_content_boundaries (test_practice_text.TestPracticeTextAPI.test_content_boundaries) ... ok
-test_create_passage (test_practice_text.TestPracticeTextAPI.test_create_passage) ... ok
-test_delete_rejects_body (test_practice_text.TestPracticeTextAPI.test_delete_rejects_body) ... ok
-test_delete_unused_passage (test_practice_text.TestPracticeTextAPI.test_delete_unused_passage) ... ok
-test_difficulty_filter (test_practice_text.TestPracticeTextAPI.test_difficulty_filter) ... ok
-test_get_passage (test_practice_text.TestPracticeTextAPI.test_get_passage) ... ok
-test_invalid_content_type (test_practice_text.TestPracticeTextAPI.test_invalid_content_type) ... ok
-test_invalid_filters_and_pagination (test_practice_text.TestPracticeTextAPI.test_invalid_filters_and_pagination) ... ok
-test_invalid_passage (test_practice_text.TestPracticeTextAPI.test_invalid_passage) ... ok
-test_list_passages (test_practice_text.TestPracticeTextAPI.test_list_passages) ... ok
-test_missing_csrf (test_practice_text.TestPracticeTextAPI.test_missing_csrf) ... ok
-test_other_instructor_cannot_modify (test_practice_text.TestPracticeTextAPI.test_other_instructor_cannot_modify) ...
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
 [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
@@ -1021,60 +1260,7 @@ Stop the server and all pipeline executions first.
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
 [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
-[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\staticok
-test_owner_can_read_archived_passage (test_practice_text.TestPracticeTextAPI.test_owner_can_read_archived_passage) ... ok
-test_preserve_content_spaces (test_practice_text.TestPracticeTextAPI.test_preserve_content_spaces) ... ok
-test_ranked_filter (test_practice_text.TestPracticeTextAPI.test_ranked_filter) ... ok
-test_student_cannot_modify_passages (test_practice_text.TestPracticeTextAPI.test_student_cannot_modify_passages) ... ok
-test_student_cannot_read_archived_passage (test_practice_text.TestPracticeTextAPI.test_student_cannot_read_archived_passage) ... ok
-test_student_cannot_use_owned_scope (test_practice_text.TestPracticeTextAPI.test_student_cannot_use_owned_scope) ... ok
-test_unauthenticated_access (test_practice_text.TestPracticeTextAPI.test_unauthenticated_access) ... ok
-test_unknown_passage (test_practice_text.TestPracticeTextAPI.test_unknown_passage) ... ok
-test_update_owned_passage (test_practice_text.TestPracticeTextAPI.test_update_owned_passage) ... ok
-test_update_preserves_snapshot (test_practice_text.TestPracticeTextAPI.test_update_preserves_snapshot) ... ok
-test_valid_pagination (test_practice_text.TestPracticeTextAPI.test_valid_pagination) ... ok
-test_all_correct (test_process.TestScoring.test_all_correct) ... ok
-test_all_incorrect (test_process.TestScoring.test_all_incorrect) ... ok
-test_backspace_scoring (test_process.TestScoring.test_backspace_scoring) ... ok
-test_invalid_counts (test_process.TestScoring.test_invalid_counts) ... ok
-test_invalid_elapsed_time (test_process.TestScoring.test_invalid_elapsed_time) ... ok
-test_invalid_types (test_process.TestScoring.test_invalid_types) ... ok
-test_round_half_up (test_process.TestScoring.test_round_half_up) ... ok
-test_standard_score (test_process.TestScoring.test_standard_score) ... ok
-test_zero_input (test_process.TestScoring.test_zero_input) ... ok
-test_anonymous_access (test_progress.TestStudentProgress.test_anonymous_access) ... ok
-test_cache_control_and_json_content_type (test_progress.TestStudentProgress.test_cache_control_and_json_content_type) ... ok
-test_calendar_extremes_do_not_overflow (test_progress.TestStudentProgress.test_calendar_extremes_do_not_overflow) ... ok
-test_combined_filters (test_progress.TestStudentProgress.test_combined_filters) ... ok
-test_completed_only_and_no_expiration (test_progress.TestStudentProgress.test_completed_only_and_no_expiration) ... ok
-test_database_error_uses_existing_api_convention (test_progress.TestStudentProgress.test_database_error_uses_existing_api_convention) ... ok
-test_date_filter_uses_completion_not_start (test_progress.TestStudentProgress.test_date_filter_uses_completion_not_start) ... ok
-test_default_page_size_and_maximum_page_size (test_progress.TestStudentProgress.test_default_page_size_and_maximum_page_size) ... ok
-test_deterministic_timestamp_and_id_sorting (test_progress.TestStudentProgress.test_deterministic_timestamp_and_id_sorting) ... ok
-test_difficulty_filter_uses_snapshot (test_progress.TestStudentProgress.test_difficulty_filter_uses_snapshot) ... ok
-test_duplicate_parameters (test_progress.TestStudentProgress.test_duplicate_parameters) ... ok
-test_empty_history (test_progress.TestStudentProgress.test_empty_history) ... ok
-test_endpoint_is_read_only (test_progress.TestStudentProgress.test_endpoint_is_read_only) ... ok
-test_from_date_includes_midnight (test_progress.TestStudentProgress.test_from_date_includes_midnight) ... ok
-test_inactive_account (test_progress.TestStudentProgress.test_inactive_account) ... ok
-test_instructor_access_denied (test_progress.TestStudentProgress.test_instructor_access_denied) ... ok
-test_invalid_calendar_dates (test_progress.TestStudentProgress.test_invalid_calendar_dates) ... ok
-test_invalid_difficulties (test_progress.TestStudentProgress.test_invalid_difficulties) ... ok
-test_invalid_modes (test_progress.TestStudentProgress.test_invalid_modes) ... ok
-test_invalid_pagination_and_integer_overflow (test_progress.TestStudentProgress.test_invalid_pagination_and_integer_overflow) ... ok
-test_known_multiple_attempt_scores (test_progress.TestStudentProgress.test_known_multiple_attempt_scores) ... ok
-test_mode_filter (test_progress.TestStudentProgress.test_mode_filter) ... ok
-test_negative_wpm_change (test_progress.TestStudentProgress.test_negative_wpm_change) ... ok
-test_numeric_timestamp_and_public_field_serialization (test_progress.TestStudentProgress.test_numeric_timestamp_and_public_field_serialization) ... ok
-test_out_of_range_page_preserves_summary (test_progress.TestStudentProgress.test_out_of_range_page_preserves_summary) ... ok
-test_pagination (test_progress.TestStudentProgress.test_pagination) ... ok
-test_reversed_date_range (test_progress.TestStudentProgress.test_reversed_date_range) ... ok
-test_service_enforces_active_student (test_progress.TestStudentProgress.test_service_enforces_active_student) ... ok
-test_single_attempt (test_progress.TestStudentProgress.test_single_attempt) ... ok
-test_student_data_isolation (test_progress.TestStudentProgress.test_student_data_isolation) ... ok
-test_student_id_injection (test_progress.TestStudentProgress.test_student_id_injection) ... ok
-test_summary_independent_of_pagination (test_progress.TestStudentProgress.test_summary_independent_of_pagination) ... ok
-test_to_date_includes_final_microsecond (test_progress.TestStudentProgress.test_to_date_includes_final_microsecond) ...
+[TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
 [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
@@ -1207,56 +1393,7 @@ test_to_date_includes_final_microsecond (test_progress.TestStudentProgress.test_
 [TypeTrack UI] Frontend registered successfully.
 [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
-[TypeTrack UI] Frontend registered successfully.ok
-test_unknown_parameters (test_progress.TestStudentProgress.test_unknown_parameters) ... ok
-test_zero_scores_are_available_metrics (test_progress.TestStudentProgress.test_zero_scores_are_available_metrics) ... ok
-test_duplicate_instructor (test_provision_instructor.TestInstructorProvisioning.test_duplicate_instructor) ... ok
-test_existing_student_not_promoted (test_provision_instructor.TestInstructorProvisioning.test_existing_student_not_promoted) ... ok
-test_invalid_email (test_provision_instructor.TestInstructorProvisioning.test_invalid_email) ... ok
-test_invalid_name (test_provision_instructor.TestInstructorProvisioning.test_invalid_name) ... ok
-test_invalid_password (test_provision_instructor.TestInstructorProvisioning.test_invalid_password) ... ok
-test_password_confirmation_mismatch (test_provision_instructor.TestInstructorProvisioning.test_password_confirmation_mismatch) ... ok
-test_provisioned_instructor_can_login (test_provision_instructor.TestInstructorProvisioning.test_provisioned_instructor_can_login) ... ok
-test_valid_instructor (test_provision_instructor.TestInstructorProvisioning.test_valid_instructor) ... ok
-test_development_configuration (test_security.TestSecurity.test_development_configuration) ... ok
-test_login_rate_limit (test_security.TestSecurity.test_login_rate_limit) ... ok
-test_production_rejects_sqlite (test_security.TestSecurity.test_production_rejects_sqlite) ... ok
-test_production_requires_database_url (test_security.TestSecurity.test_production_requires_database_url) ... ok
-test_production_secure_cookies (test_security.TestSecurity.test_production_secure_cookies) ... ok
-test_rate_limit_window_resets (test_security.TestSecurity.test_rate_limit_window_resets) ... ok
-test_registration_rate_limit (test_security.TestSecurity.test_registration_rate_limit) ... ok
-test_benchmark_conflict_preserves_data (test_seed.TestSampleData.test_benchmark_conflict_preserves_data) ... ok
-test_invalid_seed_password (test_seed.TestSampleData.test_invalid_seed_password) ... ok
-test_seed_benchmarks (test_seed.TestSampleData.test_seed_benchmarks) ... ok
-test_seed_is_idempotent (test_seed.TestSampleData.test_seed_is_idempotent) ... ok
-test_seed_record_counts (test_seed.TestSampleData.test_seed_record_counts) ... ok
-test_instructor_classless_attempt_denied (test_serve.TestResultRetrieval.test_instructor_classless_attempt_denied) ... ok
-test_instructor_other_class_denied (test_serve.TestResultRetrieval.test_instructor_other_class_denied) ... ok
-test_instructor_own_class_result (test_serve.TestResultRetrieval.test_instructor_own_class_result) ... ok
-test_instructor_unfinished_attempt_denied (test_serve.TestResultRetrieval.test_instructor_unfinished_attempt_denied) ... ok
-test_missing_attempt (test_serve.TestResultRetrieval.test_missing_attempt) ... ok
-test_student_other_attempt_denied (test_serve.TestResultRetrieval.test_student_other_attempt_denied) ... ok
-test_student_own_completed_result (test_serve.TestResultRetrieval.test_student_own_completed_result) ... ok
-test_student_own_started_attempt (test_serve.TestResultRetrieval.test_student_own_started_attempt) ... ok
-test_student_terminal_attempt_statuses (test_serve.TestResultRetrieval.test_student_terminal_attempt_statuses) ... ok
-test_unauthenticated_retrieval (test_serve.TestResultRetrieval.test_unauthenticated_retrieval) ... ok
-test_atomic_save_and_safe_json (test_store.TestResultStorage.test_atomic_save_and_safe_json) ... ok
-test_duplicate_submission (test_store.TestResultStorage.test_duplicate_submission) ... ok
-test_inactive_benchmark_not_eligible (test_store.TestResultStorage.test_inactive_benchmark_not_eligible) ... ok
-test_ranked_eligible (test_store.TestResultStorage.test_ranked_eligible) ... ok
-test_storage_failure_rolls_back (test_store.TestResultStorage.test_storage_failure_rolls_back) ... ok
-test_invalid_duration (test_time_format.TestTimeFormat.test_invalid_duration) ... ok
-test_remaining_seconds (test_time_format.TestTimeFormat.test_remaining_seconds) ... ok
-test_supported_typing_durations (test_time_format.TestTimeFormat.test_supported_typing_durations) ... ok
-test_zero_duration (test_time_format.TestTimeFormat.test_zero_duration) ... ok
-test_archive_practice_text (test_typing_models.TestTypingModels.test_archive_practice_text) ... ok
-test_completed_attempt (test_typing_models.TestTypingModels.test_completed_attempt) ... ok
-test_create_character_error (test_typing_models.TestTypingModels.test_create_character_error) ... ok
-test_create_practice_text (test_typing_models.TestTypingModels.test_create_practice_text) ... ok
-test_create_started_attempt (test_typing_models.TestTypingModels.test_create_started_attempt) ... ok
-test_duplicate_character_error (test_typing_models.TestTypingModels.test_duplicate_character_error) ... ok
-test_incomplete_benchmark_pair (test_typing_models.TestTypingModels.test_incomplete_benchmark_pair) ... ok
-test_invalid_accuracy (test_typing_models.TestTypingModels.test_invalid_accuracy) ...
+[TypeTrack UI] Frontend registered successfully.
 [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
@@ -1389,28 +1526,7 @@ test_invalid_accuracy (test_typing_models.TestTypingModels.test_invalid_accuracy
 [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
-[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templatesok
-test_invalid_character_error_count (test_typing_models.TestTypingModels.test_invalid_character_error_count) ... ok
-test_invalid_difficulty (test_typing_models.TestTypingModels.test_invalid_difficulty) ... ok
-test_invalid_duration (test_typing_models.TestTypingModels.test_invalid_duration) ... ok
-test_missing_completed_scores (test_typing_models.TestTypingModels.test_missing_completed_scores) ... ok
-test_ranked_attempt_requires_class_and_benchmark (test_typing_models.TestTypingModels.test_ranked_attempt_requires_class_and_benchmark) ... ok
-test_snapshot_preserves_original_text (test_typing_models.TestTypingModels.test_snapshot_preserves_original_text) ... ok
-test_exact_deadline (test_validate.TestTimingValidation.test_exact_deadline) ... ok
-test_exact_grace_boundary (test_validate.TestTimingValidation.test_exact_grace_boundary) ... ok
-test_expired_submission (test_validate.TestTimingValidation.test_expired_submission) ... ok
-test_grace_period (test_validate.TestTimingValidation.test_grace_period) ... ok
-test_invalid_elapsed (test_validate.TestTimingValidation.test_invalid_elapsed) ... ok
-test_practice_completed_target (test_validate.TestTimingValidation.test_practice_completed_target) ... ok
-test_practice_early_elapsed (test_validate.TestTimingValidation.test_practice_early_elapsed) ... ok
-test_practice_incomplete_target (test_validate.TestTimingValidation.test_practice_incomplete_target) ... ok
-test_ranked_early_submission (test_validate.TestTimingValidation.test_ranked_early_submission) ... ok
-
-----------------------------------------------------------------------
-Ran 395 tests in 311.397s
-
-OK
-
+[TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
 [TypeTrack UI] Templates: C:\typetrack-cs27\typetrack_ui\templates
@@ -1432,5 +1548,12 @@ OK
 [TypeTrack UI] Static files: C:\typetrack-cs27\typetrack_ui\static
 [TypeTrack UI] Frontend registered successfully.
 
-Process exit code: 0
-UTC finish: 2026-12-11T12:34:28.152864+00:00
+Exit code: 0
+Wall clock seconds: 395.503
+
+Command: .\.venv\Scripts\python.exe -m pip check
+No broken requirements found.
+Exit code: 0
+
+Collection-only inventory: 454
+Separate opt-in PostgreSQL runtime suite is not included.
