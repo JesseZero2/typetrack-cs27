@@ -17,9 +17,7 @@ scoring cases. Baseline code is not served or executed by this application.</p><
 <div class="two-col">{% for shot in comparison.screenshots %}
 <section class="panel"><h2>{{ shot.label }}</h2><p>Matching viewport: {{ shot.viewport }}</p>
 <div class="evidence-slot">{{ shot.state }}</div></section>{% endfor %}</div>
-<section class="panel"><h2>Evidence still required</h2>
-<p>Generate and preserve the first output unchanged, record its provenance,
-run the same Python scoring cases in isolation, and capture all four matching
-screenshots. Performance and visual superiority have not been measured.</p>
+<section class="panel"><h2>Comparison Status</h2>
+<p>Comparison framework implemented. Baseline testing and desktop/mobile comparison evidence pending.</p>
 <p><a href="/architecture">View the system architecture</a></p></section>
 {% endblock %}
