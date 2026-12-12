@@ -433,16 +433,27 @@ semantics are preserved. Matplotlib and its required dependencies are pinned in
 | API | Link | Purpose | Key required |
 |---|---|---|---|
 | Free Dictionary API | [dictionaryapi.dev](https://dictionaryapi.dev/) | Word definitions and phonetics | No |
+| Datamuse API | [datamuse.com/api](https://www.datamuse.com/api/) | Exact-word definitions during primary access failures/outages | No until February 1, 2027; then required |
 
 `routes/dictionary.py` delegates to `services/dictionary_service.py`. Only the
 fixed HTTPS English endpoint is accepted; words are 1–64 ASCII letters. Requests
-have connect/read timeouts (2/3 seconds), redirects disabled, response checks and
+have connect/read timeouts (5/10 seconds per provider), redirects disabled, response checks and
 bounded normalized definitions. Successful results cache for 24 hours; not-found
 results for one hour. Account/IP throttling applies. Supported provider failures
 may use a stale successful cache entry; otherwise a controlled 503 is returned.
 Unknown words return a controlled 404. Attribution is retained. Provider calls
 are mocked in automated tests; Batch 5 does not claim a live provider test.
 The dictionary is independent of scoring, and failure does not fabricate scores.
+Free Dictionary API remains primary. One Datamuse request is allowed for primary
+HTTP 401/403, 429, 5xx, connection failures or timeouts; primary 404 and malformed
+responses do not trigger it. Only exact matches with real definitions are used,
+and the successful provider's attribution is displayed and cached. Datamuse
+supplies definitions from Wiktionary and WordNet. Its current allowance is
+100,000 requests/day without a key until February 1, 2027; keys will then be
+required. Provider contact for customer-facing use/traffic estimates and key
+integration before that date remain operator follow-ups. See
+[dictionary API documentation](docs/dictionary.md) for terms and failure policy.
+Actual Render connectivity remains pending until tested after deployment.
 No payment service or machine-learning model is integrated or required for CS-27.
 
 ## 10. Installation and Run Commands

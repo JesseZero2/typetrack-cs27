@@ -4,6 +4,7 @@
 # Member 2 - External Dictionary API Tests
 # Date: December 8, 2026
 # Developer: Codex; activity: live Dictionary diagnostic regression coverage.
+# Developer: Codex; activity: exact-word fallback and provider isolation coverage.
 
 import unittest
 import requests
@@ -23,6 +24,8 @@ from services.dictionary_service import (
     NOT_FOUND_TTL,
     PROVIDER_URL,
     fetch_provider,
+    DATAMUSE_URL,
+    normalize_datamuse_payload,
     DictionaryServiceError
 )
 
@@ -293,6 +296,109 @@ class TestExternalDictionaryAPI(unittest.TestCase):
                 - utc_datetime(entry.fetched_at),
                 SUCCESS_TTL
             )
+
+    def fallback_response(self, payload=None):
+        return Mock(status_code=200, json=Mock(return_value=(
+            [{"word": "hello", "defs": ["n\tA greeting.", "v\tTo greet."]}]
+            if payload is None else payload
+        )))
+
+    def test_access_failure_uses_exact_fallback_and_caches_attribution(self):
+        self.login()
+        primary = self.mock_provider(status=403)
+        primary.raise_for_status.side_effect = requests.HTTPError("private")
+        self.mock_get.side_effect = [primary, self.fallback_response()]
+        response = self.lookup()
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()
+        self.assertEqual(result["definitions"], [
+            {"part_of_speech": "noun", "definition": "A greeting."},
+            {"part_of_speech": "verb", "definition": "To greet."}
+        ])
+        self.assertIsNone(result["phonetic"])
+        self.assertIn("Datamuse API", result["source"])
+        self.assertNotIn("Free Dictionary API", result["source"])
+        self.assertFalse(result["cached"])
+        self.assertEqual(response.headers["Cache-Control"], "no-store")
+        self.mock_get.assert_called_with(
+            DATAMUSE_URL, params={"sp": "hello", "md": "d", "max": 1},
+            timeout=(5, 10), allow_redirects=False
+        )
+        cached = self.lookup().get_json()
+        self.assertTrue(cached["cached"])
+        self.assertEqual(cached["source"], result["source"])
+        self.assertEqual(self.mock_get.call_count, 2)
+
+    def test_fallback_triggers_only_on_access_or_unavailability(self):
+        with self.app.app_context():
+            for status in (401, 403, 429, 500, 503, 599):
+                with self.subTest(status=status):
+                    primary = self.mock_provider(status=status)
+                    if status in (401, 403):
+                        primary.raise_for_status.side_effect = requests.HTTPError()
+                    self.mock_get.side_effect = [primary, self.fallback_response()]
+                    self.assertIn("Datamuse", fetch_provider("hello")["source"])
+            for error in (requests.Timeout(), requests.ConnectionError()):
+                self.mock_get.side_effect = [error, self.fallback_response()]
+                self.assertIn("Datamuse", fetch_provider("hello")["source"])
+            for status in (404, 400, 302):
+                with self.subTest(status=status):
+                    self.mock_get.reset_mock()
+                    primary = self.mock_provider(status=status)
+                    if status == 400:
+                        primary.raise_for_status.side_effect = requests.HTTPError()
+                    if status == 404:
+                        self.assertIsNone(fetch_provider("hello"))
+                    else:
+                        with self.assertRaises(DictionaryServiceError):
+                            fetch_provider("hello")
+                    self.assertEqual(self.mock_get.call_count, 1)
+
+    def test_fallback_rejects_suggestions_and_malformed_definitions(self):
+        invalid = [None, {}, [], [{"word": "help", "defs": ["n\tUnrelated."]}],
+                   [{"word": "hello", "defHeadword": "other", "defs": ["n\tWrong."]}],
+                   [{"word": "hello", "defs": "n\tWrong container"}],
+                   [{"word": "hello", "defs": [None, {}, "missing separator", "n\t", "bad\tText"]}]]
+        for payload in invalid:
+            with self.subTest(payload=payload):
+                with self.assertRaises(DictionaryServiceError):
+                    normalize_datamuse_payload("hello", payload)
+
+    def test_fallback_normalization_limits_and_deduplication(self):
+        payload = normalize_datamuse_payload("hello", [{"word": "hello", "defs": [
+            "n\t First. ", "n\tFirst.", "v\t" + "x" * 1200,
+            "adj\tThird.", "adv\tFourth."
+        ]}])
+        self.assertEqual(len(payload["definitions"]), 3)
+        self.assertEqual(payload["definitions"][0]["definition"], "First.")
+        self.assertEqual(len(payload["definitions"][1]["definition"]), 1000)
+
+    def test_failed_fallback_is_not_negative_cached(self):
+        self.login()
+        for fallback in (self.fallback_response([]), self.fallback_response([
+            {"word": "help", "defs": ["n\tUnrelated."]}]),
+            Mock(status_code=403), Mock(status_code=429), Mock(status_code=503),
+            Mock(status_code=302), Mock(status_code=200, json=Mock(side_effect=ValueError())),
+            requests.Timeout()):
+            with self.subTest(fallback=fallback):
+                primary = self.mock_provider(status=403)
+                primary.raise_for_status.side_effect = requests.HTTPError()
+                self.mock_get.side_effect = [primary, fallback]
+                response = self.lookup()
+                self.assertEqual(response.status_code, 503)
+                self.assertEqual(response.get_json()["code"], "dictionary_unavailable")
+                self.assertEqual(self.cache_count(), 0)
+
+    def test_expired_fallback_cache_refreshes_with_primary(self):
+        self.login()
+        primary = self.mock_provider(status=503)
+        self.mock_get.side_effect = [primary, self.fallback_response()]
+        self.assertEqual(self.lookup().status_code, 200)
+        self.expire_cache()
+        self.mock_provider()
+        result = self.lookup().get_json()
+        self.assertIn("Free Dictionary API", result["source"])
+        self.assertFalse(result["cached"])
 
     def test_cache_hit_normalizes_word(self):
 
