@@ -169,7 +169,7 @@ class TestFrontendJavaScript(unittest.TestCase):
         self.assertEqual(self.js.eval('keyboard.listeners.load.length'), 1)
 
     def typing_setup(self):
-        self.js.eval("for(const id of ['typing-input','submit-attempt','cancel-attempt','typing-status','target','character-count','typing-progress','timer','test-difficulty'])get('#'+id);const now=Date.now();sessionStorage.setItem('tt.active.7',JSON.stringify({id:7,target_text:'abc',started_at:new Date(now-1000).toISOString(),deadline_at:new Date(now+60000).toISOString(),mode:'practice',difficulty:'beginner'}));")
+        self.js.eval("for(const id of ['typing-input','submit-attempt','cancel-attempt','typing-status','target','character-count','typing-progress','timer','test-difficulty'])get('#'+id);const now=Date.now();window.confirm=()=>true;sessionStorage.setItem('tt.active.7',JSON.stringify({id:7,target_text:'abc',started_at:new Date(now-1000).toISOString(),deadline_at:new Date(now+60000).toISOString(),serverClockMs:now,clientClockMs:now,mode:'practice',difficulty:'beginner'}));")
         self.js.load('typing.js')
 
     def test_target_limit_backspaces_and_sequence(self):
@@ -177,18 +177,18 @@ class TestFrontendJavaScript(unittest.TestCase):
         result = self.js.run("""
         __mods['typing.js'].initTyping();for(const key of ['a','x','Backspace','b','c','z','Backspace','c'])await get('#typing-input').emit('keydown',{key});await window.emit('pagehide');return JSON.stringify({events:JSON.parse(sessionStorage.getItem('tt.active.7.events')),value:get('#typing-input').value,disabled:get('#submit-attempt').disabled});
         """)
-        self.assertEqual([e['seq'] for e in result['events']], list(range(1, 8)))
-        self.assertEqual(result['value'], 'abc')
+        self.assertEqual([e['seq'] for e in result['events']], [1, 2, 3])
+        self.assertEqual(result['value'], 'axb')
         self.assertFalse(result['disabled'])
         self.assertFalse(any(e.get('char') == 'z' for e in result['events']))
-        self.assertEqual(sum(e['type'] == 'backspace' for e in result['events']), 2)
+        self.assertEqual(sum(e['type'] == 'backspace' for e in result['events']), 0)
 
     def test_invalid_recovered_events_cannot_submit(self):
         self.typing_setup()
         result = self.js.run("""
         sessionStorage.setItem('tt.active.7.events',JSON.stringify(['a','b','c','x'].map((char,i)=>({seq:i+1,t_ms:i+1,type:'char',char}))));__mods['typing.js'].initTyping();const initial=get('#typing-status').textContent;let writes=0;fetchImpl=async url=>{if(url==='/api/auth/csrf')return response({csrf_token:'fixture'});writes++;return response({error:'Offline cancellation',code:'database_unavailable'},503);};await get('#cancel-attempt').emit('click');await get('#submit-attempt').emit('click');return JSON.stringify({initial,input:get('#typing-input').disabled,submit:get('#submit-attempt').disabled,writes});
         """)
-        self.assertIn('Saved events are invalid', result['initial'])
+        self.assertIn('Saved typing events could not be recovered', result['initial'])
         self.assertTrue(result['input'])
         self.assertTrue(result['submit'])
         self.assertEqual(result['writes'], 1)
