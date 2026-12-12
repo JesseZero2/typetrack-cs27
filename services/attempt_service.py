@@ -35,9 +35,11 @@ SENTENCE_LIMITS = {
 
 RANKED_TARGET_LIMIT = 8000
 
+PREPARATION_SECONDS = 5
+
 
 # ==========================================
-# RECORD ID VALIDATION
+# VALIDATE RECORD ID
 # ==========================================
 
 def validate_id(value):
@@ -52,7 +54,7 @@ def validate_id(value):
 
 
 # ==========================================
-# UTC TIMESTAMP CONVERSION
+# UTC TIMESTAMP
 # ==========================================
 
 def utc_string(value):
@@ -69,7 +71,7 @@ def utc_string(value):
 # ==========================================
 
 def build_practice_target(content, difficulty):
-    """Select original sentences without repeating them."""
+    """Select original sentences without repetition."""
 
     if not isinstance(content, str) or not content.strip():
         raise ApiError(
@@ -92,17 +94,15 @@ def build_practice_target(content, difficulty):
 
     selected_sentences = sentences[:sentence_limit]
 
-    target = " ".join(selected_sentences)
-
-    return target
+    return " ".join(selected_sentences)
 
 
 # ==========================================
-# RANKED TARGET - STANDARDIZED BENCHMARK
+# RANKED TARGET
 # ==========================================
 
 def build_target(content, limit=RANKED_TARGET_LIMIT):
-    """Build the standardized ranked typing target."""
+    """Preserve the standardized ranked benchmark."""
 
     if not isinstance(content, str) or not content.strip():
         raise ApiError(
@@ -146,9 +146,7 @@ def start_attempt(user, data):
         )
 
     mode = data["mode"]
-
     duration = data["duration_seconds"]
-
     difficulty = data["difficulty"]
 
 
@@ -189,11 +187,10 @@ def start_attempt(user, data):
 
 
     # ======================================
-    # VALIDATE CLASS AND PASSAGE IDS
+    # VALIDATE CLASS AND PASSAGE
     # ======================================
 
     class_id = data.get("class_id")
-
     text_id = data.get("text_id")
 
     if class_id is not None:
@@ -276,12 +273,10 @@ def start_attempt(user, data):
 
 
     # ======================================
-    # GENERATE TYPING TARGET
+    # GENERATE TARGET PASSAGE
     # ======================================
 
     if mode == "ranked":
-
-        # Preserve the existing ranked benchmark.
 
         target = build_target(
             passage.content,
@@ -290,9 +285,6 @@ def start_attempt(user, data):
 
     else:
 
-        # Use original sentences only.
-        # Do not repeat or pad the passage.
-
         target = build_practice_target(
             passage.content,
             difficulty
@@ -300,12 +292,16 @@ def start_attempt(user, data):
 
 
     # ======================================
-    # SERVER-CONTROLLED TIMING
+    # SERVER-CONTROLLED PREPARATION COUNTDOWN
     # ======================================
 
-    now = datetime.now(timezone.utc)
+    created_at = datetime.now(timezone.utc)
 
-    deadline = now + timedelta(
+    starts_at = created_at + timedelta(
+        seconds=PREPARATION_SECONDS
+    )
+
+    deadline = starts_at + timedelta(
         seconds=duration
     )
 
@@ -346,7 +342,7 @@ def start_attempt(user, data):
 
         duration_seconds=duration,
 
-        started_at=now,
+        started_at=starts_at,
 
         deadline_at=deadline,
 
@@ -356,7 +352,7 @@ def start_attempt(user, data):
 
 
     # ======================================
-    # SAVE ATTEMPT TO DATABASE
+    # SAVE ATTEMPT
     # ======================================
 
     db.session.add(attempt)
@@ -387,6 +383,8 @@ def start_attempt(user, data):
         "mode": attempt.mode,
 
         "difficulty": attempt.difficulty_snapshot,
+
+        "preparation_seconds": PREPARATION_SECONDS,
 
         "server_now": utc_string(
             datetime.now(timezone.utc)
