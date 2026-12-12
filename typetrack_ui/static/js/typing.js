@@ -1,7 +1,27 @@
 import { request, pathId } from './api.js';
 import { $, message, report, object } from './dom.js';
 
+// ==========================================
+// CONFIGURATION
+// ==========================================
+
+const ALLOW_BACKSPACE = false;
+
+const MAX_EVENTS = 10000;
+
+const MAX_BYTES = 1048576;
+
+const SUBMISSION_GRACE_MS = 5000;
+
+const WINDOW_SIZE = 240;
+
+const STEP_SIZE = 120;
+
+const LOOK_BEHIND = 40;
+
 export const attemptKey = (id) => `tt.active.${id}`;
+
+const clientClock = () => performance.timeOrigin + performance.now();
 
 // ==========================================
 // SAVE SERVER-ISSUED ATTEMPT
@@ -10,17 +30,37 @@ export const attemptKey = (id) => `tt.active.${id}`;
 export function saveAttempt(data, config) {
     const a = object(data, 'attempt');
 
-    if (a.id == null || typeof a.target_text !== 'string' || !a.started_at || !a.deadline_at) {
+    if (
+        a.id == null ||
+        typeof a.target_text !== 'string' ||
+        !a.started_at ||
+        !a.deadline_at ||
+        !a.server_now
+    ) {
         throw new Error('Start response is missing required attempt information.');
+    }
+
+    const serverTime = Date.parse(a.server_now);
+
+    if (!Number.isFinite(serverTime)) {
+        throw new Error('Invalid server clock.');
     }
 
     const active = {
         ...a,
+
         mode: a.mode ?? config.mode,
+
         difficulty: a.difficulty ?? config.difficulty,
+
+        serverClockMs: serverTime,
+
+        clientClockMs: clientClock(),
     };
 
     sessionStorage.setItem(attemptKey(a.id), JSON.stringify(active));
+
+    sessionStorage.removeItem(attemptKey(a.id) + '.events');
 
     return a.id;
 }
@@ -33,185 +73,272 @@ export function initTyping() {
     const id = document.body.dataset.attemptId;
 
     const key = attemptKey(id);
+
     const eventKey = key + '.events';
 
+    // ======================================
+    // HTML ELEMENTS
+    // ======================================
+
     const input = $('#typing-input');
+
     const submit = $('#submit-attempt');
+
     const cancel = $('#cancel-attempt');
+
     const status = $('#typing-status');
 
     const targetBox = $('#target');
+
     const countBox = $('#character-count');
+
     const progressBox = $('#typing-progress');
+
     const timerBox = $('#timer');
 
-    let active;
+    const timerLabel = $('#timer-label');
 
-    input.disabled = true;
-    submit.disabled = true;
+    // ======================================
+    // LOAD ACTIVE SESSION
+    // ======================================
+
+    let active;
 
     try {
         active = JSON.parse(sessionStorage.getItem(key));
     } catch {}
 
-    if (!active || String(active.id) !== String(id)) {
-        message(
-            status,
-            'No active attempt in this tab. Return to setup or view a stored result.',
-            'error',
-        );
+    // ======================================
+    // INVALID SESSION RECOVERY
+    // ======================================
+
+    function invalidSession(reason) {
+        input.disabled = true;
+
+        submit.disabled = true;
+
+        cancel.disabled = false;
+
+        message(status, reason, 'error');
+
+        cancel.addEventListener('click', async () => {
+            cancel.disabled = true;
+
+            try {
+                await request(`/api/attempts/${pathId(id)}`, {
+                    method: 'DELETE',
+                });
+
+                sessionStorage.removeItem(key);
+
+                sessionStorage.removeItem(eventKey);
+
+                location.assign('/practice');
+            } catch (e) {
+                report(status, e);
+
+                cancel.disabled = false;
+            }
+        });
 
         const link = document.createElement('a');
 
         link.href = `/results/${pathId(id)}`;
+
         link.textContent = ' View stored result';
 
         status.append(link);
+    }
+
+    if (!active || String(active.id) !== String(id)) {
+        invalidSession('No active attempt in this tab.');
+
         return;
     }
 
-    // ==========================================
-    // SERVER TARGET AND TIMING
-    // ==========================================
+    // ======================================
+    // SERVER TARGET AND CLOCK SYNCHRONIZATION
+    // ======================================
 
     const target = active.target_text;
+
     const start = Date.parse(active.started_at);
+
     const deadline = Date.parse(active.deadline_at);
 
-    const now = () => Date.now();
+    const serverClock = active.serverClockMs;
+
+    const initialClientClock = active.clientClockMs;
+
+    function now() {
+        if (!Number.isFinite(serverClock) || !Number.isFinite(initialClientClock)) {
+            return NaN;
+        }
+
+        const elapsed = Math.max(0, clientClock() - initialClientClock);
+
+        return Math.floor(serverClock + elapsed);
+    }
 
     if (
         typeof target !== 'string' ||
         !target.length ||
         !Number.isFinite(start) ||
         !Number.isFinite(deadline) ||
+        !Number.isFinite(now()) ||
         deadline <= start
     ) {
-        message(status, 'Invalid server target or timing. Cancel and start again.', 'error');
-
-        cancel.disabled = false;
-
-        cancel.addEventListener('click', async () => {
-            try {
-                await request(`/api/attempts/${pathId(id)}`, { method: 'DELETE' });
-
-                sessionStorage.removeItem(key);
-                sessionStorage.removeItem(eventKey);
-
-                location.assign('/practice');
-            } catch (e) {
-                report(status, e);
-            }
-        });
+        invalidSession('Invalid server target or timing. Cancel and start a new attempt.');
 
         return;
     }
 
-    // ==========================================
-    // SESSION CONFIGURATION
-    // ==========================================
-
-    // Backend replay counts wrong keystrokes even after valid corrections in both modes.
-
-    const maxEvents = 10000;
-    const MAX_BYTES = 1048576;
-
-    const encoder = new TextEncoder();
+    // ======================================
+    // SESSION STATE
+    // ======================================
 
     let events = [];
+
     let typed = '';
 
     let busy = false;
+
     let finished = false;
 
+    let countdownFinished = false;
+
     let tickHandle;
+
     let saveHandle = null;
 
     let dirty = false;
-    let storageWarned = false;
-    let lastTime = 0;
-    let recoveryInvalid = false;
 
-    // ==========================================
-    // RESTORE PREVIOUS EVENTS
-    // ==========================================
+    let storageWarned = false;
+
+    let lastTime = 0;
+
+    let lastDisplayedSecond = -1;
+
+    const encoder = new TextEncoder();
+
+    const durationMs = deadline - start;
+
+    // ======================================
+    // DISABLE BROWSER CORRECTIONS
+    // ======================================
+
+    input.setAttribute('autocomplete', 'off');
+
+    input.setAttribute('autocorrect', 'off');
+
+    input.setAttribute('autocapitalize', 'off');
+
+    input.spellcheck = false;
+
+    input.maxLength = target.length;
+
+    // ======================================
+    // RESTORE PREVIOUS KEYBOARD EVENTS
+    // ======================================
 
     try {
-        const old = JSON.parse(sessionStorage.getItem(eventKey));
+        const saved = sessionStorage.getItem(eventKey);
 
-        if (Array.isArray(old)) {
-            if(old.length>maxEvents)recoveryInvalid=true;
-            for (const e of old.slice(0, maxEvents)) {
-                if (
-                    !e ||
-                    (e.type === 'char' && typed.length >= target.length) ||
-                    e.seq !== events.length + 1 ||
-                    !Number.isInteger(e.t_ms) ||
-                    e.t_ms < lastTime ||
-                    e.t_ms > deadline - start ||
-                    !(
-                        e.type === 'backspace' ||
-                        (e.type === 'char' &&
-                            typeof e.char === 'string' &&
-                            /^[\x20-\x7E]$/.test(e.char))
-                    )
-                ) {
-                    recoveryInvalid = true;
-                    break;
-                }
+        const oldEvents = saved ? JSON.parse(saved) : [];
 
-                events.push(e);
-
-                typed = e.type === 'backspace' ? typed.slice(0, -1) : typed + e.char;
-
-                lastTime = e.t_ms;
-            }
+        if (!Array.isArray(oldEvents) || oldEvents.length > MAX_EVENTS) {
+            throw new Error('Invalid saved events.');
         }
-    } catch {}
+
+        for (const e of oldEvents) {
+            const validCharacter =
+                e?.type === 'char' && typeof e.char === 'string' && /^[\x20-\x7E]$/.test(e.char);
+
+            const validBackspace = e?.type === 'backspace';
+
+            if (
+                !e ||
+                e.seq !== events.length + 1 ||
+                !Number.isInteger(e.t_ms) ||
+                e.t_ms < lastTime ||
+                e.t_ms > durationMs ||
+                !(validCharacter || validBackspace)
+            ) {
+                throw new Error('Invalid saved event.');
+            }
+
+            if (validCharacter && typed.length >= target.length) {
+                throw new Error('Saved input exceeds target length.');
+            }
+
+            events.push(e);
+
+            if (e.type === 'backspace') {
+                typed = typed.slice(0, -1);
+            } else {
+                typed += e.char;
+            }
+
+            lastTime = e.t_ms;
+        }
+    } catch {
+        invalidSession('Saved typing events could not be recovered. Cancel and start again.');
+
+        return;
+    }
+
+    // ======================================
+    // PAYLOAD SIZE MONITORING
+    // ======================================
 
     let payloadBytes = encoder.encode(JSON.stringify({ events })).length;
 
-    // ==========================================
-    // OPTIMIZED PASSAGE RENDERING
-    // ==========================================
+    if (payloadBytes > MAX_BYTES) {
+        invalidSession('Saved typing events exceed the submission limit.');
 
-    const WINDOW_SIZE = 240;
-    const STEP_SIZE = 120;
-    const LOOK_BEHIND = 40;
+        return;
+    }
+
+    // ======================================
+    // OPTIMIZED PASSAGE RENDERING
+    // ======================================
 
     let viewStart = -1;
+
     let viewEnd = -1;
 
     let spans = [];
+
     let lastRenderedText = null;
 
     function characterAt(index) {
-        return target[index] ?? typed[index] ?? '';
+        return target[index] ?? '';
     }
 
-    // ==========================================
-    // SUBMISSION AVAILABILITY
-    // ==========================================
-
-    function canSubmitEarly() {
-        return active.mode === 'practice' && typed.length >= target.length;
-    }
+    // ======================================
+    // UPDATE SUBMIT BUTTON
+    // ======================================
 
     function updateSubmitState() {
         const time = now();
 
+        const completedPractice = active.mode === 'practice' && typed.length >= target.length;
+
         submit.disabled =
-            recoveryInvalid || busy || finished || time > deadline + 5000 || !(time >= deadline || canSubmitEarly());
+            busy ||
+            finished ||
+            time < start ||
+            time > deadline + SUBMISSION_GRACE_MS ||
+            !(time >= deadline || completedPractice);
     }
 
-    // ==========================================
-    // UPDATE TYPING DISPLAY
-    // ==========================================
+    // ======================================
+    // UPDATE TYPING INTERFACE
+    // ======================================
 
     function update() {
         const cursor = typed.length;
 
-        // Restore authoritative input buffer.
         if (input.value !== typed) {
             input.value = typed;
         }
@@ -222,24 +349,32 @@ export function initTyping() {
 
         input.scrollTop = input.scrollHeight;
 
-        // Avoid unnecessary rendering.
+        // ==================================
+        // RENDER VISIBLE PASSAGE ONLY
+        // ==================================
+
         if (typed !== lastRenderedText) {
-            const total = Math.max(target.length, typed.length);
+            let nextStart = Math.max(
+                0,
 
-            let nextStart = Math.max(0, Math.floor(cursor / STEP_SIZE) * STEP_SIZE - LOOK_BEHIND);
+                Math.floor(cursor / STEP_SIZE) * STEP_SIZE - LOOK_BEHIND,
+            );
 
-            // Avoid starting in the middle of a word.
             const floor = Math.max(0, nextStart - 24);
 
             while (nextStart > floor && characterAt(nextStart - 1) !== ' ') {
                 nextStart--;
             }
 
-            const nextEnd = Math.min(total, nextStart + WINDOW_SIZE);
+            const nextEnd = Math.min(
+                target.length,
 
-            // Rebuild only when visible window changes.
+                nextStart + WINDOW_SIZE,
+            );
+
             if (nextStart !== viewStart || nextEnd !== viewEnd) {
                 viewStart = nextStart;
+
                 viewEnd = nextEnd;
 
                 spans = [];
@@ -250,16 +385,22 @@ export function initTyping() {
                     const span = document.createElement('span');
 
                     spans.push(span);
+
                     fragment.appendChild(span);
                 }
 
                 targetBox.replaceChildren(fragment);
             }
 
-            // Apply character feedback.
+            // ==============================
+            // CHARACTER HIGHLIGHTING
+            // ==============================
+
             for (let j = 0; j < spans.length; j++) {
                 const i = viewStart + j;
+
                 const span = spans[j];
+
                 const char = characterAt(i);
 
                 let cls = '';
@@ -281,9 +422,9 @@ export function initTyping() {
 
             lastRenderedText = typed;
 
-            // ==========================================
-            // AUTOMATIC PASSAGE SCROLLING
-            // ==========================================
+            // ==============================
+            // AUTO-SCROLL TARGET
+            // ==============================
 
             const current = spans[Math.min(cursor - viewStart, spans.length - 1)];
 
@@ -301,29 +442,41 @@ export function initTyping() {
                 }
             }
 
-            // Update progress indicators.
+            // ==============================
+            // CHARACTER COUNT
+            // ==============================
+
             countBox.textContent = `${cursor} / ${target.length}`;
 
-            progressBox.value = Math.min(100, (cursor / target.length) * 100);
+            progressBox.value = Math.min(
+                100,
+
+                (cursor / target.length) * 100,
+            );
         }
 
         updateSubmitState();
     }
 
-    // ==========================================
-    // OPTIMIZED EVENT STORAGE
-    // ==========================================
+    // ======================================
+    // SAVE TYPING EVENTS
+    // ======================================
 
     function flushEvents() {
         if (saveHandle !== null) {
             clearTimeout(saveHandle);
+
             saveHandle = null;
         }
 
         if (!dirty) return;
 
         try {
-            sessionStorage.setItem(eventKey, JSON.stringify(events));
+            sessionStorage.setItem(
+                eventKey,
+
+                JSON.stringify(events),
+            );
 
             dirty = false;
         } catch {
@@ -332,7 +485,9 @@ export function initTyping() {
 
                 message(
                     status,
-                    'Local event recovery storage unavailable. Keep this tab open.',
+
+                    'Local event recovery unavailable. Keep this tab open.',
+
                     'error',
                 );
             }
@@ -355,11 +510,15 @@ export function initTyping() {
 
     window.addEventListener('pagehide', flushEvents);
 
-    document.addEventListener('visibilitychange', onVisibilityChange);
+    document.addEventListener(
+        'visibilitychange',
 
-    // ==========================================
-    // CLEAR ATTEMPT STORAGE
-    // ==========================================
+        onVisibilityChange,
+    );
+
+    // ======================================
+    // CLEAR SESSION STORAGE
+    // ======================================
 
     function clean() {
         if (saveHandle !== null) {
@@ -367,19 +526,29 @@ export function initTyping() {
         }
 
         saveHandle = null;
+
         dirty = false;
 
-        window.removeEventListener('pagehide', flushEvents);
+        window.removeEventListener(
+            'pagehide',
 
-        document.removeEventListener('visibilitychange', onVisibilityChange);
+            flushEvents,
+        );
+
+        document.removeEventListener(
+            'visibilitychange',
+
+            onVisibilityChange,
+        );
 
         sessionStorage.removeItem(key);
+
         sessionStorage.removeItem(eventKey);
     }
 
-    // ==========================================
-    // STOP TYPING SESSION
-    // ==========================================
+    // ======================================
+    // STOP ACTIVE SESSION
+    // ======================================
 
     function stop() {
         finished = true;
@@ -387,27 +556,42 @@ export function initTyping() {
         clearInterval(tickHandle);
 
         input.disabled = true;
+
         submit.disabled = true;
+
         cancel.disabled = true;
     }
 
-    // ==========================================
+    // ======================================
     // CANCEL ATTEMPT
-    // ==========================================
+    // ======================================
 
     async function cancelAttempt() {
         if (busy || finished) return;
 
+        const confirmed = window.confirm('Are you sure you want to cancel this typing assessment?');
+
+        if (!confirmed) return;
+
         busy = true;
 
         cancel.disabled = true;
-        input.disabled = true;
+
         submit.disabled = true;
 
+        input.disabled = true;
+
         try {
-            await request(`/api/attempts/${pathId(id)}`, { method: 'DELETE' });
+            await request(
+                `/api/attempts/${pathId(id)}`,
+
+                {
+                    method: 'DELETE',
+                },
+            );
 
             clean();
+
             stop();
 
             location.assign('/practice');
@@ -418,58 +602,76 @@ export function initTyping() {
 
             cancel.disabled = false;
 
-            input.disabled = recoveryInvalid || now() >= deadline;
+            input.disabled = now() < start || now() >= deadline || typed.length >= target.length;
 
             updateSubmitState();
         }
     }
 
-    // ==========================================
-    // SUBMIT TYPING EVENTS
-    // ==========================================
+    // ======================================
+    // SUBMIT TYPING ATTEMPT
+    // ======================================
 
     async function submitAttempt() {
-        if (recoveryInvalid || busy || finished || now() > deadline + 5000) {
+        const time = now();
+
+        if (busy || finished || time < start || time > deadline + SUBMISSION_GRACE_MS) {
             return;
         }
 
-        if (now() < deadline && !canSubmitEarly()) {
+        const completedPractice = active.mode === 'practice' && typed.length >= target.length;
+
+        if (time < deadline && !completedPractice) {
             return;
         }
 
         busy = true;
 
         input.disabled = true;
+
         submit.disabled = true;
+
         cancel.disabled = true;
 
         clearInterval(tickHandle);
 
         flushEvents();
 
-        message(status, 'Submitting recorded events…');
+        message(
+            status,
+
+            'Submitting recorded events...',
+        );
 
         try {
-            // Only raw events are submitted.
-            // Official scoring happens on the backend.
+            await request(
+                `/api/attempts/${pathId(id)}`,
 
-            await request(`/api/attempts/${pathId(id)}`, {
-                method: 'PUT',
-                body: { events },
-            });
+                {
+                    method: 'PUT',
+
+                    body: {
+                        events,
+                    },
+                },
+            );
 
             clean();
+
             stop();
 
             location.assign(`/results/${pathId(id)}`);
         } catch (e) {
-            // Recover results if storage succeeded
-            // but the response failed.
+            // ==============================
+            // CHECK ALREADY-STORED RESULTS
+            // ==============================
 
             try {
                 const stored = object(
                     await request(`/api/attempts/${pathId(id)}`),
+
                     'attempt',
+
                     'result',
                 );
 
@@ -479,6 +681,7 @@ export function initTyping() {
                     (stored.submitted_at && stored.wpm != null)
                 ) {
                     clean();
+
                     stop();
 
                     location.assign(`/results/${pathId(id)}`);
@@ -487,16 +690,25 @@ export function initTyping() {
                 }
             } catch {}
 
-            report(status, e);
+            // ==============================
+            // SUBMISSION ERROR
+            // ==============================
 
             busy = false;
 
             cancel.disabled = false;
-            input.disabled = now() >= deadline;
+
+            input.disabled = now() < start || now() >= deadline || typed.length >= target.length;
 
             updateSubmitState();
 
-            message(status, `${e.message}. Check stored result before retrying.`, 'error');
+            message(
+                status,
+
+                `${e.message}. Check stored results before retrying.`,
+
+                'error',
+            );
 
             if (now() < deadline) {
                 tickHandle = setInterval(tick, 100);
@@ -504,18 +716,89 @@ export function initTyping() {
         }
     }
 
-    // ==========================================
-    // SERVER-CONTROLLED COUNTDOWN TIMER
-    // ==========================================
-
-    let lastDisplayedSecond = -1;
+    // ======================================
+    // PREPARATION COUNTDOWN AND EXAM TIMER
+    // ======================================
 
     function tick() {
         const time = now();
 
-        const left = Math.max(0, Math.ceil((deadline - time) / 1000));
+        if (busy || finished) return;
 
-        // Update only when displayed seconds change.
+        // ==================================
+        // PHASE 1: GET READY COUNTDOWN
+        // ==================================
+
+        if (time < start) {
+            const remaining = Math.ceil((start - time) / 1000);
+
+            input.disabled = true;
+
+            submit.disabled = true;
+
+            if (timerLabel) {
+                timerLabel.textContent = 'STARTS IN';
+            }
+
+            if (remaining !== lastDisplayedSecond) {
+                timerBox.textContent = String(remaining).padStart(2, '0');
+
+                timerBox.style.color = 'var(--accent, #ff4655)';
+
+                message(
+                    status,
+
+                    `GET READY — ${remaining}`,
+                );
+
+                lastDisplayedSecond = remaining;
+            }
+
+            return;
+        }
+
+        // ==================================
+        // PHASE 2: GO! START THE EXAM
+        // ==================================
+
+        if (!countdownFinished && time < deadline) {
+            countdownFinished = true;
+
+            lastDisplayedSecond = -1;
+
+            input.disabled = typed.length >= target.length;
+
+            timerBox.style.color = '';
+
+            if (timerLabel) {
+                timerLabel.textContent = 'TIME LEFT';
+            }
+
+            message(
+                status,
+
+                'GO! Start typing.',
+            );
+
+            if (!input.disabled) {
+                input.focus({
+                    preventScroll: true,
+                });
+            }
+
+            updateSubmitState();
+        }
+
+        // ==================================
+        // PHASE 3: ACTUAL EXAM TIMER
+        // ==================================
+
+        const left = Math.max(
+            0,
+
+            Math.ceil((deadline - time) / 1000),
+        );
+
         if (left !== lastDisplayedSecond) {
             const minutes = String(Math.floor(left / 60)).padStart(2, '0');
 
@@ -524,124 +807,233 @@ export function initTyping() {
             timerBox.textContent = `${minutes}:${seconds}`;
 
             lastDisplayedSecond = left;
+
+            // ==============================
+            // LAST 10 SECONDS WARNING
+            // ==============================
+
+            if (left <= 10) {
+                timerBox.style.color = 'var(--accent, #ff4655)';
+            } else {
+                timerBox.style.color = '';
+            }
         }
 
-        // Automatic submission at server deadline.
-        if (time >= deadline && !busy && !finished) {
+        // ==================================
+        // PHASE 4: AUTOMATIC SUBMISSION
+        // ==================================
+
+        if (time >= deadline) {
             input.disabled = true;
 
-            if (time <= deadline + 5000) {
+            if (timerLabel) {
+                timerLabel.textContent = 'TIME LEFT';
+            }
+
+            timerBox.textContent = '00:00';
+
+            if (time <= deadline + SUBMISSION_GRACE_MS) {
                 void submitAttempt();
             } else {
                 clearInterval(tickHandle);
 
                 submit.disabled = true;
 
+                cancel.disabled = false;
+
                 message(
                     status,
-                    'Deadline grace period expired. Check stored results or cancel.',
+
+                    'Submission deadline expired. Check stored results or cancel.',
+
                     'error',
                 );
             }
         }
     }
 
-    // ==========================================
-    // CAPTURE KEYSTROKE EVENTS
-    // ==========================================
+    // ======================================
+    // CAPTURE KEYBOARD EVENTS
+    // ======================================
 
     function capture(type, char) {
         const time = now();
 
-        if (recoveryInvalid || busy || finished || time >= deadline || time < start || events.length >= maxEvents) {
+        // ==================================
+        // PREVENT INVALID INPUT
+        // ==================================
+
+        if (
+            busy ||
+            finished ||
+            !countdownFinished ||
+            time < start ||
+            time >= deadline ||
+            events.length >= MAX_EVENTS
+        ) {
             return;
         }
 
-        // Full targets still allow backspace and correction, never overflow.
-        if (type === 'char' && typed.length >= target.length) return;
-        // ==========================================
-        // PRESERVE AUTHORIZED CORRECTIONS
-        // ==========================================
+        // ==================================
+        // DISABLE BACKSPACE
+        // ==================================
 
-        // Accept only supported event types.
+        if (type === 'backspace' && !ALLOW_BACKSPACE) {
+            return;
+        }
+
+        // ==================================
+        // VALIDATE CHARACTER
+        // ==================================
+
         if (type !== 'char' && type !== 'backspace') {
             return;
         }
 
-        // Validate printable ASCII characters.
         if (type === 'char' && (typeof char !== 'string' || !/^[\x20-\x7E]$/.test(char))) {
             return;
         }
 
-        const t = Math.min(deadline - start, Math.max(lastTime, 0, time - start));
+        // ==================================
+        // PREVENT TYPING BEYOND THE TARGET
+        // ==================================
+
+        if (type === 'char' && typed.length >= target.length) {
+            return;
+        }
+
+        // ==================================
+        // INTEGER EVENT TIMESTAMP
+        // ==================================
+
+        const elapsedMs = Math.floor(time - start);
+
+        const t = Math.min(
+            durationMs,
+
+            Math.max(lastTime, 0, elapsedMs),
+        );
+
+        // ==================================
+        // CREATE EVENT OBJECT
+        // ==================================
 
         const e = {
             seq: events.length + 1,
+
             t_ms: t,
+
             type,
+
             ...(type === 'char' ? { char } : {}),
         };
 
-        // Track payload size incrementally.
+        // ==================================
+        // PAYLOAD LIMIT
+        // ==================================
+
         const addedBytes = encoder.encode(JSON.stringify(e)).length + (events.length ? 1 : 0);
 
         if (payloadBytes + addedBytes > MAX_BYTES) {
-            message(status, 'Event payload limit reached. Wait for submission.', 'error');
+            message(
+                status,
+
+                'Event payload limit reached. Wait for submission.',
+
+                'error',
+            );
 
             return;
         }
 
+        // ==================================
+        // STORE KEYSTROKE
+        // ==================================
+
         events.push(e);
 
         payloadBytes += addedBytes;
+
         lastTime = t;
 
-        typed = type === 'backspace' ? typed.slice(0, -1) : typed + char;
+        if (type === 'backspace') {
+            typed = typed.slice(0, -1);
+        } else {
+            typed += char;
+        }
 
         scheduleSave();
+
         update();
+
+        // ==================================
+        // TARGET COMPLETED
+        // ==================================
+
+        if (typed.length >= target.length) {
+            input.disabled = true;
+
+            if (active.mode === 'practice') {
+                message(
+                    status,
+
+                    'Passage completed! Click Submit to view your results.',
+                );
+            } else {
+                message(
+                    status,
+
+                    'Benchmark completed. Wait for the timer to finish.',
+                );
+            }
+
+            updateSubmitState();
+        }
     }
 
-    // ==========================================
+    // ======================================
     // PHYSICAL KEYBOARD INPUT
-    // ==========================================
+    // ======================================
 
     input.addEventListener('keydown', (e) => {
-        // Preserve keyboard accessibility.
         if (e.key === 'Tab' || e.key === 'Escape') {
             return;
         }
 
         e.preventDefault();
 
-        // Prevent shortcuts and arbitrary edits.
         if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) {
             return;
         }
 
-        // Manual corrections remain part of the authoritative event stream.
         if (e.key === 'Backspace') {
-            capture('backspace');
+            if (ALLOW_BACKSPACE) {
+                capture('backspace');
+            }
+
             return;
         }
 
-        // Accept valid typing characters only.
         if (/^[\x20-\x7E]$/.test(e.key)) {
             capture('char', e.key);
         }
     });
 
-    // ==========================================
-    // PREVENT PASTE, DROP AND CUT
-    // ==========================================
+    // ======================================
+    // PREVENT COPY-PASTE INPUT
+    // ======================================
 
     for (const name of ['paste', 'drop', 'cut']) {
-        input.addEventListener(name, (e) => e.preventDefault());
+        input.addEventListener(
+            name,
+
+            (e) => e.preventDefault(),
+        );
     }
 
-    // ==========================================
+    // ======================================
     // MOBILE KEYBOARD INPUT
-    // ==========================================
+    // ======================================
 
     input.addEventListener('beforeinput', (e) => {
         e.preventDefault();
@@ -649,7 +1041,10 @@ export function initTyping() {
         if (e.isComposing) return;
 
         if (e.inputType === 'deleteContentBackward') {
-            capture('backspace');
+            if (ALLOW_BACKSPACE) {
+                capture('backspace');
+            }
+
             return;
         }
 
@@ -658,55 +1053,67 @@ export function initTyping() {
         }
     });
 
-    // Restore input if a browser changes it directly.
+    // ======================================
+    // PREVENT CURSOR MANIPULATION
+    // ======================================
+
     input.addEventListener('input', update);
 
-    // Keep the cursor at the end.
     input.addEventListener('click', () => {
-        input.setSelectionRange(typed.length, typed.length);
+        input.setSelectionRange(
+            typed.length,
+
+            typed.length,
+        );
     });
 
-    // ==========================================
-    // START TYPING SESSION
-    // ==========================================
+    // ======================================
+    // DISPLAY SESSION INFORMATION
+    // ======================================
 
     $('#test-difficulty').textContent = active.difficulty ?? '—';
 
-    // Disable browser spelling correction.
-    input.setAttribute('autocomplete', 'off');
-    input.setAttribute('autocorrect', 'off');
-    input.setAttribute('autocapitalize', 'off');
+    // ======================================
+    // BUTTON EVENTS
+    // ======================================
 
-    input.spellcheck = false;
+    submit.addEventListener(
+        'click',
 
-    submit.addEventListener('click', submitAttempt);
+        submitAttempt,
+    );
 
-    cancel.addEventListener('click', cancelAttempt);
+    cancel.addEventListener(
+        'click',
 
-    if(recoveryInvalid){
-        input.disabled=true;
-        submit.disabled=true;
-        cancel.disabled=false;
-        message(status,'Saved events are invalid. Cancel this attempt and start again.','error');
-        return;
-    }
+        cancelAttempt,
+    );
 
-    input.disabled = now() >= deadline;
+    // ======================================
+    // INITIAL PREPARATION STATE
+    // ======================================
+
+    input.disabled = true;
+
+    submit.disabled = true;
 
     cancel.disabled = false;
 
+    if (timerLabel) {
+        timerLabel.textContent = 'STARTS IN';
+    }
+
     message(
         status,
-        'Type the target in order. Backspace corrections are recorded; paste and automatic corrections are disabled. The server deadline controls submission.',
+
+        'Get ready. Your typing assessment is about to begin.',
     );
 
     update();
 
-    if (!input.disabled) {
-        input.focus({
-            preventScroll: true,
-        });
-    }
+    // ======================================
+    // START COUNTDOWN
+    // ======================================
 
     tickHandle = setInterval(tick, 100);
 
