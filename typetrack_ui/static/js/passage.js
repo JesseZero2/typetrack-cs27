@@ -1,4 +1,5 @@
 // Developer: Codex; activity: bounded passage rendering with stable character anchors.
+// Developer: Codex; activity: follow the active line within the container viewport.
 export function createPassageView(container, target) {
     const chunks = [];
     const visible = new Map();
@@ -18,20 +19,37 @@ export function createPassageView(container, target) {
         start = end;
     }
     container.style.overscrollBehavior = 'contain';
+    container.style.scrollBehavior = 'auto';
 
     function keepVisible() {
         const index = Math.min(cursor, target.length - 1);
         const chunk = [...visible.values()].find(item => index >= item.start && index < item.end);
         const current = chunk?.spans[index - chunk.start];
         if (!current) return;
+        if (!container.clientHeight) return;
         const box = container.getBoundingClientRect();
         const rect = current.getBoundingClientRect();
-        const padding = 16;
-        if (rect.bottom > box.bottom - padding) {
-            container.scrollTop += rect.bottom - box.bottom + padding;
-        } else if (rect.top < box.top + padding) {
-            container.scrollTop += rect.top - box.top - padding;
+        const style = getComputedStyle(container);
+        const paddingTop = parseFloat(style.paddingTop) || 0;
+        const paddingBottom = parseFloat(style.paddingBottom) || 0;
+        const lineHeight = parseFloat(style.lineHeight) || rect.height;
+        const scrollTop = container.scrollTop;
+        const viewportTop = box.top + container.clientTop;
+        const currentTop = rect.top - viewportTop + scrollTop;
+        const currentBottom = rect.bottom - viewportTop + scrollTop;
+        // Reserve one upcoming line when the viewport is large enough.
+        const lookAhead = Math.min(lineHeight, Math.max(0,
+            container.clientHeight - paddingTop - paddingBottom - rect.height));
+        let nextScrollTop = scrollTop;
+        if (currentBottom + lookAhead > scrollTop + container.clientHeight - paddingBottom) {
+            nextScrollTop = currentBottom + lookAhead - container.clientHeight + paddingBottom;
+        } else if (currentTop < scrollTop + paddingTop) {
+            nextScrollTop = currentTop - paddingTop;
         }
+        // Immediate container-only movement; never queue smooth animations or
+        // move focus/the page. Clamp at passage boundaries where no line remains.
+        const maximum = Math.max(0, container.scrollHeight - container.clientHeight);
+        container.scrollTop = Math.max(0, Math.min(maximum, nextScrollTop));
     }
 
     function update(typed) {
