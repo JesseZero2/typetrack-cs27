@@ -3,6 +3,7 @@ import re
 import requests
 
 # Developer: Codex; activity: live Dictionary timeout and sanitized diagnostics.
+# Developer: Codex; activity: exact-word Datamuse fallback for upstream outages.
 
 # Batch 5 - Codex, for Jesse: bounded recursion over the provider's real schema.
 
@@ -38,12 +39,13 @@ MAX_DEFINITION_LENGTH = 1000
 
 # Allow external DNS/TLS and response latency without retries or unbounded waits.
 REQUEST_TIMEOUT = (5, 10)
+DATAMUSE_URL = "https://api.datamuse.com/words"
 
 
 class DictionaryServiceError(ApiError):
     """Represents a controlled dictionary provider failure."""
 
-    def __init__(self, allow_stale=False):
+    def __init__(self, allow_stale=False, allow_fallback=False):
 
         super().__init__(
             "Dictionary service is temporarily unavailable.",
@@ -52,6 +54,7 @@ class DictionaryServiceError(ApiError):
         )
 
         self.allow_stale = allow_stale
+        self.allow_fallback = allow_fallback
 
 
 def normalize_word(word):
@@ -260,7 +263,7 @@ def normalize_provider_payload(word, raw):
     }
 
 
-def fetch_provider(word):
+def fetch_primary_provider(word):
     """Fetch a validated word from the fixed external API."""
 
     started_at = monotonic()
@@ -305,7 +308,8 @@ def fetch_provider(word):
         )
         log_failure(reason, error=error)
         raise DictionaryServiceError(
-            allow_stale=True
+            allow_stale=True,
+            allow_fallback=isinstance(error, (requests.Timeout, requests.ConnectionError))
         ) from error
 
     status = response.status_code
@@ -317,7 +321,7 @@ def fetch_provider(word):
 
         log_failure("rate_limited" if status == 429 else "upstream_server_error", status)
         raise DictionaryServiceError(
-            allow_stale=True
+            allow_stale=True, allow_fallback=True
         )
 
     try:
@@ -326,11 +330,11 @@ def fetch_provider(word):
     except requests.RequestException as error:
 
         log_failure("http_403" if status == 403 else "http_error", status, error)
-        raise DictionaryServiceError() from error
+        raise DictionaryServiceError(allow_fallback=status in (401, 403)) from error
 
     if status != 200:
         log_failure("http_403" if status == 403 else "unexpected_status", status)
-        raise DictionaryServiceError()
+        raise DictionaryServiceError(allow_fallback=status in (401, 403))
 
     try:
         raw = response.json()
@@ -345,6 +349,72 @@ def fetch_provider(word):
     except DictionaryServiceError as error:
         log_failure("normalization_failure", status, error)
         raise
+
+
+def normalize_datamuse_payload(word, raw):
+    """Adapt exact matches only; Datamuse defs contain POS + tab + definition."""
+    if not isinstance(raw, list) or not raw:
+        raise DictionaryServiceError()
+    meanings = []
+    parts = {"n": "noun", "v": "verb", "adj": "adjective",
+             "adv": "adverb", "u": "other"}
+    for entry in raw:
+        if not isinstance(entry, dict) or entry.get("word") != word:
+            continue
+        # Do not silently present another headword's definitions as this word.
+        if entry.get("defHeadword", word) != word:
+            continue
+        definitions = entry.get("defs")
+        if not isinstance(definitions, list):
+            continue
+        for value in definitions:
+            if not isinstance(value, str):
+                continue
+            code, separator, definition = value.partition("\t")
+            if separator and code in parts and definition.strip():
+                meanings.append({"partOfSpeech": parts[code],
+                                 "definitions": [{"definition": definition}]})
+    # Reuse the bounded recursive normalizer and its limits/deduplication.
+    payload = normalize_provider_payload(word, [{"word": word, "meanings": meanings}])
+    payload["source"] = (
+        "Datamuse API (https://www.datamuse.com/api/) | "
+        "Definition sources: Wiktionary and WordNet | "
+        f"https://en.wiktionary.org/wiki/{word} | https://wordnet.princeton.edu/"
+    )
+    return payload
+
+
+def fetch_datamuse(word):
+    """Make one bounded request to the separate, documented fallback provider."""
+    started_at = monotonic()
+    params = {"sp": word, "md": "d", "max": 1}
+    try:
+        response = requests.get(DATAMUSE_URL, params=params,
+                                timeout=REQUEST_TIMEOUT, allow_redirects=False)
+        if response.status_code != 200:
+            raise DictionaryServiceError()
+        return normalize_datamuse_payload(word, response.json())
+    except (requests.RequestException, ValueError, DictionaryServiceError) as error:
+        # Never log request URLs/params, words or bodies.
+        current_app.logger.warning(
+            "Dictionary fallback failure provider=datamuse elapsed_ms=%d exception=%s",
+            int((monotonic() - started_at) * 1000), type(error).__name__
+        )
+        raise DictionaryServiceError() from error
+
+
+def fetch_provider(word):
+    """Keep the primary authoritative; use Datamuse only for access/outage errors."""
+    try:
+        return fetch_primary_provider(word)
+    except DictionaryServiceError as primary_error:
+        if not primary_error.allow_fallback:
+            raise
+        try:
+            return fetch_datamuse(word)
+        except DictionaryServiceError:
+            # Preserve the primary failure's existing stale-cache policy.
+            raise primary_error from None
 
 
 def save_cache(word, status, payload, now):

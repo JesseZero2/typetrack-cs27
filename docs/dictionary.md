@@ -9,6 +9,7 @@
 - Responsibility: Member 2
 - Branch: feature/typing-pipeline
 - Date: December 8, 2026
+- Hotfix: Codex, December 12, 2026; exact-word Datamuse outage fallback.
 
 ## 1. Overview
 
@@ -32,9 +33,42 @@ Provider endpoint:
 
 HTTP client: Python requests 2.34.2
 
-Connection timeout: 2 seconds
+Connection timeout: 5 seconds per provider
 
-Read timeout: 3 seconds
+Read timeout: 10 seconds per provider
+
+Primary provider remains Free Dictionary API. For upstream HTTP 401/403,
+429, 5xx, connection failures or timeouts only, a single request is made to
+the [Datamuse API](https://www.datamuse.com/api/):
+
+    https://api.datamuse.com/words?sp={word}&md=d&max=1
+
+No retries, proxies, access-control workarounds or redirects are used.
+Primary 404, malformed JSON, invalid schemas and configuration errors do not
+trigger fallback. A fallback failure retains the original controlled 503 and
+stale-cache policy; no fallback failure is negative-cached.
+
+Terms checked December 12, 2026: Datamuse permits up to 100,000 requests/day
+without a key until February 1, 2027, may rate-limit excess traffic, and asks
+public apps to acknowledge it in documentation. For customer-facing use or
+higher traffic, its usage page asks the operator to contact Datamuse with an
+application description and traffic estimate. This documentation acknowledges
+Datamuse; no provider contact or approval is claimed. Operators must keep total
+traffic across workers/instances within the provider allowance; local account/IP
+limits are not a global provider quota.
+
+From February 1, 2027 Datamuse states keys will be required (100,000 requests/day
+per key). This hotfix uses the currently documented keyless endpoint. Obtain a
+key and confirm the provider's authentication format before that date; key
+integration is pending rather than guessing an undocumented parameter.
+
+Live local verification returned HTTP 200 for `cat`, with a JSON list containing
+`word` and `defs` strings formatted as `part-of-speech<TAB>definition`.
+Only exact `word` matches are accepted. Entries referencing a different
+`defHeadword`, unrelated suggestions, missing definitions and malformed records
+are rejected. Definitions are adapted to the existing bounded recursive
+normalizer, preserving order, deduplication, three-definition and length limits.
+Phonetic is null when unavailable. No definitions are generated or invented.
 
 ## 3. Architecture
 
@@ -46,7 +80,9 @@ flowchart TD
     C -->|No| E[Free Dictionary API]
     E -->|200| F[Normalize and cache result]
     E -->|404| G[Cache not-found response]
-    E -->|Temporary failure| H{Stale successful cache?}
+    E -->|Access failure or outage| M[Datamuse exact-word lookup]
+    M -->|Valid exact definition| F
+    M -->|Failure| H{Original failure permits stale cache?}
     H -->|Yes| I[Return stale result]
     H -->|No| J[Return HTTP 503]
     F --> K[Return definitions]
@@ -170,6 +206,13 @@ Dictionary content is supplied through the Free Dictionary
 API. Available source URLs and license information are
 preserved in the normalized response.
 
+On successful fallback, `source` identifies Datamuse API and its documented
+definition sources, Wiktionary and WordNet, with source links. Datamuse does not
+return a per-definition license in the inspected response; no specific license
+or individual source is inferred. The existing frontend renders the actual
+returned attribution as text, including on cache hits. The cache stores it with
+the definition; no schema or UI design change is needed.
+
 The frontend must display the returned source attribution.
 
 The inspected provider response for "hello" identified
@@ -203,6 +246,15 @@ Automated provider requests are mocked to ensure
 repeatable tests without requiring internet access.
 
 Live provider verification is performed separately.
+
+Hotfix verification uses only dictionary and recursion tests:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest tests.test_external_api tests.test_batch5_dictionary -v
+```
+
+Actual Render connectivity remains pending until tested after deployment.
+Local HTTP 200 verification and mocked tests do not establish Render access.
 
 ## 11. Screenshot Evidence
 
