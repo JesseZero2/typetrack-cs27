@@ -1,7 +1,10 @@
+
 # TypeTrack - CS-27
 # Developer: John Nicole Adolfo
 # Member 2 - Typing Attempt Service
 # Date: December 8, 2026
+
+import re
 
 from datetime import datetime, timedelta, timezone
 
@@ -14,19 +17,43 @@ from services.authorization import (
 )
 
 
+# ==========================================
+# CONFIGURATION
+# ==========================================
+
 DIFFICULTIES = {
     "beginner",
     "intermediate",
     "advanced"
 }
 
+SENTENCE_LIMITS = {
+    "beginner": 3,
+    "intermediate": 5,
+    "advanced": 8
+}
+
+RANKED_TARGET_LIMIT = 8000
+
+
+# ==========================================
+# RECORD ID VALIDATION
+# ==========================================
 
 def validate_id(value):
+
     if type(value) is not int or not 1 <= value <= 2147483647:
-        raise ApiError("Invalid record ID.", "invalid_id")
+        raise ApiError(
+            "Invalid record ID.",
+            "invalid_id"
+        )
 
     return value
 
+
+# ==========================================
+# UTC TIMESTAMP CONVERSION
+# ==========================================
 
 def utc_string(value):
     """Convert a database timestamp to UTC ISO format."""
@@ -37,13 +64,60 @@ def utc_string(value):
     return value.astimezone(timezone.utc).isoformat()
 
 
-def build_target(content):
-    """Repeat the original passage up to 8000 characters."""
+# ==========================================
+# PRACTICE TARGET - NO REPETITION
+# ==========================================
 
-    repetitions = 8000 // (len(content) + 1) + 1
+def build_practice_target(content, difficulty):
+    """Select original sentences without repeating them."""
 
-    return " ".join([content] * repetitions)[:8000]
+    if not isinstance(content, str) or not content.strip():
+        raise ApiError(
+            "Typing passage is empty or invalid.",
+            "invalid_passage"
+        )
 
+    sentence_limit = SENTENCE_LIMITS[difficulty]
+
+    sentences = re.split(
+        r"(?<=[.!?])\s+",
+        content.strip()
+    )
+
+    sentences = [
+        sentence.strip()
+        for sentence in sentences
+        if sentence.strip()
+    ]
+
+    selected_sentences = sentences[:sentence_limit]
+
+    target = " ".join(selected_sentences)
+
+    return target
+
+
+# ==========================================
+# RANKED TARGET - STANDARDIZED BENCHMARK
+# ==========================================
+
+def build_target(content, limit=RANKED_TARGET_LIMIT):
+    """Build the standardized ranked typing target."""
+
+    if not isinstance(content, str) or not content.strip():
+        raise ApiError(
+            "Typing passage is empty or invalid.",
+            "invalid_passage"
+        )
+
+    repetitions = limit // (len(content) + 1) + 1
+
+    return " ".join([content] * repetitions)[:limit]
+
+
+# ==========================================
+# START TYPING ATTEMPT
+# ==========================================
 
 def start_attempt(user, data):
     """Start a validated typing assessment."""
@@ -51,10 +125,15 @@ def start_attempt(user, data):
     require_role(user, "student")
 
     required = {
-        "mode", "duration_seconds", "difficulty"
+        "mode",
+        "duration_seconds",
+        "difficulty"
     }
 
-    allowed = required | {"text_id", "class_id"}
+    allowed = required | {
+        "text_id",
+        "class_id"
+    }
 
     if (
         not isinstance(data, dict)
@@ -67,17 +146,37 @@ def start_attempt(user, data):
         )
 
     mode = data["mode"]
+
     duration = data["duration_seconds"]
+
     difficulty = data["difficulty"]
 
+
+    # ======================================
+    # VALIDATE MODE
+    # ======================================
+
     if mode not in ("practice", "ranked"):
-        raise ApiError("Invalid mode.", "invalid_mode")
+        raise ApiError(
+            "Invalid mode.",
+            "invalid_mode"
+        )
+
+
+    # ======================================
+    # VALIDATE DURATION
+    # ======================================
 
     if type(duration) is not int or duration not in (30, 60, 120):
         raise ApiError(
             "Invalid duration.",
             "invalid_duration"
         )
+
+
+    # ======================================
+    # VALIDATE DIFFICULTY
+    # ======================================
 
     if (
         not isinstance(difficulty, str)
@@ -88,15 +187,32 @@ def start_attempt(user, data):
             "invalid_difficulty"
         )
 
+
+    # ======================================
+    # VALIDATE CLASS AND PASSAGE IDS
+    # ======================================
+
     class_id = data.get("class_id")
+
     text_id = data.get("text_id")
 
     if class_id is not None:
+
         validate_id(class_id)
-        require_class_access(user, class_id)
+
+        require_class_access(
+            user,
+            class_id
+        )
 
     if text_id is not None:
+
         validate_id(text_id)
+
+
+    # ======================================
+    # RANKED MODE
+    # ======================================
 
     if mode == "ranked":
 
@@ -127,6 +243,11 @@ def start_attempt(user, data):
                 "invalid_benchmark"
             )
 
+
+    # ======================================
+    # PRACTICE MODE
+    # ======================================
+
     else:
 
         if text_id is None:
@@ -135,7 +256,10 @@ def start_attempt(user, data):
                 "text_required"
             )
 
-        passage = db.session.get(PracticeText, text_id)
+        passage = db.session.get(
+            PracticeText,
+            text_id
+        )
 
         if passage is None or not passage.is_active:
             raise ApiError(
@@ -150,40 +274,122 @@ def start_attempt(user, data):
                 "invalid_difficulty"
             )
 
-    target = build_target(passage.content)
+
+    # ======================================
+    # GENERATE TYPING TARGET
+    # ======================================
+
+    if mode == "ranked":
+
+        # Preserve the existing ranked benchmark.
+
+        target = build_target(
+            passage.content,
+            limit=RANKED_TARGET_LIMIT
+        )
+
+    else:
+
+        # Use original sentences only.
+        # Do not repeat or pad the passage.
+
+        target = build_practice_target(
+            passage.content,
+            difficulty
+        )
+
+
+    # ======================================
+    # SERVER-CONTROLLED TIMING
+    # ======================================
 
     now = datetime.now(timezone.utc)
 
-    attempt = TypingAttempt(
-        student_id=user.id,
-        class_id=class_id,
-        text_id=passage.id,
-        mode=mode,
-        status="started",
-        target_text_snapshot=target,
-        difficulty_snapshot=difficulty,
-        benchmark_key_snapshot=(
-            passage.benchmark_key if mode == "ranked" else None
-        ),
-        benchmark_revision_snapshot=(
-            passage.benchmark_revision if mode == "ranked" else None
-        ),
-        scoring_version="v1",
-        duration_seconds=duration,
-        started_at=now,
-        deadline_at=now + timedelta(seconds=duration),
-        rank_eligible=False
+    deadline = now + timedelta(
+        seconds=duration
     )
 
+
+    # ======================================
+    # CREATE TYPING ATTEMPT
+    # ======================================
+
+    attempt = TypingAttempt(
+
+        student_id=user.id,
+
+        class_id=class_id,
+
+        text_id=passage.id,
+
+        mode=mode,
+
+        status="started",
+
+        target_text_snapshot=target,
+
+        difficulty_snapshot=difficulty,
+
+        benchmark_key_snapshot=(
+            passage.benchmark_key
+            if mode == "ranked"
+            else None
+        ),
+
+        benchmark_revision_snapshot=(
+            passage.benchmark_revision
+            if mode == "ranked"
+            else None
+        ),
+
+        scoring_version="v1",
+
+        duration_seconds=duration,
+
+        started_at=now,
+
+        deadline_at=deadline,
+
+        rank_eligible=False
+
+    )
+
+
+    # ======================================
+    # SAVE ATTEMPT TO DATABASE
+    # ======================================
+
     db.session.add(attempt)
+
     db.session.commit()
 
+
+    # ======================================
+    # RETURN API RESPONSE
+    # ======================================
+
     return {
+
         "id": attempt.id,
+
         "target_text": attempt.target_text_snapshot,
-        "started_at": utc_string(attempt.started_at),
-        "deadline_at": utc_string(attempt.deadline_at),
+
+        "started_at": utc_string(
+            attempt.started_at
+        ),
+
+        "deadline_at": utc_string(
+            attempt.deadline_at
+        ),
+
         "duration_seconds": attempt.duration_seconds,
+
         "mode": attempt.mode,
-        "difficulty": attempt.difficulty_snapshot
+
+        "difficulty": attempt.difficulty_snapshot,
+
+        "server_now": utc_string(
+            datetime.now(timezone.utc)
+        )
+
     }
