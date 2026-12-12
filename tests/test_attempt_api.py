@@ -298,7 +298,7 @@ class TestAttemptAPI(unittest.TestCase):
 
         self.assertEqual(result["mode"], "practice")
         self.assertEqual(result["duration_seconds"], 30)
-        self.assertEqual(len(result["target_text"]), 8000)
+        self.assertEqual(result["target_text"], "Practice typing every single day.")
 
         with self.app.app_context():
             attempt = db.session.get(

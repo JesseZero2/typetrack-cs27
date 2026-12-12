@@ -35,7 +35,7 @@ class TestMergedTyping(unittest.TestCase):
         self.js.eval("sessionStorage.setItem('tt.active.7',JSON.stringify({id:7,target_text:'abc',mode:"
                      + json.dumps(mode) + ",difficulty:'beginner',started_at:new Date(clock+"
                      + str(offset) + ").toISOString(),deadline_at:new Date(clock+"
-                     + str(offset + 60000) + ").toISOString()}));")
+                     + str(offset + 60000) + ").toISOString(),serverClockMs:clock,clientClockMs:clock}));")
         self.js.load('typing.js')
 
     def test_confirmation_cancel_creates_no_attempt_and_accept_starts_once(self):
@@ -45,7 +45,7 @@ class TestMergedTyping(unittest.TestCase):
         let accept=false,posts=0,promptText='',destination='';window.confirm=text=>{promptText=text;return accept};location.assign=url=>destination=url;
         fetchImpl=async(url,options)=>{
           if(url==='/api/auth/csrf')return response({csrf_token:'fixture'});
-          if(options.method==='POST'){posts++;return response({id:7,target_text:'abc',mode:'practice',started_at:'2026-12-12T00:00:00Z',deadline_at:'2026-12-12T00:00:30Z'},201);}
+          if(options.method==='POST'){posts++;return response({id:7,target_text:'abc',mode:'practice',started_at:'2026-12-12T00:00:00Z',deadline_at:'2026-12-12T00:00:30Z',server_now:'2026-12-12T00:00:00Z'},201);}
           return response({items:[],total:0,page:1,per_page:100});
         };
         """)
@@ -56,14 +56,14 @@ class TestMergedTyping(unittest.TestCase):
         self.assertIn('server creates your attempt', result['promptText'])
         self.assertEqual(result['destination'], '/typing-test/7')
 
-    def test_ranked_corrections_remain_recorded_without_early_submission(self):
+    def test_ranked_backspace_restriction_and_no_early_submission(self):
         self.setup_arena('ranked')
         result = self.js.run("""__mods['typing.js'].initTyping();for(const key of ['a','x','Backspace','b','c','z'])await get('#typing-input').emit('keydown',{key});
         await window.emit('pagehide');return JSON.stringify({events:JSON.parse(sessionStorage.getItem('tt.active.7.events')),value:get('#typing-input').value,disabled:get('#submit-attempt').disabled});""")
-        self.assertEqual(result['value'], 'abc')
+        self.assertEqual(result['value'], 'axb')
         self.assertTrue(result['disabled'])
-        self.assertEqual([e['seq'] for e in result['events']], [1, 2, 3, 4, 5])
-        self.assertEqual(result['events'][2]['type'], 'backspace')
+        self.assertEqual([e['seq'] for e in result['events']], [1, 2, 3])
+        self.assertTrue(all(e['type'] == 'char' for e in result['events']))
         self.assertFalse(any(e.get('char') == 'z' for e in result['events']))
 
     def test_paste_mobile_shortcuts_and_automatic_correction(self):
@@ -74,8 +74,8 @@ class TestMergedTyping(unittest.TestCase):
         for(const e of [{inputType:'insertFromPaste',data:'abc'},{inputType:'insertReplacementText',data:'abc'},{inputType:'insertText',data:'ab'},{inputType:'insertText',data:'a'},{inputType:'deleteContentBackward'},{inputType:'insertText',data:'b'}])await input.emit('beforeinput',e);
         await window.emit('pagehide');return JSON.stringify({blocked,value:input.value,events:JSON.parse(sessionStorage.getItem('tt.active.7.events')),autocomplete:input.autocomplete,autocorrect:input.autocorrect,spellcheck:input.spellcheck});""")
         self.assertEqual(result['blocked'], 3)
-        self.assertEqual(result['value'], 'b')
-        self.assertEqual([e['type'] for e in result['events']], ['char', 'backspace', 'char'])
+        self.assertEqual(result['value'], 'ab')
+        self.assertEqual([e['type'] for e in result['events']], ['char', 'char'])
         self.assertEqual((result['autocomplete'], result['autocorrect'], result['spellcheck']), ('off', 'off', False))
 
     def test_deadline_auto_submission_is_once_and_contains_only_events(self):

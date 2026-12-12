@@ -1,7 +1,7 @@
 // TypeTrack CS-27 - Codex, for Jesse. DOM double only; assertions live in Python.
 // No browser, filesystem, network, Node.js imports or test runner here.
 class Element {
- constructor(tag='div'){this.tagName=tag;this.children=[];this.listeners={};this.dataset={};this._value='';this._text='';this.disabled=false;const classes=new Set();this.classList={add:(...xs)=>xs.forEach(x=>classes.add(x)),remove:(...xs)=>xs.forEach(x=>classes.delete(x)),contains:x=>classes.has(x),toggle:x=>{if(classes.has(x)){classes.delete(x);return false;}classes.add(x);return true;}};}
+ constructor(tag='div'){this.tagName=tag;this.children=[];this.listeners={};this.dataset={};this.style={};this.scrollTop=0;this.scrollHeight=100;this._value='';this._text='';this.disabled=false;const classes=new Set();this.classList={add:(...xs)=>xs.forEach(x=>classes.add(x)),remove:(...xs)=>xs.forEach(x=>classes.delete(x)),contains:x=>classes.has(x),toggle:x=>{if(classes.has(x)){classes.delete(x);return false;}classes.add(x);return true;}};}
  set textContent(v){this._text=String(v);this.children=[];}get textContent(){return this._text+this.children.map(c=>c.textContent).join('');}
  set value(v){this._value=String(v);}get value(){return this._value;}get options(){return this.children;}
  append(...xs){for(let x of xs){if(typeof x==='string'){const t=new Element();t.textContent=x;x=t;}x.parentNode=this;this.children.push(x);}}
@@ -31,3 +31,5 @@ const Node=Element,location={search:'',assign(){},replace(){}},console={log(){},
 let fetchImpl=async()=>{throw new Error('Unexpected fetch');};const fetch=(...args)=>fetchImpl(...args);
 const response=(data,status=200,type='application/json')=>({ok:status>=200&&status<300,status,headers:{get:()=>type},json:async()=>data});
 const __mods={};
+// Simulated clock for Python frontend tests; real browsers provide Performance.
+const performance={get timeOrigin(){return Date.now();},now:()=>0};

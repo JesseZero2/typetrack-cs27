@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Developer: Codex; activity: local-only real browser passage layout verification.
+     Run python -m tests.browser_ranked_passage; no database/API is used. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranked passage browser verification</title>
+<link rel="stylesheet" href="/typetrack_ui/static/css/style.css">
+<body style="padding:20px; min-height:0">
+<h1>Ranked passage browser verification</h1>
+<p>Local renderer fixture only. No database or production API calls.</p>
+<pre id="checks" role="status">Running...</pre>
+<div id="frame" style="max-width:100%"><div id="target" class="target"></div></div>
+<label>Focus check <input id="focus-check"></label>
+<script type="module">
+import {createPassageView} from '/typetrack_ui/static/js/passage.js';
+const output=document.querySelector('#checks'),box=document.querySelector('#target');
+const input=document.querySelector('#focus-check'),frame=document.querySelector('#frame');
+const text=Array.from({length:30},(_,i)=>`Section ${i+1}: Keep each character in order, and follow the next sentence carefully. `).join('');
+const results=[];
+try {
+  for(const width of [960,390,320]) {
+    frame.style.width=`${width}px`;box.replaceChildren();box.scrollTop=0;
+    const view=createPassageView(box,text);input.focus({preventScroll:true});
+    const pageY=window.scrollY;let first=0,maxSpans=0,previousTop=null,maxJump=0;
+    for(let cursor=0;cursor<=text.length;cursor++) {
+      view.update(text.slice(0,cursor));
+      const spans=[...box.querySelectorAll('[data-index]')];
+      maxSpans=Math.max(maxSpans,spans.length);
+      const nextFirst=Number(box.firstElementChild.dataset.start);
+      if(nextFirst<first)throw Error(`Window reset at ${cursor}`);first=nextFirst;
+      if(cursor<text.length) {
+        const current=box.querySelector('.current'),r=current.getBoundingClientRect(),b=box.getBoundingClientRect();
+        if(Number(current.dataset.index)!==cursor)throw Error('Wrong active index');
+        if(r.top<b.top||r.bottom>b.bottom)throw Error(`Active character outside container: ${width}/${cursor}`);
+        if(previousTop!==null)maxJump=Math.max(maxJump,Math.abs(r.top-previousTop));previousTop=r.top;
+      }
+      if(document.activeElement!==input)throw Error('Input lost focus');
+      if(window.scrollY!==pageY)throw Error('Whole page scrolled');
+      if(maxSpans>360)throw Error('Unbounded rendering');
+    }
+    const bad=text.slice(0,-1)+'~';view.update(bad);
+    if(!box.querySelector('.wrong'))throw Error('Incorrect highlighting missing');
+    if(box.querySelector('.current'))throw Error('Cursor wrapped after exhaustion');
+    results.push(`PASS ${width}px: ${text.length} positions, <=${maxSpans} spans; max cursor movement ${maxJump.toFixed(1)}px; no reset, page scroll or focus loss.`);
+  }
+  output.textContent=results.join('\n')+'\nALL BROWSER LAYOUT CHECKS PASSED';
+} catch(error) {output.textContent=results.join('\n')+'\nFAIL: '+error.message;}
+</script>
+</body></html>

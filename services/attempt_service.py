@@ -35,7 +35,8 @@ SENTENCE_LIMITS = {
 
 RANKED_TARGET_LIMIT = 8000
 
-PREPARATION_SECONDS = 5
+# Developer: Codex; activity: retain the requested three-second preparation phase.
+PREPARATION_SECONDS = 3
 
 
 # ==========================================

@@ -1,5 +1,8 @@
 import { request, pathId } from './api.js';
 import { $, message, report, object } from './dom.js';
+import { createPassageView } from './passage.js';
+
+// Developer: Codex; activity: stable passage blocks and truthful ranked progress.
 
 // ==========================================
 // CONFIGURATION
@@ -12,12 +15,6 @@ const MAX_EVENTS = 10000;
 const MAX_BYTES = 1048576;
 
 const SUBMISSION_GRACE_MS = 5000;
-
-const WINDOW_SIZE = 240;
-
-const STEP_SIZE = 120;
-
-const LOOK_BEHIND = 40;
 
 export const attemptKey = (id) => `tt.active.${id}`;
 
@@ -303,17 +300,8 @@ export function initTyping() {
     // OPTIMIZED PASSAGE RENDERING
     // ======================================
 
-    let viewStart = -1;
-
-    let viewEnd = -1;
-
-    let spans = [];
-
+    const passageView = createPassageView(targetBox, target);
     let lastRenderedText = null;
-
-    function characterAt(index) {
-        return target[index] ?? '';
-    }
 
     // ======================================
     // UPDATE SUBMIT BUTTON
@@ -354,105 +342,24 @@ export function initTyping() {
         // ==================================
 
         if (typed !== lastRenderedText) {
-            let nextStart = Math.max(
-                0,
-
-                Math.floor(cursor / STEP_SIZE) * STEP_SIZE - LOOK_BEHIND,
-            );
-
-            const floor = Math.max(0, nextStart - 24);
-
-            while (nextStart > floor && characterAt(nextStart - 1) !== ' ') {
-                nextStart--;
-            }
-
-            const nextEnd = Math.min(
-                target.length,
-
-                nextStart + WINDOW_SIZE,
-            );
-
-            if (nextStart !== viewStart || nextEnd !== viewEnd) {
-                viewStart = nextStart;
-
-                viewEnd = nextEnd;
-
-                spans = [];
-
-                const fragment = document.createDocumentFragment();
-
-                for (let i = viewStart; i < viewEnd; i++) {
-                    const span = document.createElement('span');
-
-                    spans.push(span);
-
-                    fragment.appendChild(span);
-                }
-
-                targetBox.replaceChildren(fragment);
-            }
-
-            // ==============================
-            // CHARACTER HIGHLIGHTING
-            // ==============================
-
-            for (let j = 0; j < spans.length; j++) {
-                const i = viewStart + j;
-
-                const span = spans[j];
-
-                const char = characterAt(i);
-
-                let cls = '';
-
-                if (i < cursor) {
-                    cls = typed[i] === target[i] ? 'correct' : 'wrong';
-                } else if (i === cursor) {
-                    cls = 'current';
-                }
-
-                if (span.textContent !== char) {
-                    span.textContent = char;
-                }
-
-                if (span.className !== cls) {
-                    span.className = cls;
-                }
-            }
-
+            passageView.update(typed);
             lastRenderedText = typed;
-
-            // ==============================
-            // AUTO-SCROLL TARGET
-            // ==============================
-
-            const current = spans[Math.min(cursor - viewStart, spans.length - 1)];
-
-            if (current) {
-                const box = targetBox.getBoundingClientRect();
-
-                const rect = current.getBoundingClientRect();
-
-                const padding = 16;
-
-                if (rect.bottom > box.bottom - padding) {
-                    targetBox.scrollTop += rect.bottom - box.bottom + padding;
-                } else if (rect.top < box.top + padding) {
-                    targetBox.scrollTop += rect.top - box.top - padding;
-                }
-            }
 
             // ==============================
             // CHARACTER COUNT
             // ==============================
 
-            countBox.textContent = `${cursor} / ${target.length}`;
+            countBox.textContent = active.mode === 'ranked'
+                ? `${cursor} typed` : `${cursor} / ${target.length}`;
+            countBox.title = `${target.length} characters available. Full completion is not required for timed attempts.`;
 
             progressBox.value = Math.min(
                 100,
 
                 (cursor / target.length) * 100,
             );
+            progressBox.setAttribute('aria-label', 'Passage portion attempted');
+            progressBox.setAttribute('aria-valuetext', `${cursor} of ${target.length} available characters attempted`);
         }
 
         updateSubmitState();
@@ -508,6 +415,9 @@ export function initTyping() {
         }
     }
 
+    // A resized viewport may wrap the retained blocks differently.
+    window.addEventListener('resize', passageView.keepVisible);
+
     window.addEventListener('pagehide', flushEvents);
 
     document.addEventListener(
@@ -521,6 +431,7 @@ export function initTyping() {
     // ======================================
 
     function clean() {
+        window.removeEventListener('resize', passageView.keepVisible);
         if (saveHandle !== null) {
             clearTimeout(saveHandle);
         }
