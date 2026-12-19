@@ -4,7 +4,51 @@ import {request,refreshCsrf,logout,q,pathId,listAll,csvResponse} from './api.js'
 import {$,$$,formValues,unwrap,object,rows,pick,show,percent,el,message,report,metrics,table,options,action,submit,chart,classLabel,studentName,demoName,attemptColumns,rankColumns} from './dom.js';
 import {saveAttempt,initTyping} from './typing.js';
 // Integration stabilization: Codex, for Jesse. Preserve backend scoring and Member 3's UI.
+// Activity: client-side dictionary pronunciation with the browser Web Speech API.
 const page=document.body.dataset.page,required=document.body.dataset.requiredRole,preview=document.body.dataset.preview==='true';
+let speechSequence=0;
+const speechAvailable=()=>typeof window!=='undefined'&&'speechSynthesis' in window&&typeof window.SpeechSynthesisUtterance==='function';
+const englishVoice=synth=>{const voices=typeof synth.getVoices==='function'?(synth.getVoices()??[]):[];const english=voices.filter(v=>/^en([-_]|$)/i.test(v?.lang??''));return english.find(v=>/^en-US$/i.test(v.lang)&&v.localService)||english.find(v=>/^en-US$/i.test(v.lang))||english.find(v=>v.localService)||english[0]||null;};
+function stopDictionarySpeech(){speechSequence++;const synth=window?.speechSynthesis;if(synth&&typeof synth.cancel==='function'){try{synth.cancel();}catch{}}}
+function speakDictionaryWord(word,status){
+ if(!speechAvailable()){status.textContent='Speech is not supported in this browser.';return;}
+ const synth=window.speechSynthesis;stopDictionarySpeech();const seq=speechSequence;
+ const utterance=new window.SpeechSynthesisUtterance(word);
+ utterance.lang='en-US';utterance.rate=0.9;const voice=englishVoice(synth);if(voice)utterance.voice=voice;
+ const update=text=>{if(seq===speechSequence)status.textContent=text;};
+ utterance.onstart=()=>update(`Speaking “${word}”…`);
+ utterance.onend=()=>update('Pronunciation finished.');
+ utterance.onerror=event=>update(event?.error==='canceled'||event?.error==='interrupted'?'Pronunciation stopped.':'Pronunciation could not be played on this device.');
+ update('Preparing pronunciation…');
+ try{synth.speak(utterance);}catch{update('Pronunciation could not be played on this device.');}
+}
+async function lookupDictionary({word}){
+ stopDictionarySpeech();
+ if(preview)throw new Error('Dictionary API not connected.');
+ const d=object(await request(`/api/dictionary/${pathId(word.trim())}`),'dictionary','entry');
+ const out=$('#dictionary-output');
+ const shownWord=String(d.word??word);
+ const headingRow=el('div',null,'dictionary-word-row');
+ headingRow.append(el('h3',shownWord));
+ const speakButton=el('button','◇ Pronounce','outline small dictionary-speak');
+ speakButton.type='button';
+ speakButton.setAttribute('aria-label',`Pronounce ${shownWord}`);
+ const speechStatus=el('span',null,'dictionary-speech-status');
+ speechStatus.setAttribute('role','status');
+ speechStatus.setAttribute('aria-live','polite');
+ if(speechAvailable()){
+  speakButton.addEventListener('click',()=>speakDictionaryWord(shownWord,speechStatus));
+ }else{
+  speakButton.disabled=true;
+  speechStatus.textContent='Speech is not supported in this browser.';
+ }
+ headingRow.append(speakButton);
+ let defs=rows(d,'definitions');
+ if(!defs.length&&Array.isArray(d.meanings))defs=d.meanings.flatMap(m=>m.definitions??[]);
+ out.replaceChildren(headingRow,el('p',d.phonetic??''),speechStatus);
+ for(const item of defs.slice(0,3))out.append(el('p',typeof item==='string'?item:pick(item,'definition','text')));
+ out.append(el('p',`Source: ${show(pick(d,'source','provider'))} · Cached: ${show(d.cached)} · Stale: ${show(d.stale)}`));
+}
 const fail=e=>report('#global-notice',e), userRole=u=>String(u.role??'').toLowerCase();
 const dashboard=role=>role==='student'?'/student/dashboard':role==='instructor'?'/instructor/dashboard':null;
 const classes=()=>listAll('/api/classes');
@@ -21,8 +65,10 @@ function common(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sidebar')?.classList.contains('open')){$('#sidebar').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');$('#menu-toggle').focus();}});
  $$('[data-match]').forEach(a=>{if(a.dataset.match.split(',').includes(page)){a.classList.add('active');a.setAttribute('aria-current','page');}});
  $('#menu-toggle')?.addEventListener('click',()=>{const open=$('#sidebar').classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(open));});
- const open=()=>$('#dictionary-dialog').showModal();$('#open-dictionary')?.addEventListener('click',open);$$('[data-dictionary]').forEach(b=>b.addEventListener('click',open));
- if($('#dictionary-form'))submit('#dictionary-form',async ({word})=>{if(preview)throw new Error('Dictionary API not connected.');const d=object(await request(`/api/dictionary/${pathId(word.trim())}`),'dictionary','entry');const out=$('#dictionary-output');out.replaceChildren(el('h3',d.word??word),el('p',d.phonetic??''));let defs=rows(d,'definitions');if(!defs.length&&Array.isArray(d.meanings))defs=d.meanings.flatMap(m=>m.definitions??[]);for(const item of defs.slice(0,3))out.append(el('p',typeof item==='string'?item:pick(item,'definition','text')));out.append(el('p',`Source: ${show(pick(d,'source','provider'))} · Cached: ${show(d.cached)} · Stale: ${show(d.stale)}`));},'#dictionary-output');
+ const dialog=$('#dictionary-dialog');
+ const open=()=>dialog.showModal();$('#open-dictionary')?.addEventListener('click',open);$$('[data-dictionary]').forEach(b=>b.addEventListener('click',open));
+ dialog?.addEventListener('close',stopDictionarySpeech);
+ if($('#dictionary-form'))submit('#dictionary-form',lookupDictionary,'#dictionary-output');
  $('#logout')?.addEventListener('click',async()=>{if(preview){location.assign('/login');return;}try{await logout();for(const k of Object.keys(sessionStorage))if(k.startsWith('tt.active.'))sessionStorage.removeItem(k);location.assign('/login');}catch(e){fail(e);}});
 }
 async function student(u){if($('#welcome'))$('#welcome').textContent=`WELCOME, ${u.full_name??u.name??'STUDENT'}.`;metrics('#student-metrics',progressMetrics({}));async function loadClasses(){const c=await classes();const target=$('#student-classes');target.replaceChildren();if(!c.length)target.append(el('p','No joined classes.'));else c.forEach(x=>target.append(el('p',classLabel(x))));}submit('#join-form',async data=>{await request('/api/class-memberships',{method:'POST',body:data});message('#join-message','Class joined.','success');$('#join-form').reset();await loadClasses();},'#join-message');await Promise.allSettled([loadClasses().catch(e=>report('#student-classes',e)),request('/api/me/progress').then(d=>{metrics('#student-metrics',progressMetrics(d));chart('#dashboard-chart','/api/me/charts/wpm.png');}).catch(e=>message('#dashboard-chart',`Analytics unavailable: ${e.message}`,'error'))]);}

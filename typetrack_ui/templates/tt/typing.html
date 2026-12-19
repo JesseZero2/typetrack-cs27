@@ -85,17 +85,56 @@
      TYPING PROGRESS
 ========================================== -->
 
-<progress
+<div class="typing-progress">
 
-    id="typing-progress"
+    <div class="typing-progress-meta">
 
-    max="100"
+        <span id="typing-progress-label">
+            TYPING PROGRESS
+        </span>
 
-    value="0"
+        <strong id="typing-progress-value">
+            0%
+        </strong>
 
-    aria-label="Typing completion"
+    </div>
 
-></progress>
+    <div class="typing-progress-track">
+
+        <progress
+
+            id="typing-progress"
+
+            max="100"
+
+            value="0"
+
+            aria-label="Typing progress"
+
+        ></progress>
+
+        <span
+
+            id="typing-progress-threshold"
+
+            class="typing-progress-threshold"
+
+            hidden
+
+            aria-hidden="true"
+
+        ></span>
+
+    </div>
+
+    <p
+        id="typing-progress-hint"
+        class="typing-progress-hint"
+    >
+        Progress appears once the attempt starts.
+    </p>
+
+</div>
 
 
 <!-- ==========================================

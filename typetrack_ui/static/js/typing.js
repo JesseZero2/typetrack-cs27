@@ -3,6 +3,7 @@ import { $, message, report, object } from './dom.js';
 import { createPassageView } from './passage.js';
 
 // Developer: Codex; activity: stable passage blocks and truthful ranked progress.
+// Activity: mode-specific accuracy and completion progress with eligibility states.
 
 // ==========================================
 // CONFIGURATION
@@ -90,6 +91,14 @@ export function initTyping() {
     const countBox = $('#character-count');
 
     const progressBox = $('#typing-progress');
+
+    const progressLabel = $('#typing-progress-label');
+
+    const progressValue = $('#typing-progress-value');
+
+    const progressHint = $('#typing-progress-hint');
+
+    const progressThreshold = $('#typing-progress-threshold');
 
     const timerBox = $('#timer');
 
@@ -321,6 +330,153 @@ export function initTyping() {
     }
 
     // ======================================
+    // UPDATE PROGRESS INDICATOR
+    // ======================================
+
+    function setProgressState(state, value, label, valueText, hint) {
+        progressBox.value = Math.max(0, Math.min(100, value));
+
+        progressBox.classList.remove('is-pass', 'is-fail', 'is-neutral');
+
+        if (state) {
+            progressBox.classList.add(state);
+        }
+
+        if (progressLabel) {
+            progressLabel.textContent = label;
+        }
+
+        if (progressValue) {
+            progressValue.textContent = valueText;
+        }
+
+        if (progressHint) {
+            progressHint.textContent = hint;
+        }
+    }
+
+    // Live values mirror the backend rules. Ranked eligibility requires at
+    // least 90% accuracy (correct keystrokes / total keystrokes); practice
+    // allows early completion only when the full passage is typed. The
+    // server remains the authority on final eligibility.
+
+    function updateProgress() {
+        if (active.mode === 'ranked') {
+            if (progressThreshold) {
+                progressThreshold.hidden = false;
+            }
+
+            let correct = 0;
+
+            for (let i = 0; i < typed.length; i += 1) {
+                if (typed[i] === target[i]) {
+                    correct += 1;
+                }
+            }
+
+            const total = typed.length;
+
+            const accuracy = total ? (correct / total) * 100 : 0;
+
+            // Cross-multiplication matches the backend's >= 90 comparison
+            // without floating-point rounding at the threshold boundary.
+            const meetsRequirement = total > 0 && correct * 10 >= total * 9;
+
+            if (!total) {
+                setProgressState(
+                    'is-neutral',
+
+                    0,
+
+                    'RANKED ELIGIBILITY // ACCURACY',
+
+                    '—',
+
+                    'Type to track the 90% accuracy requirement. The server verifies final eligibility.',
+                );
+
+                progressBox.setAttribute(
+                    'aria-valuetext',
+
+                    'No keystrokes yet. 90 percent accuracy is required for ranked eligibility.',
+                );
+            } else if (meetsRequirement) {
+                setProgressState(
+                    'is-pass',
+
+                    accuracy,
+
+                    'RANKED ELIGIBILITY // ACCURACY',
+
+                    `${accuracy.toFixed(2)}%`,
+
+                    `${correct} of ${total} keystrokes correct. Accuracy requirement met — stay at or above 90% until the timer ends; the server confirms final eligibility.`,
+                );
+
+                progressBox.setAttribute(
+                    'aria-valuetext',
+
+                    `Accuracy ${accuracy.toFixed(2)} percent. Meets the 90 percent requirement; final eligibility is confirmed by the server.`,
+                );
+            } else {
+                setProgressState(
+                    'is-fail',
+
+                    accuracy,
+
+                    'RANKED ELIGIBILITY // ACCURACY',
+
+                    `${accuracy.toFixed(2)}%`,
+
+                    `${correct} of ${total} keystrokes correct. Below the 90% accuracy requirement — ${total - correct} incorrect keystroke${total - correct === 1 ? '' : 's'} so far.`,
+                );
+
+                progressBox.setAttribute(
+                    'aria-valuetext',
+
+                    `Accuracy ${accuracy.toFixed(2)} percent. Below the 90 percent requirement.`,
+                );
+            }
+
+            progressBox.setAttribute('aria-label', 'Ranked accuracy toward the 90 percent requirement');
+
+            return;
+        }
+
+        if (progressThreshold) {
+            progressThreshold.hidden = true;
+        }
+
+        const percent = target.length ? (typed.length / target.length) * 100 : 0;
+
+        const complete = typed.length >= target.length;
+
+        setProgressState(
+            complete ? 'is-pass' : 'is-neutral',
+
+            percent,
+
+            'PRACTICE COMPLETION',
+
+            `${percent.toFixed(1)}%`,
+
+            complete
+                ? 'Passage complete — Submit is enabled.'
+                : `${typed.length} of ${target.length} characters typed. Completing the full passage enables early submit.`,
+        );
+
+        progressBox.setAttribute('aria-label', 'Practice passage completion');
+
+        progressBox.setAttribute(
+            'aria-valuetext',
+
+            complete
+                ? `Passage complete. ${typed.length} of ${target.length} characters typed.`
+                : `${typed.length} of ${target.length} characters typed, ${percent.toFixed(1)} percent complete.`,
+        );
+    }
+
+    // ======================================
     // UPDATE TYPING INTERFACE
     // ======================================
 
@@ -353,13 +509,7 @@ export function initTyping() {
                 ? `${cursor} typed` : `${cursor} / ${target.length}`;
             countBox.title = `${target.length} characters available. Full completion is not required for timed attempts.`;
 
-            progressBox.value = Math.min(
-                100,
-
-                (cursor / target.length) * 100,
-            );
-            progressBox.setAttribute('aria-label', 'Passage portion attempted');
-            progressBox.setAttribute('aria-valuetext', `${cursor} of ${target.length} available characters attempted`);
+            updateProgress();
         }
 
         updateSubmitState();

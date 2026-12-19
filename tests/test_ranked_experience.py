@@ -18,7 +18,8 @@ class TestRankedPassageFrontend(unittest.TestCase):
         self.addCleanup(self.js.close)
         self.js.eval("""
         for(const id of ['typing-input','submit-attempt','cancel-attempt','typing-status','target',
-                         'character-count','typing-progress','timer','timer-label','test-difficulty'])get('#'+id);
+                         'character-count','typing-progress','typing-progress-label','typing-progress-value',
+                         'typing-progress-hint','typing-progress-threshold','timer','timer-label','test-difficulty'])get('#'+id);
         let clock=Date.parse('2026-12-12T00:00:00Z'),timer,writes=0,payload,destination='';
         Date.now=()=>clock;globalThis.__testSetInterval=fn=>{timer=fn;return 1};
         location.assign=url=>destination=url;
@@ -76,6 +77,81 @@ class TestRankedPassageFrontend(unittest.TestCase):
         self.assertEqual(result['earlyWrites'], 0)
         self.assertEqual(result['writes'], 1)
         self.assertEqual(len(result['payload']['events']), 3)
+
+    def test_ranked_progress_waits_and_passes_at_ninety_percent(self):
+        self.arena('ranked', 'abcdefghij')
+        before = self.js.run("""
+        return JSON.stringify({value:Number(get('#typing-progress').value),label:get('#typing-progress-label').textContent,
+          shown:get('#typing-progress-value').textContent,neutral:get('#typing-progress').classList.contains('is-neutral'),
+          threshold:get('#typing-progress-threshold').hidden,valuetext:get('#typing-progress')['aria-valuetext']});
+        """)
+        self.assertEqual(before['value'], 0)
+        self.assertTrue(before['neutral'])
+        self.assertEqual(before['shown'], '—')
+        self.assertFalse(before['threshold'])
+        self.assertIn('90 percent', before['valuetext'])
+        result = self.js.run("""
+        clock+=3000;timer();
+        for(const key of 'abcdefghiX')await get('#typing-input').emit('keydown',{key});
+        return JSON.stringify({value:Number(get('#typing-progress').value),label:get('#typing-progress-label').textContent,
+          shown:get('#typing-progress-value').textContent,hint:get('#typing-progress-hint').textContent,
+          pass:get('#typing-progress').classList.contains('is-pass'),fail:get('#typing-progress').classList.contains('is-fail'),
+          threshold:get('#typing-progress-threshold').hidden,valuetext:get('#typing-progress')['aria-valuetext']});
+        """)
+        self.assertEqual(result['value'], 90)
+        self.assertEqual(result['shown'], '90.00%')
+        self.assertIn('RANKED ELIGIBILITY', result['label'])
+        self.assertIn('Accuracy requirement met', result['hint'])
+        self.assertTrue(result['pass'])
+        self.assertFalse(result['fail'])
+        self.assertFalse(result['threshold'])
+        self.assertIn('server', result['valuetext'])
+
+    def test_ranked_progress_fails_below_ninety_percent(self):
+        self.arena('ranked', 'abcdefghij')
+        result = self.js.run("""
+        clock+=3000;timer();
+        for(const key of 'abcdefghXX')await get('#typing-input').emit('keydown',{key});
+        return JSON.stringify({value:Number(get('#typing-progress').value),shown:get('#typing-progress-value').textContent,
+          hint:get('#typing-progress-hint').textContent,pass:get('#typing-progress').classList.contains('is-pass'),
+          fail:get('#typing-progress').classList.contains('is-fail'),threshold:get('#typing-progress-threshold').hidden,
+          valuetext:get('#typing-progress')['aria-valuetext']});
+        """)
+        self.assertEqual(result['value'], 80)
+        self.assertEqual(result['shown'], '80.00%')
+        self.assertIn('Below the 90% accuracy requirement', result['hint'])
+        self.assertTrue(result['fail'])
+        self.assertFalse(result['pass'])
+        self.assertFalse(result['threshold'])
+        self.assertIn('Below the 90 percent requirement', result['valuetext'])
+
+    def test_practice_progress_tracks_passage_completion(self):
+        self.arena('practice', 'abcd')
+        result = self.js.run("""
+        clock+=3000;timer();
+        for(const key of 'ab')await get('#typing-input').emit('keydown',{key});
+        const half={value:Number(get('#typing-progress').value),shown:get('#typing-progress-value').textContent,
+          label:get('#typing-progress-label').textContent,hint:get('#typing-progress-hint').textContent,
+          neutral:get('#typing-progress').classList.contains('is-neutral'),threshold:get('#typing-progress-threshold').hidden,
+          valuetext:get('#typing-progress')['aria-valuetext']};
+        for(const key of 'cd')await get('#typing-input').emit('keydown',{key});
+        const done={value:Number(get('#typing-progress').value),shown:get('#typing-progress-value').textContent,
+          hint:get('#typing-progress-hint').textContent,pass:get('#typing-progress').classList.contains('is-pass'),
+          submit:get('#submit-attempt').disabled};
+        return JSON.stringify({half,done});
+        """)
+        self.assertEqual(result['half']['value'], 50)
+        self.assertEqual(result['half']['shown'], '50.0%')
+        self.assertIn('PRACTICE COMPLETION', result['half']['label'])
+        self.assertIn('2 of 4 characters typed', result['half']['hint'])
+        self.assertTrue(result['half']['neutral'])
+        self.assertTrue(result['half']['threshold'])
+        self.assertIn('50.0 percent complete', result['half']['valuetext'])
+        self.assertEqual(result['done']['value'], 100)
+        self.assertEqual(result['done']['shown'], '100.0%')
+        self.assertIn('Passage complete', result['done']['hint'])
+        self.assertTrue(result['done']['pass'])
+        self.assertFalse(result['done']['submit'])
 
     def test_practice_keeps_actual_counter_and_early_finish(self):
         self.arena('practice')

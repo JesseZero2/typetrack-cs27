@@ -172,6 +172,70 @@ class TestFrontendJavaScript(unittest.TestCase):
         self.js.eval("for(const id of ['typing-input','submit-attempt','cancel-attempt','typing-status','target','character-count','typing-progress','timer','test-difficulty'])get('#'+id);const now=Date.now();window.confirm=()=>true;sessionStorage.setItem('tt.active.7',JSON.stringify({id:7,target_text:'abc',started_at:new Date(now-1000).toISOString(),deadline_at:new Date(now+60000).toISOString(),serverClockMs:now,clientClockMs:now,mode:'practice',difficulty:'beginner'}));")
         self.js.load('typing.js')
 
+    def dictionary_setup(self):
+        self.js.eval("for(const id of ['dictionary-form','dictionary-output','dictionary-dialog'])get('#'+id);")
+        self.js.eval("""
+        const spoken=[];const synth={cancelled:0,last:null,
+          getVoices(){return [{name:'English US',lang:'en-US',localService:true},{name:'French',lang:'fr-FR',localService:true}];},
+          cancel(){this.cancelled++;},
+          speak(u){this.last=u;spoken.push({text:u.text,lang:u.lang,rate:u.rate,voice:u.voice?.name??null});}};
+        window.speechSynthesis=synth;
+        window.SpeechSynthesisUtterance=function(text){this.text=text;};
+        fetchImpl=async url=>{
+          if(url==='/api/auth/csrf')return response({csrf_token:'fixture'});
+          if(url==='/api/dictionary/hello')return response({word:'hello',phonetic:'/həˈləʊ/',definitions:[{part_of_speech:'noun',definition:'A greeting.'}],source:'Free Dictionary API',cached:false,stale:false});
+          throw Error('Unexpected '+url);
+        };
+        """)
+        self.js.load('main.js')
+
+    def test_dictionary_pronunciation_uses_english_voice_and_cancels(self):
+        self.dictionary_setup()
+        result = self.js.run("""
+        get('#dictionary-form').values={word:'hello'};
+        await get('#dictionary-form').emit('submit');
+        const out=get('#dictionary-output');const row=out.children[0];const button=row.children[1];const status=out.children[2];
+        const initial={word:row.children[0].textContent,button:button.textContent,disabled:button.disabled,status:status.textContent,defs:out.textContent};
+        await button.emit('click');
+        const utterance=synth.last;
+        const afterClick={count:spoken.length,text:utterance.text,lang:utterance.lang,rate:utterance.rate,voice:utterance.voice?.name??null,cancelled:synth.cancelled,status:status.textContent};
+        utterance.onstart();const speaking=status.textContent;utterance.onend();const finished=status.textContent;
+        const beforeClose=status.textContent;
+        await get('#dictionary-dialog').emit('close');
+        utterance.onstart();const afterClose={status:status.textContent,cancelled:synth.cancelled};
+        return JSON.stringify({initial,afterClick,speaking,finished,beforeClose,afterClose});
+        """)
+        self.assertEqual(result['initial']['word'], 'hello')
+        self.assertEqual(result['initial']['button'], '◇ Pronounce')
+        self.assertFalse(result['initial']['disabled'])
+        self.assertEqual(result['initial']['status'], '')
+        self.assertIn('A greeting.', result['initial']['defs'])
+        self.assertEqual(result['afterClick']['count'], 1)
+        self.assertEqual(result['afterClick']['text'], 'hello')
+        self.assertEqual(result['afterClick']['lang'], 'en-US')
+        self.assertEqual(result['afterClick']['rate'], 0.9)
+        self.assertEqual(result['afterClick']['voice'], 'English US')
+        self.assertEqual(result['afterClick']['cancelled'], 2)
+        self.assertEqual(result['afterClick']['status'], 'Preparing pronunciation…')
+        self.assertEqual(result['speaking'], 'Speaking “hello”…')
+        self.assertEqual(result['finished'], 'Pronunciation finished.')
+        self.assertEqual(result['beforeClose'], 'Pronunciation finished.')
+        self.assertEqual(result['afterClose']['status'], 'Pronunciation finished.')
+        self.assertEqual(result['afterClose']['cancelled'], 3)
+
+    def test_dictionary_speech_button_disabled_without_speech_support(self):
+        self.js.eval("for(const id of ['dictionary-form','dictionary-output','dictionary-dialog'])get('#'+id);fetchImpl=async url=>{if(url==='/api/dictionary/hello')return response({word:'hello',phonetic:null,definitions:[{part_of_speech:'noun',definition:'A greeting.'}],source:'Free Dictionary API',cached:false,stale:false});throw Error('Unexpected '+url);};")
+        self.js.load('main.js')
+        result = self.js.run("""
+        get('#dictionary-form').values={word:'hello'};
+        await get('#dictionary-form').emit('submit');
+        const out=get('#dictionary-output');const row=out.children[0];const button=row.children[1];const status=out.children[2];
+        return JSON.stringify({disabled:button.disabled,status:status.textContent,heading:row.children[0].textContent});
+        """)
+        self.assertTrue(result['disabled'])
+        self.assertIn('not supported', result['status'])
+        self.assertEqual(result['heading'], 'hello')
+
     def test_target_limit_backspaces_and_sequence(self):
         self.typing_setup()
         result = self.js.run("""

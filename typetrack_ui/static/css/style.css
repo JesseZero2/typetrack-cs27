@@ -2160,9 +2160,10 @@ footer {
 
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
-    gap: 25px;
+    gap: clamp(24px, 4vw, 56px);
+    padding: 25px 0 65px;
     min-height: 540px;
 }
 
@@ -2172,22 +2173,39 @@ footer {
     min-width: 0;
 }
 
+.hero h1 {
+    max-width: 100%;
+    font-size: clamp(2.8rem, 4.8vw, 4.9rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+}
+
 .hero-keyboard {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 0;
-    min-height: 520px;
+    height: 480px;
+    padding: 52px 16px 44px;
+    overflow: hidden;
     isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 70, 85, 0.12), transparent 68%),
+        linear-gradient(150deg, #171b25, #0e1119);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 #keyboard-model {
     position: relative;
     display: block;
     width: 100%;
-    height: 520px;
+    height: 100%;
     min-width: 0;
+    min-height: 0;
     background: transparent;
     z-index: 1;
     --poster-color: transparent;
@@ -2225,8 +2243,8 @@ footer {
 .keyboard-header,
 .keyboard-footer {
     position: absolute;
-    left: 0;
-    right: 0;
+    left: 20px;
+    right: 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2240,12 +2258,12 @@ footer {
 }
 
 .keyboard-header {
-    top: 35px;
+    top: 18px;
     color: #ff4655;
 }
 
 .keyboard-footer {
-    bottom: 35px;
+    bottom: 18px;
     color: var(--muted);
 }
 
@@ -2261,78 +2279,46 @@ footer {
 
 @media (max-width: 1050px) {
     .hero {
-        gap: 15px;
-        min-height: 440px;
+        gap: 24px;
+        min-height: 460px;
     }
 
     .hero-keyboard {
-        min-height: 440px;
-    }
-
-    #keyboard-model {
-        height: 440px;
+        height: 420px;
     }
 }
 
 @media (max-width: 760px) {
     .hero {
         grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
         min-height: auto;
-    }
-
-    .hero-keyboard {
-        min-height: 350px;
-    }
-
-    #keyboard-model {
-        height: 350px;
-    }
-
-    .keyboard-header,
-    .keyboard-footer {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .keyboard-header {
-        top: 10px;
-    }
-
-    .keyboard-footer {
-        bottom: 10px;
-    }
-
-    /* Fix hero layout overlap */
-
-    .hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-        gap: 40px;
+        padding: 20px 0 45px;
     }
 
     .hero-copy {
         min-width: 0;
     }
 
-    .hero h1 {
-        font-size: clamp(2.8rem, 5.5vw, 5.5rem);
-        line-height: 0.95;
-        letter-spacing: -0.055em;
-    }
-
     .hero-keyboard {
-        min-width: 0;
-        overflow: hidden;
+        height: 330px;
+        padding: 44px 12px 38px;
     }
 
-    @media (max-width: 760px) {
-        .hero {
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
+    .keyboard-header,
+    .keyboard-footer {
+        left: 14px;
+        right: 14px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 10vw, 4.5rem);
-        }
+    .keyboard-header {
+        top: 12px;
+    }
+
+    .keyboard-footer {
+        bottom: 12px;
     }
 }
 
@@ -2582,4 +2568,133 @@ select { max-width: 100%; text-overflow: ellipsis; }
 
 .brand:hover {
     text-decoration: none;
+}
+
+/* ==========================================
+   TYPING PROGRESS INDICATOR
+========================================== */
+
+.typing-progress {
+    margin: 0 0 20px;
+}
+
+.typing-progress-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font: 600 11px/1.5 var(--mono);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.typing-progress-meta strong {
+    font: 800 15px/1.2 var(--mono);
+    letter-spacing: 0.02em;
+    color: var(--text);
+}
+
+.typing-progress-track {
+    position: relative;
+}
+
+#typing-progress {
+    display: block;
+    width: 100%;
+    height: 9px;
+    margin: 0;
+    appearance: none;
+    border: 0;
+    background: #282e39;
+}
+
+#typing-progress::-webkit-progress-bar {
+    background: #282e39;
+}
+
+#typing-progress::-webkit-progress-value {
+    background: #6b7486;
+    transition: width 0.12s linear, background 0.18s;
+}
+
+#typing-progress::-moz-progress-bar {
+    background: #6b7486;
+}
+
+#typing-progress.is-neutral::-webkit-progress-value {
+    background: #6b7486;
+}
+
+#typing-progress.is-neutral::-moz-progress-bar {
+    background: #6b7486;
+}
+
+#typing-progress.is-fail::-webkit-progress-value {
+    background: var(--accent);
+}
+
+#typing-progress.is-fail::-moz-progress-bar {
+    background: var(--accent);
+}
+
+#typing-progress.is-pass::-webkit-progress-value {
+    background: var(--good);
+}
+
+#typing-progress.is-pass::-moz-progress-bar {
+    background: var(--good);
+}
+
+.typing-progress-threshold {
+    position: absolute;
+    top: -4px;
+    left: 90%;
+    width: 2px;
+    height: 17px;
+    margin-left: -1px;
+    background: var(--text);
+    border-radius: 1px;
+    box-shadow: 0 0 0 2px var(--bg);
+    pointer-events: none;
+}
+
+.typing-progress-threshold[hidden] {
+    display: none;
+}
+
+.typing-progress-hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+/* ==========================================
+   DICTIONARY PRONUNCIATION
+========================================== */
+
+.dictionary-word-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 0 0 4px;
+}
+
+.dictionary-word-row h3 {
+    margin: 0;
+}
+
+.dictionary-speak {
+    flex-shrink: 0;
+}
+
+.dictionary-speech-status {
+    display: block;
+    min-height: 1.4em;
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: var(--muted);
 }
